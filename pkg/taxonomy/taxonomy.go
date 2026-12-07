@@ -8,8 +8,10 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"io/fs"
 	"net/url"
 	"os"
+	"path"
 	"path/filepath"
 	"regexp"
 	"slices"
@@ -239,21 +241,27 @@ func LoadRepository(rootDir string) (*Repository, error) {
 	return repo, nil
 }
 
-// LoadTaxonomy reads roles.json and capabilities/*.json from taxonomyDir.
+// LoadTaxonomy reads roles.json and capabilities/*.json from taxonomyDir on disk.
 func LoadTaxonomy(taxonomyDir string) (*Taxonomy, error) {
-	rolesRaw, err := os.ReadFile(filepath.Join(taxonomyDir, "roles.json"))
+	return LoadTaxonomyFS(os.DirFS(taxonomyDir), ".")
+}
+
+// LoadTaxonomyFS reads roles.json and capabilities/*.json from any fs.FS (such as embed.FS).
+func LoadTaxonomyFS(fsys fs.FS, dir string) (*Taxonomy, error) {
+	rolesPath := path.Join(dir, "roles.json")
+	rolesRaw, err := fs.ReadFile(fsys, rolesPath)
 	if err != nil {
-		return nil, fmt.Errorf("read roles.json: %w", err)
+		return nil, fmt.Errorf("read %s: %w", rolesPath, err)
 	}
 	var rf RolesFile
 	if err := DecodeStrict(rolesRaw, &rf); err != nil {
-		return nil, fmt.Errorf("decode roles.json: %w", err)
+		return nil, fmt.Errorf("decode %s: %w", rolesPath, err)
 	}
 
-	capDir := filepath.Join(taxonomyDir, "capabilities")
-	capEntries, err := os.ReadDir(capDir)
+	capDir := path.Join(dir, "capabilities")
+	capEntries, err := fs.ReadDir(fsys, capDir)
 	if err != nil {
-		return nil, fmt.Errorf("read capabilities dir: %w", err)
+		return nil, fmt.Errorf("read %s: %w", capDir, err)
 	}
 
 	domains := make([]DomainFile, 0, len(capEntries))
@@ -261,13 +269,14 @@ func LoadTaxonomy(taxonomyDir string) (*Taxonomy, error) {
 		if entry.IsDir() || !strings.HasSuffix(entry.Name(), ".json") {
 			continue
 		}
-		raw, err := os.ReadFile(filepath.Join(capDir, entry.Name()))
+		capPath := path.Join(capDir, entry.Name())
+		raw, err := fs.ReadFile(fsys, capPath)
 		if err != nil {
-			return nil, fmt.Errorf("read %s: %w", entry.Name(), err)
+			return nil, fmt.Errorf("read %s: %w", capPath, err)
 		}
 		var df DomainFile
 		if err := DecodeStrict(raw, &df); err != nil {
-			return nil, fmt.Errorf("decode %s: %w", entry.Name(), err)
+			return nil, fmt.Errorf("decode %s: %w", capPath, err)
 		}
 		domains = append(domains, df)
 	}

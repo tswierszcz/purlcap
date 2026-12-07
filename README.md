@@ -48,6 +48,7 @@ purlcap/
 ├── spec/
 │   ├── semantics.md                    # Normative v0.1 rules, hybrid comparability logic, versioning
 │   ├── landscape.md                    # Honest comparison with ecosyste-ms/oss-taxonomy, Trove, CCS, SKOS
+│   ├── shelfmark-integration.md        # Shelfmark integration guide (v1 seed, Go embed API, SchemaVersion 2)
 │   └── schema/                         # JSON Schema (2020-12) for roles, capabilities, datasets, cases
 ├── taxonomy/
 │   ├── roles.json                      # 4 universal component roles
@@ -92,4 +93,4 @@ go run ./cmd/purlcap build
 go run ./cmd/purlcap eval -predictions path/to/predictions.json
 ```
 
-See [spec/semantics.md](spec/semantics.md) and [spec/landscape.md](spec/landscape.md) for full details.
+See [spec/semantics.md](spec/semantics.md), [spec/landscape.md](spec/landscape.md), and [spec/shelfmark-integration.md](spec/shelfmark-integration.md) for full details.
