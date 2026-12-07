@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/tswierszcz/purlcap/main/spec/schema/overlap-cases.schema.json",
+  "title": "purlcap Pairwise Overlap Reference Cases",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "ecosystem", "cases"],
+  "properties": {
+    "schema_version": { "const": "0.1" },
+    "ecosystem": {
+      "type": "string",
+      "enum": ["maven", "pypi", "npm", "golang", "cargo", "nuget", "gem", "composer"]
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "package_a", "package_b", "expected_verdict", "rationale"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{2,63}$" },
+          "package_a": { "type": "string", "minLength": 5, "maxLength": 512 },
+          "package_b": { "type": "string", "minLength": 5, "maxLength": 512 },
+          "expected_verdict": {
+            "type": "string",
+            "enum": ["review_candidate", "caution", "non_redundant", "no_shared_capability"]
+          },
+          "expected_reason_code": { "type": "string", "minLength": 1, "maxLength": 64 },
+          "rationale": { "type": "string", "minLength": 10, "maxLength": 1000 }
+        }
+      }
+    }
+  }
+}

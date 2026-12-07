@@ -1,0 +1,259 @@
+# purlcap v0.1.0 — Classifier Reference
+
+Classify each software package by assigning:
+1. `capabilities`: 1 or more capability IDs from the list below (or [] if uncertain/out of scope).
+2. `role`: exactly 1 of the 4 universal component roles (`implementation`, `api`, `bridge`, `supporting`).
+3. `product`: canonical lowercase upstream product/family slug (e.g. `jackson`, `logback`, `spring-boot`).
+4. `abstained`: true if evidence is insufficient to classify confidently.
+Never invent IDs outside these lists. Shared capability does NOT imply substitutability.
+
+## Component Roles
+
+- `implementation` (Runtime Implementation): Concrete runtime library, driver, or engine representing an independent architectural choice that teams select and can standardize across services. Examples: maven:com.github.ben-manes.caffeine:caffeine, maven:com.fasterxml.jackson.core:jackson-databind, pypi::requests, npm::axios, golang:go.uber.org:zap.
+- `api` (API / Facade / Contract): Interface specification, logging/telemetry facade, annotation set, or type-only contract that callers program against without supplying the concrete runtime implementation. Examples: maven:org.slf4j:slf4j-api, maven:javax.cache:cache-api, maven:io.opentelemetry:opentelemetry-api, npm:@opentelemetry:api.
+- `bridge` (Bridge / Adapter / Integration): Compatibility shim, routing adapter, or framework glue connecting two distinct libraries, specifications, or subsystems. Examples: maven:org.apache.logging.log4j:log4j-to-slf4j, maven:org.hibernate.orm:hibernate-jcache, maven:org.springframework.kafka:spring-kafka, pypi::django-redis.
+- `supporting` (Supporting Module / Extension / Tooling): Non-substitutable sub-module, datatype/protocol extension plugin, low-level kernel, meta-package/starter bundle, packaged static asset, or dev/build tooling that accompanies a product rather than representing an independent library choice. Examples: maven:com.fasterxml.jackson.core:jackson-core, maven:com.fasterxml.jackson.datatype:jackson-datatype-jsr310, maven:org.springframework.boot:spring-boot-starter-web, maven:org.springframework.boot:spring-boot-devtools, pypi::pydantic-core.
+
+## Capabilities
+
+### Caching (`caching`)
+- `caching.distributed` (Distributed cache and key-value client): Network clients for remote cache and in-memory data-grid servers such as Redis or Memcached.
+  - Includes: Redis Java clients (Lettuce, Jedis, Redisson)
+  - Excludes: In-process heap/off-heap cache engines without a remote cluster (use caching.in-process); Relational JDBC drivers (use persistence.db-driver)
+  - Differentiating traits: target_datastore
+  - OSS Taxonomy refs: function:caching, domain:databases
+- `caching.in-process` (In-process caching): Local in-memory caching inside an application process, including eviction policies, TTL, and local JCache providers.
+  - Includes: Local cache engines (Caffeine, Ehcache); Standard cache interfaces (JCache / javax.cache / jakarta.cache); ORM second-level cache bridges and framework cache starters
+  - Excludes: Remote Redis/Memcached clients (use caching.distributed); General-purpose object pools (use utility.object-pool); HTTP reverse-proxy caching
+  - OSS Taxonomy refs: function:caching
+
+### HTTP Clients, Transports, and Servers (`http`)
+- `http.client` (HTTP client): High-level outbound HTTP/REST client libraries for sending requests, managing connection pools, retries, and response bodies.
+  - Includes: Apache HttpClient (legacy 3.x, 4.x, 5.x); OkHttp; Declarative HTTP clients (OpenFeign)
+  - Excludes: Low-level HTTP transport primitives without high-level client orchestration (use http.transport); Server-side web frameworks (use web.framework); Non-HTTP protocol clients such as SSH/FTP (use utility.network-protocol)
+  - OSS Taxonomy refs: function:http-client, domain:networking
+- `http.server` (Embedded HTTP server engine): Concrete embedded HTTP, servlet, or reactive network server engines that bind sockets and dispatch incoming web requests.
+  - Includes: Embedded Apache Tomcat; Eclipse Jetty server; Undertow core server
+  - Excludes: Application MVC routing frameworks (use web.framework); HTTP test stub servers (use testing.http-mock)
+  - OSS Taxonomy refs: function:http-server, layer:backend
+- `http.transport` (Low-level HTTP transport): Low-level HTTP protocol framing, non-blocking I/O, and HTTP/2 transport primitives designed to underpin clients or servers.
+  - Includes: Apache HttpCore 4.x and 5.x; HttpCore NIO and HTTP/2 transport extensions
+  - Excludes: High-level application HTTP clients (use http.client); Full embedded servlet containers (use http.server)
+  - OSS Taxonomy refs: domain:networking
+
+### Logging (`logging`)
+- `logging.core` (Application logging): Emitting, formatting, filtering, and routing application diagnostic log events at runtime.
+  - Includes: Logging facades and APIs (SLF4J API, Log4j2 API, Commons Logging); Concrete logging backends and engines (Logback Classic, Log4j2 Core, SLF4J Simple); Cross-API logging bridges and compatibility shims (log4j-to-slf4j, jcl-over-slf4j, log4j-1.2-api)
+  - Excludes: Metrics collection and Prometheus registries (use observability.metrics or observability.exporter); Distributed tracing SDKs (use observability.tracing)
+  - OSS Taxonomy refs: function:logging
+
+### Messaging and Email (`messaging`)
+- `messaging.client` (Message broker client): Producing and consuming asynchronous messages or event streams against a message broker such as Kafka or RabbitMQ.
+  - Includes: Apache Kafka Clients, Spring Kafka; RabbitMQ AMQP Client, Spring AMQP
+  - Excludes: Outbound HTTP/REST clients (use http.client); Email delivery libraries (use messaging.mail)
+  - Differentiating traits: target_broker
+  - OSS Taxonomy refs: function:messaging, domain:distributed-systems
+- `messaging.mail` (Email transport and composition): Constructing and sending SMTP/MIME emails from backend services.
+  - Includes: Spring Boot Mail starter and Jakarta Mail integrations
+  - Excludes: Event streaming and message queue brokers (use messaging.client)
+  - OSS Taxonomy refs: function:email
+
+### Observability, Metrics, and Tracing (`observability`)
+- `observability.exporter` (Telemetry backend exporter): Adapters and registries exporting metrics or traces to a specific monitoring backend such as Prometheus or OTLP.
+  - Includes: Micrometer Prometheus registries
+  - Excludes: Core backend-agnostic metrics libraries (use observability.metrics)
+  - Differentiating traits: target_backend
+  - OSS Taxonomy refs: function:monitoring, domain:observability
+- `observability.health` (Runtime health and operational endpoints): Operational health probes, liveness/readiness indicators, and runtime management endpoint bundles.
+  - Includes: Spring Boot Actuator starter
+  - Excludes: Core metrics libraries (use observability.metrics)
+  - OSS Taxonomy refs: function:monitoring, domain:observability
+- `observability.metrics` (Metrics instrumentation): Application-level metric registries, counters, timers, and gauges independent of a specific telemetry backend.
+  - Includes: Micrometer Core
+  - Excludes: Backend-specific metric exporters (use observability.exporter); Application logging (use logging.core)
+  - OSS Taxonomy refs: function:monitoring, domain:observability
+- `observability.tracing` (Distributed tracing and telemetry SDK): Context propagation, span creation, and unified OpenTelemetry tracing/telemetry APIs and SDKs.
+  - Includes: OpenTelemetry API (role: api) and OpenTelemetry SDK (role: implementation)
+  - Excludes: Application logging (use logging.core); Metrics-only instrumentation (use observability.metrics)
+  - OSS Taxonomy refs: function:tracing, domain:observability
+
+### Grammar and Expression Parsing (`parsing`)
+- `parsing.expression` (Expression and object-graph evaluation): Dynamically parsing and evaluating expressions or path queries against runtime object graphs.
+  - Includes: Apache Commons JEXL; Apache Commons JXPath
+  - Excludes: XML XSLT/XPath processors over XML documents (use serialization.xml); Formal grammar runtimes (use parsing.grammar)
+  - Differentiating traits: expression_paradigm
+  - OSS Taxonomy refs: function:parsing
+- `parsing.grammar` (Formal grammar parser runtime): Runtime support libraries for lexers and parsers generated from formal language grammars.
+  - Includes: ANTLR 4 Runtime
+  - Excludes: CLI argument parsers (use utility.cli); XML/XPath engines (use serialization.xml); JSON parsers (use serialization.json)
+  - OSS Taxonomy refs: function:parsing
+
+### Persistence and Databases (`persistence`)
+- `persistence.connection-pool` (Database connection pool): Pooling and lifecycle management for reusable JDBC database connections.
+  - Includes: HikariCP; Apache Commons DBCP2; Tomcat JDBC Pool
+  - Excludes: Database wire-protocol JDBC drivers (use persistence.db-driver); Generic non-JDBC object pools (use utility.object-pool)
+  - OSS Taxonomy refs: function:database-management, domain:databases
+- `persistence.db-driver` (Database wire-protocol driver): Database-specific wire-protocol drivers (JDBC, Python DB-API, native SQL clients) connecting applications to a specific relational database engine.
+  - Includes: JVM JDBC drivers (PostgreSQL, MySQL, MariaDB, H2, SQL Server, Oracle); Python DB-API drivers (psycopg, PyMySQL), Node/Go/Rust SQL drivers
+  - Excludes: JDBC connection pools (use persistence.connection-pool); ORM engines (use persistence.orm)
+  - Differentiating traits: target_database
+  - OSS Taxonomy refs: function:database-driver, domain:databases
+- `persistence.orm` (ORM and SQL persistence): Object-relational mapping engines, JPA providers, SQL mappers, and fluent type-safe SQL access layers.
+  - Includes: Hibernate ORM, MyBatis, jOOQ; Jakarta Persistence API (role: api); Spring Data JPA (role: bridge/extension over JPA)
+  - Excludes: JDBC wire drivers (use persistence.db-driver); Connection pools (use persistence.connection-pool); Database schema migration tools (use persistence.schema-migration)
+  - OSS Taxonomy refs: function:orm, domain:databases
+- `persistence.schema-migration` (Database schema migration): Versioned, repeatable execution and tracking of relational database DDL schema migrations.
+  - Includes: Liquibase; Flyway
+  - Excludes: ORM runtime engines (use persistence.orm)
+  - OSS Taxonomy refs: function:database-migration, domain:databases
+- `persistence.transaction` (Transaction coordination): Transaction demarcation and distributed transaction coordination contracts and managers (JTA).
+  - Includes: Jakarta Transaction API (jakarta.transaction-api)
+  - Excludes: JDBC connection pools (use persistence.connection-pool); ORM engines (use persistence.orm)
+  - OSS Taxonomy refs: function:database-management
+
+### Application Runtime, DI, and Tooling (`runtime`)
+- `runtime.app-platform` (Opinionated application platform support): Cross-cutting framework opinion layers and scaffolding libraries that bundle configuration conventions for an application generator.
+  - Includes: JHipster Framework
+  - Excludes: Single-capability libraries such as logging, caching, or JSON binding
+  - OSS Taxonomy refs: domain:web-development
+- `runtime.dev-tooling` (Development and executable packaging tooling): Local development hot-restart utilities and executable archive packaging support not intended as business runtime capabilities.
+  - Includes: Spring Boot DevTools; Spring Boot Loader Tools
+  - Excludes: Production runtime libraries
+  - OSS Taxonomy refs: domain:developer-tools
+- `runtime.di-container` (Dependency injection and IoC container): Inversion-of-control containers, bean lifecycle wiring, core reflection/AOP kernels, and standard lifecycle annotations.
+  - Includes: Spring Core, Spring Beans, Spring Context; Jakarta Common Annotations API; Spring Boot AOP starter
+  - Excludes: JavaBean property reflection helpers (use validation.object-mapping)
+  - OSS Taxonomy refs: function:dependency-injection
+- `runtime.scheduling` (Job scheduling and cron orchestration): Persistent or in-memory scheduled job execution, cron triggers, and clustered task coordination.
+  - Includes: Quartz Scheduler
+  - Excludes: Asynchronous message brokers (use messaging.client)
+  - OSS Taxonomy refs: function:scheduling
+
+### Security, Identity, and Cryptography (`security`)
+- `security.crypto` (Cryptographic provider and primitives): Cryptographic algorithms, JCA/JCE security providers, X.509/PKI handling, and TLS/ASN.1 primitives.
+  - Includes: Bouncy Castle JCA provider (bcprov-jdk18on)
+  - Excludes: Base64/hex non-cryptographic encoding (use serialization.encoding); JWT libraries (use security.jwt)
+  - OSS Taxonomy refs: function:cryptography, domain:security
+- `security.framework` (Application security framework): Authentication, authorization, OAuth2/OIDC resource server integration, and web security enforcement frameworks.
+  - Includes: Spring Security core and web modules; Spring Security integration bridges (spring-security-data) and Boot security starters
+  - Excludes: Standalone JWT signing/parsing libraries (use security.jwt); Low-level cryptographic providers (use security.crypto)
+  - OSS Taxonomy refs: function:authentication, function:authorization, domain:security
+- `security.jwt` (JWT and JOSE token processing): Creating, signing, verifying, encrypting, and parsing JSON Web Tokens (JWT) and JOSE structures (JWS, JWE, JWK).
+  - Includes: JJWT (jjwt-api, jjwt-impl); Nimbus JOSE+JWT; Auth0 java-jwt
+  - Excludes: Full application security frameworks (use security.framework); General JSON parsers (use serialization.json)
+  - OSS Taxonomy refs: function:authentication, domain:security
+
+### Serialization, Encoding, and Compression (`serialization`)
+- `serialization.binary` (Schema-based binary serialization): Compact binary wire serialization driven by explicit schemas such as Protocol Buffers or Apache Avro.
+  - Includes: Protocol Buffers Java runtime (protobuf-java); Apache Avro Java runtime (avro)
+  - Excludes: Text-based JSON/YAML/XML formats; Archive compression codecs (use serialization.compression); Base64/hex text encoding (use serialization.encoding)
+  - Differentiating traits: wire_format
+  - OSS Taxonomy refs: function:serialization
+- `serialization.compression` (Archive and compression formats): Reading, writing, compressing, and decompressing archive containers and compressed streams (ZIP, tar, gzip, bzip2, zstd).
+  - Includes: Apache Commons Compress
+  - Excludes: Base64/hex encoding codecs (use serialization.encoding); General file copy utilities (use utility.io)
+  - OSS Taxonomy refs: function:compression
+- `serialization.encoding` (Binary and text encoding codecs): Low-level character and binary representation encoders/decoders such as Base64, hexadecimal, URL, and phonetic codecs.
+  - Includes: Apache Commons Codec
+  - Excludes: Archive and compression containers like ZIP/tar/gzip (use serialization.compression); Cryptographic hashing/encryption providers (use security.crypto)
+  - OSS Taxonomy refs: function:encoding
+- `serialization.json` (JSON processing and binding): Parsing, generating, and binding JSON documents to and from language objects.
+  - Includes: JSON object-binding libraries (Jackson Databind, Gson, org.json); JSON streaming foundations (Jackson Core) and mapping annotations (Jackson Annotations); JSON datatype and module extensions (jackson-datatype-jsr310, jackson-datatype-hibernate6)
+  - Excludes: YAML processors (use serialization.yaml); XML binding and XPath engines (use serialization.xml); Schema-based binary formats like Protobuf or Avro (use serialization.binary)
+  - OSS Taxonomy refs: function:serialization
+- `serialization.xml` (XML processing, binding, and XPath): Parsing, object binding, entity catalog resolution, and XPath/XSLT evaluation over XML documents.
+  - Includes: JAXB XML binding APIs and runtimes; XSLT and XPath processors (Saxon-HE); XML entity catalog resolvers (xml-resolver)
+  - Excludes: JSON object binders (use serialization.json); General grammar parser runtimes (use parsing.grammar)
+  - Differentiating traits: xml_subfunction
+  - OSS Taxonomy refs: function:serialization
+- `serialization.yaml` (YAML processing): Parsing, emitting, and binding YAML documents and configuration files.
+  - Includes: Standalone YAML parsers (SnakeYAML); YAML dataformat plugins for serialization frameworks (jackson-dataformat-yaml)
+  - Excludes: JSON-only processors (use serialization.json)
+  - OSS Taxonomy refs: function:serialization
+
+### Testing (`testing`)
+- `testing.assertions` (Test assertions and matchers): Fluent assertion APIs and composable matcher libraries used inside test cases.
+  - Includes: AssertJ; Hamcrest
+  - Excludes: Test execution frameworks (use testing.framework); Mocking frameworks (use testing.mocking)
+  - OSS Taxonomy refs: function:testing, domain:testing
+- `testing.containers` (Integration test container orchestration): Programmatic lifecycle management of ephemeral Docker/OCI containers for integration tests.
+  - Includes: Testcontainers
+  - Excludes: Unit test runners (use testing.framework)
+  - OSS Taxonomy refs: function:testing, domain:testing
+- `testing.framework` (Test framework and runner): Unit and integration test authoring APIs, lifecycle annotations, and test execution engines.
+  - Includes: JUnit 5 Jupiter (API + engine), JUnit 4, TestNG
+  - Excludes: Mocking libraries (use testing.mocking); Assertion/matcher libraries (use testing.assertions)
+  - OSS Taxonomy refs: function:testing, domain:testing
+- `testing.http-mock` (HTTP test mocking and stubbing): Programmable HTTP mock servers for testing outbound HTTP client calls in isolation.
+  - Includes: WireMock
+  - Excludes: In-process object mocking (use testing.mocking); Production embedded HTTP servers (use http.server)
+  - OSS Taxonomy refs: function:mocking, domain:testing
+- `testing.mocking` (Mocking and test doubles): Creating mocks, stubs, spies, and verifying interactions in automated tests.
+  - Includes: Mockito
+  - Excludes: Test runners (use testing.framework); HTTP wire-level stub servers (use testing.http-mock)
+  - OSS Taxonomy refs: function:mocking, domain:testing
+
+### General and Specialized Utilities (`utility`)
+- `utility.classpath` (Classpath scanning and reflection discovery): Scanning runtime classpaths and metadata indexes to discover annotated classes, subtypes, or resources.
+  - Includes: org.reflections:reflections
+  - Excludes: JavaBean property mappers (use validation.object-mapping)
+  - OSS Taxonomy refs: function:reflection
+- `utility.cli` (Command-line argument parsing): Parsing CLI flags, subcommands, positional arguments, and generating usage help for command-line tools.
+  - Includes: Picocli; Apache Commons CLI
+  - Excludes: Grammar parser generators (use parsing.grammar)
+  - OSS Taxonomy refs: function:cli-parsing
+- `utility.collections` (Collection data structures): Specialized collection types, multimaps, tries, and collection decorators beyond the standard library.
+  - Includes: Apache Commons Collections 3.x and 4.x
+  - Excludes: Broad multi-purpose utility suites (use utility.general)
+  - OSS Taxonomy refs: function:data-structures
+- `utility.general` (General language utilities): Broad, multi-purpose core language helper suites spanning strings, primitives, preconditions, concurrency, and small data helpers.
+  - Includes: Google Guava; Apache Commons Lang
+  - Excludes: Specialized text algorithms (use utility.text); Stream and filesystem I/O helpers (use utility.io); Standalone collection libraries (use utility.collections)
+  - OSS Taxonomy refs: domain:utilities
+- `utility.io` (Stream and filesystem I/O utilities): Helpers for streams, readers, writers, file operations, and virtual filesystem abstractions.
+  - Includes: Apache Commons IO; Apache Commons VFS2
+  - Excludes: Archive compression containers (use serialization.compression); Network protocol clients (use utility.network-protocol)
+  - Differentiating traits: io_abstraction
+  - OSS Taxonomy refs: function:file-management
+- `utility.network-protocol` (Non-HTTP network protocol clients): Clients for specialized internet or file-transfer protocols such as SSH/SFTP, FTP, Telnet, or NNTP.
+  - Includes: JSch (SSH2/SFTP); Apache Commons Net (FTP/SMTP/NTP)
+  - Excludes: HTTP clients (use http.client); Message broker clients (use messaging.client)
+  - Differentiating traits: protocol
+  - OSS Taxonomy refs: domain:networking
+- `utility.object-pool` (Generic object pooling): Reusable generic object pooling independent of database JDBC connections.
+  - Includes: Apache Commons Pool 2
+  - Excludes: JDBC connection pools (use persistence.connection-pool); In-process caches (use caching.in-process)
+  - OSS Taxonomy refs: function:resource-management
+- `utility.text` (Specialized text processing): Dedicated algorithms for text escaping, string interpolation, edit distance, and similarity beyond basic language helpers.
+  - Includes: Apache Commons Text
+  - Excludes: Broad general language helpers (use utility.general)
+  - OSS Taxonomy refs: function:text-processing
+
+### Validation and Object Mapping (`validation`)
+- `validation.object-mapping` (Object and bean mapping): Copying or transforming data between JavaBeans, DTOs, and domain models via code generation or reflection.
+  - Includes: MapStruct, ModelMapper, Dozer; Apache Commons BeanUtils
+  - Excludes: JSON serialization/deserialization (use serialization.json); IoC bean containers (use runtime.di-container)
+  - OSS Taxonomy refs: function:data-transformation
+- `validation.schema` (Data and schema validation): Declarative constraint and schema validation for domain objects, DTOs, API payloads, and configuration models.
+  - Includes: Jakarta Bean Validation API and Hibernate Validator (Java); Pydantic and Marshmallow (Python), Zod/Joi (JS/TS)
+  - Excludes: Object-to-object DTO mappers (use validation.object-mapping)
+  - OSS Taxonomy refs: function:validation
+
+### Web Frameworks, Templating, and Assets (`web`)
+- `web.api-docs` (OpenAPI / API documentation): Generating and serving OpenAPI/Swagger specifications and interactive API documentation from application endpoints.
+  - Includes: springdoc-openapi modules
+  - Excludes: Web application frameworks themselves (use web.framework)
+  - OSS Taxonomy refs: domain:api-development, function:documentation
+- `web.assets` (Packaged browser assets and locators): Static front-end CSS/icon/JS libraries packaged for JVM servers (WebJars) and runtime locators for those assets.
+  - Includes: WebJar CSS frameworks (Bootstrap) and icon packs (Font Awesome); WebJar locator bridges (webjars-locator-lite)
+  - Excludes: Server-side template engines (use web.templating)
+  - OSS Taxonomy refs: domain:web-development, layer:frontend
+- `web.framework` (Web application framework): Server-side HTTP request routing, controller dispatch, content negotiation, and web MVC or reactive application frameworks.
+  - Includes: Spring Web MVC and Spring WebFlux; Framework web starters / meta-packages (with role: supporting)
+  - Excludes: Underlying embedded servlet containers (use http.server); Server-side HTML template engines (use web.templating); Outbound-only HTTP clients (use http.client)
+  - OSS Taxonomy refs: domain:web-development, layer:backend
+- `web.templating` (Server-side templating engine): Rendering server-side HTML, email, or text views from templates and model data.
+  - Includes: Thymeleaf; Apache FreeMarker
+  - Excludes: Web MVC routing frameworks (use web.framework); Static CSS/JS browser assets (use web.assets)
+  - OSS Taxonomy refs: function:templating, domain:web-development
+

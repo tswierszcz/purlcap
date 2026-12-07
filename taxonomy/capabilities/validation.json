@@ -1,0 +1,56 @@
+{
+  "schema_version": "0.1",
+  "domain": "validation",
+  "name": "Validation and Object Mapping",
+  "description": "Declarative bean/schema validation and DTO/JavaBean property mapping libraries.",
+  "capabilities": [
+    {
+      "id": "validation.schema",
+      "name": "Data and schema validation",
+      "definition": "Declarative constraint and schema validation for domain objects, DTOs, API payloads, and configuration models.",
+      "includes": [
+        "Jakarta Bean Validation API and Hibernate Validator (Java)",
+        "Pydantic and Marshmallow (Python), Zod/Joi (JS/TS)"
+      ],
+      "excludes": [
+        "Object-to-object DTO mappers (use validation.object-mapping)"
+      ],
+      "comparability": {
+        "comparable_roles": [
+          "implementation"
+        ],
+        "notes": "Compare concrete validation implementations (e.g. Pydantic vs Marshmallow); specification APIs, native core kernels (pydantic-core), and framework starters cooperate with the implementation."
+      },
+      "v1_key": "public:validation-schema",
+      "legacy_categories": [
+        "validation"
+      ],
+      "oss_taxonomy_refs": [
+        "function:validation"
+      ]
+    },
+    {
+      "id": "validation.object-mapping",
+      "name": "Object and bean mapping",
+      "definition": "Copying or transforming data between JavaBeans, DTOs, and domain models via code generation or reflection.",
+      "includes": [
+        "MapStruct, ModelMapper, Dozer",
+        "Apache Commons BeanUtils"
+      ],
+      "excludes": [
+        "JSON serialization/deserialization (use serialization.json)",
+        "IoC bean containers (use runtime.di-container)"
+      ],
+      "comparability": {
+        "comparable_roles": [
+          "implementation"
+        ],
+        "notes": "Multiple object mapping libraries (e.g. ModelMapper vs Dozer vs MapStruct) are a common consolidation candidate; note that MapStruct splits compile-time codegen from runtime annotations."
+      },
+      "v1_key": "public:validation-object-mapping",
+      "oss_taxonomy_refs": [
+        "function:data-transformation"
+      ]
+    }
+  ]
+}

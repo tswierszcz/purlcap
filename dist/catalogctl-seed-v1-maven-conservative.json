@@ -1,0 +1,1886 @@
+{
+  "categories": [
+    {
+      "key": "public:caching-distributed-redis",
+      "name": "Distributed cache and key-value client (redis)"
+    },
+    {
+      "key": "public:caching-in-process",
+      "name": "In-process caching"
+    },
+    {
+      "key": "public:caching-in-process-api",
+      "name": "In-process caching (API)"
+    },
+    {
+      "key": "public:http-client",
+      "name": "HTTP client"
+    },
+    {
+      "key": "public:http-server",
+      "name": "Embedded HTTP server engine"
+    },
+    {
+      "key": "public:logging-core",
+      "name": "Application logging"
+    },
+    {
+      "key": "public:logging-core-api",
+      "name": "Application logging (API)"
+    },
+    {
+      "key": "public:messaging-client-amqp",
+      "name": "Message broker client (amqp)"
+    },
+    {
+      "key": "public:messaging-client-kafka",
+      "name": "Message broker client (kafka)"
+    },
+    {
+      "key": "public:observability-metrics",
+      "name": "Metrics instrumentation"
+    },
+    {
+      "key": "public:observability-tracing",
+      "name": "Distributed tracing and telemetry SDK"
+    },
+    {
+      "key": "public:parsing-expression-object-xpath",
+      "name": "Expression and object-graph evaluation (object-xpath)"
+    },
+    {
+      "key": "public:parsing-expression-script-expression",
+      "name": "Expression and object-graph evaluation (script-expression)"
+    },
+    {
+      "key": "public:persistence-connection-pool",
+      "name": "Database connection pool"
+    },
+    {
+      "key": "public:persistence-db-driver-h2",
+      "name": "Database wire-protocol driver (h2)"
+    },
+    {
+      "key": "public:persistence-db-driver-mariadb",
+      "name": "Database wire-protocol driver (mariadb)"
+    },
+    {
+      "key": "public:persistence-db-driver-mssql",
+      "name": "Database wire-protocol driver (mssql)"
+    },
+    {
+      "key": "public:persistence-db-driver-mysql",
+      "name": "Database wire-protocol driver (mysql)"
+    },
+    {
+      "key": "public:persistence-db-driver-oracle",
+      "name": "Database wire-protocol driver (oracle)"
+    },
+    {
+      "key": "public:persistence-db-driver-postgresql",
+      "name": "Database wire-protocol driver (postgresql)"
+    },
+    {
+      "key": "public:persistence-orm",
+      "name": "ORM and SQL persistence"
+    },
+    {
+      "key": "public:persistence-schema-migration",
+      "name": "Database schema migration"
+    },
+    {
+      "key": "public:runtime-di-container",
+      "name": "Dependency injection and IoC container"
+    },
+    {
+      "key": "public:runtime-scheduling",
+      "name": "Job scheduling and cron orchestration"
+    },
+    {
+      "key": "public:security-crypto",
+      "name": "Cryptographic provider and primitives"
+    },
+    {
+      "key": "public:security-framework",
+      "name": "Application security framework"
+    },
+    {
+      "key": "public:security-jwt",
+      "name": "JWT and JOSE token processing"
+    },
+    {
+      "key": "public:serialization-binary-avro",
+      "name": "Schema-based binary serialization (avro)"
+    },
+    {
+      "key": "public:serialization-binary-protobuf",
+      "name": "Schema-based binary serialization (protobuf)"
+    },
+    {
+      "key": "public:serialization-compression",
+      "name": "Archive and compression formats"
+    },
+    {
+      "key": "public:serialization-encoding",
+      "name": "Binary and text encoding codecs"
+    },
+    {
+      "key": "public:serialization-json",
+      "name": "JSON processing and binding"
+    },
+    {
+      "key": "public:serialization-xml-binding",
+      "name": "XML processing, binding, and XPath (binding)"
+    },
+    {
+      "key": "public:serialization-xml-entity-catalog",
+      "name": "XML processing, binding, and XPath (entity-catalog)"
+    },
+    {
+      "key": "public:serialization-xml-xslt-xpath",
+      "name": "XML processing, binding, and XPath (xslt-xpath)"
+    },
+    {
+      "key": "public:serialization-yaml",
+      "name": "YAML processing"
+    },
+    {
+      "key": "public:testing-assertions",
+      "name": "Test assertions and matchers"
+    },
+    {
+      "key": "public:testing-containers",
+      "name": "Integration test container orchestration"
+    },
+    {
+      "key": "public:testing-framework",
+      "name": "Test framework and runner"
+    },
+    {
+      "key": "public:testing-framework-api",
+      "name": "Test framework and runner (API)"
+    },
+    {
+      "key": "public:testing-http-mock",
+      "name": "HTTP test mocking and stubbing"
+    },
+    {
+      "key": "public:testing-mocking",
+      "name": "Mocking and test doubles"
+    },
+    {
+      "key": "public:utility-classpath",
+      "name": "Classpath scanning and reflection discovery"
+    },
+    {
+      "key": "public:utility-cli",
+      "name": "Command-line argument parsing"
+    },
+    {
+      "key": "public:utility-collections",
+      "name": "Collection data structures"
+    },
+    {
+      "key": "public:utility-general",
+      "name": "General language utilities"
+    },
+    {
+      "key": "public:utility-io-stream-file",
+      "name": "Stream and filesystem I/O utilities (stream-file)"
+    },
+    {
+      "key": "public:utility-io-virtual-fs",
+      "name": "Stream and filesystem I/O utilities (virtual-fs)"
+    },
+    {
+      "key": "public:utility-network-protocol-ftp-internet-suite",
+      "name": "Non-HTTP network protocol clients (ftp-internet-suite)"
+    },
+    {
+      "key": "public:utility-network-protocol-ssh-sftp",
+      "name": "Non-HTTP network protocol clients (ssh-sftp)"
+    },
+    {
+      "key": "public:utility-object-pool",
+      "name": "Generic object pooling"
+    },
+    {
+      "key": "public:utility-text",
+      "name": "Specialized text processing"
+    },
+    {
+      "key": "public:validation-object-mapping",
+      "name": "Object and bean mapping"
+    },
+    {
+      "key": "public:validation-schema",
+      "name": "Data and schema validation"
+    },
+    {
+      "key": "public:web-framework",
+      "name": "Web application framework"
+    },
+    {
+      "key": "public:web-templating",
+      "name": "Server-side templating engine"
+    }
+  ],
+  "proposals": [
+    {
+      "package_key": "maven:ch.qos.logback:logback-classic",
+      "category_keys": [
+        "public:logging-core"
+      ],
+      "evidence": [
+        {
+          "url": "https://logback.qos.ch/manual/introduction.html",
+          "summary": "Concrete Logback logging engine natively implementing the SLF4J API."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:ch.qos.logback:logback-core",
+      "category_keys": [],
+      "evidence": [
+        {
+          "url": "https://logback.qos.ch/manual/introduction.html",
+          "summary": "Foundation module providing appenders, encoders, and configuration primitives for logback-classic. [Role: supporting; intentionally ungrouped in flat v1 projection to avoid false overlap.]"
+        }
+      ]
+    },
+    {
+      "package_key": "maven:com.auth0:java-jwt",
+      "category_keys": [
+        "public:security-jwt"
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/auth0/java-jwt",
+          "summary": "Auth0 Java implementation of JSON Web Token signing and verification."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:com.fasterxml.jackson.core:jackson-annotations",
+      "category_keys": [],
+      "evidence": [
+        {
+          "url": "https://github.com/FasterXML/jackson-annotations",
+          "summary": "Mapping annotation contract for Jackson; provides no JSON parser or serializer. [Role: api; intentionally ungrouped in flat v1 projection to avoid false overlap.]"
+        }
+      ]
+    },
+    {
+      "package_key": "maven:com.fasterxml.jackson.core:jackson-core",
+      "category_keys": [],
+      "evidence": [
+        {
+          "url": "https://github.com/FasterXML/jackson-core",
+          "summary": "Low-level streaming JSON parser and generator foundation used by jackson-databind. [Role: supporting; intentionally ungrouped in flat v1 projection to avoid false overlap.]"
+        }
+      ]
+    },
+    {
+      "package_key": "maven:com.fasterxml.jackson.core:jackson-databind",
+      "category_keys": [
+        "public:serialization-json"
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/FasterXML/jackson-databind",
+          "summary": "General-purpose JSON data-binding engine mapping Java objects to and from JSON."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:com.fasterxml.jackson.dataformat:jackson-dataformat-yaml",
+      "category_keys": [],
+      "evidence": [
+        {
+          "url": "https://github.com/FasterXML/jackson-dataformats-text",
+          "summary": "Jackson dataformat extension supporting YAML reading and writing atop SnakeYAML. [Role: supporting; intentionally ungrouped in flat v1 projection to avoid false overlap.]"
+        }
+      ]
+    },
+    {
+      "package_key": "maven:com.fasterxml.jackson.datatype:jackson-datatype-hibernate6",
+      "category_keys": [],
+      "evidence": [
+        {
+          "url": "https://github.com/FasterXML/jackson-datatype-hibernate",
+          "summary": "Jackson datatype module handling Hibernate 6 lazy proxies and persistent collections. [Role: supporting; intentionally ungrouped in flat v1 projection to avoid false overlap.]"
+        }
+      ]
+    },
+    {
+      "package_key": "maven:com.fasterxml.jackson.datatype:jackson-datatype-hppc",
+      "category_keys": [],
+      "evidence": [
+        {
+          "url": "https://github.com/FasterXML/jackson-datatypes-collections",
+          "summary": "Jackson datatype module adding serialization support for HPPC primitive collections. [Role: supporting; intentionally ungrouped in flat v1 projection to avoid false overlap.]"
+        }
+      ]
+    },
+    {
+      "package_key": "maven:com.fasterxml.jackson.datatype:jackson-datatype-jsr310",
+      "category_keys": [],
+      "evidence": [
+        {
+          "url": "https://github.com/FasterXML/jackson-modules-java8",
+          "summary": "Jackson datatype module adding java.time serialization support to jackson-databind. [Role: supporting; intentionally ungrouped in flat v1 projection to avoid false overlap.]"
+        }
+      ]
+    },
+    {
+      "package_key": "maven:com.fasterxml.jackson.module:jackson-module-jaxb-annotations",
+      "category_keys": [],
+      "evidence": [
+        {
+          "url": "https://github.com/FasterXML/jackson-modules-base",
+          "summary": "Jackson module interpreting JAXB annotations during JSON object binding. [Role: supporting; intentionally ungrouped in flat v1 projection to avoid false overlap.]"
+        }
+      ]
+    },
+    {
+      "package_key": "maven:com.github.ben-manes.caffeine:caffeine",
+      "category_keys": [
+        "public:caching-in-process"
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/ben-manes/caffeine",
+          "summary": "High-performance in-process Java caching library; core artifact alone does not include the separate JCache adapter."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:com.github.ben-manes.caffeine:jcache",
+      "category_keys": [],
+      "evidence": [
+        {
+          "url": "https://github.com/ben-manes/caffeine",
+          "summary": "JSR-107 JCache provider adapter bridging Caffeine core to javax.cache:cache-api. [Role: bridge; intentionally ungrouped in flat v1 projection to avoid false overlap.]"
+        }
+      ]
+    },
+    {
+      "package_key": "maven:com.github.dozermapper:dozer-core",
+      "category_keys": [
+        "public:validation-object-mapping"
+      ],
+      "evidence": [
+        {
+          "url": "https://dozermapper.github.io/",
+          "summary": "JavaBean-to-JavaBean recursive mapping implementation."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:com.google.code.gson:gson",
+      "category_keys": [
+        "public:serialization-json"
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/google/gson",
+          "summary": "Java serialization/deserialization library converting Java objects to and from JSON."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:com.google.guava:guava",
+      "category_keys": [
+        "public:utility-general"
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/google/guava",
+          "summary": "Google core Java libraries spanning immutable collections, caching, classpath, and general helpers; no blanket substitution for Commons Lang."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:com.google.protobuf:protobuf-java",
+      "category_keys": [
+        "public:serialization-binary-protobuf"
+      ],
+      "evidence": [
+        {
+          "url": "https://protobuf.dev/",
+          "summary": "Protocol Buffers Java runtime for schema-driven binary serialization."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:com.h2database:h2",
+      "category_keys": [
+        "public:persistence-db-driver-h2"
+      ],
+      "evidence": [
+        {
+          "url": "https://www.h2database.com/html/main.html",
+          "summary": "H2 embedded relational database and JDBC driver, often used in local/default profiles alongside production drivers."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:com.jcraft:jsch",
+      "category_keys": [
+        "public:utility-network-protocol-ssh-sftp"
+      ],
+      "evidence": [
+        {
+          "url": "https://www.jcraft.com/jsch/",
+          "summary": "Pure Java SSH2 and SFTP protocol client; not interchangeable with HTTP or FTP clients."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:com.microsoft.sqlserver:mssql-jdbc",
+      "category_keys": [
+        "public:persistence-db-driver-mssql"
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/microsoft/mssql-jdbc",
+          "summary": "Microsoft JDBC Driver for SQL Server."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:com.mysql:mysql-connector-j",
+      "category_keys": [
+        "public:persistence-db-driver-mysql"
+      ],
+      "evidence": [
+        {
+          "url": "https://dev.mysql.com/doc/connector-j/en/",
+          "summary": "Official MySQL JDBC driver; specific to MySQL protocol and dialect."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:com.nimbusds:nimbus-jose-jwt",
+      "category_keys": [
+        "public:security-jwt"
+      ],
+      "evidence": [
+        {
+          "url": "https://connect2id.com/products/nimbus-jose-jwt",
+          "summary": "Nimbus JOSE and JWT implementation for signing, encrypting, and validating JWTs."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:com.oracle.database.jdbc:ojdbc11",
+      "category_keys": [
+        "public:persistence-db-driver-oracle"
+      ],
+      "evidence": [
+        {
+          "url": "https://www.oracle.com/database/technologies/appdev/jdbc.html",
+          "summary": "Oracle Database JDBC thin driver for JDK 11+."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:com.rabbitmq:amqp-client",
+      "category_keys": [
+        "public:messaging-client-amqp"
+      ],
+      "evidence": [
+        {
+          "url": "https://www.rabbitmq.com/client-libraries/java-client",
+          "summary": "Official RabbitMQ Java AMQP 0-9-1 client library."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:com.squareup.okhttp3:okhttp",
+      "category_keys": [
+        "public:http-client"
+      ],
+      "evidence": [
+        {
+          "url": "https://square.github.io/okhttp/",
+          "summary": "Square OkHttp outbound HTTP/1.1 and HTTP/2 client library for JVM and Android."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:com.zaxxer:HikariCP",
+      "category_keys": [
+        "public:persistence-connection-pool"
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/brettwooldridge/HikariCP",
+          "summary": "High-performance JDBC connection pool; requires a database JDBC driver."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:commons-beanutils:commons-beanutils",
+      "category_keys": [
+        "public:validation-object-mapping"
+      ],
+      "evidence": [
+        {
+          "url": "https://commons.apache.org/proper/commons-beanutils/",
+          "summary": "Reflection and property-copying utilities for JavaBeans; distinct from IoC containers."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:commons-cli:commons-cli",
+      "category_keys": [
+        "public:utility-cli"
+      ],
+      "evidence": [
+        {
+          "url": "https://commons.apache.org/proper/commons-cli/",
+          "summary": "Apache Commons CLI library for parsing command-line options."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:commons-codec:commons-codec",
+      "category_keys": [
+        "public:serialization-encoding"
+      ],
+      "evidence": [
+        {
+          "url": "https://commons.apache.org/proper/commons-codec/",
+          "summary": "Encoders and decoders for Base64, hexadecimal, URL, and phonetic encodings; not an archive library."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:commons-collections:commons-collections",
+      "category_keys": [
+        "public:utility-collections"
+      ],
+      "evidence": [
+        {
+          "url": "https://commons.apache.org/proper/commons-collections/",
+          "summary": "Legacy pre-generics Apache Commons Collections 3.x; distinct API generation from commons-collections4."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:commons-httpclient:commons-httpclient",
+      "category_keys": [
+        "public:http-client"
+      ],
+      "evidence": [
+        {
+          "url": "https://hc.apache.org/httpclient-legacy/",
+          "summary": "End-of-life legacy Jakarta Commons HttpClient 3.x high-level HTTP client."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:commons-io:commons-io",
+      "category_keys": [
+        "public:utility-io-stream-file"
+      ],
+      "evidence": [
+        {
+          "url": "https://commons.apache.org/proper/commons-io/",
+          "summary": "Helpers for Java streams, readers, writers, and local file operations."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:commons-jxpath:commons-jxpath",
+      "category_keys": [
+        "public:parsing-expression-object-xpath"
+      ],
+      "evidence": [
+        {
+          "url": "https://commons.apache.org/proper/commons-jxpath/",
+          "summary": "XPath interpreter operating over Java object graphs rather than general scripting expressions."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:commons-logging:commons-logging",
+      "category_keys": [
+        "public:logging-core-api"
+      ],
+      "evidence": [
+        {
+          "url": "https://commons.apache.org/proper/commons-logging/",
+          "summary": "Apache Commons Logging facade abstracting underlying logging engines; distinct from concrete logging implementations."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:commons-net:commons-net",
+      "category_keys": [
+        "public:utility-network-protocol-ftp-internet-suite"
+      ],
+      "evidence": [
+        {
+          "url": "https://commons.apache.org/proper/commons-net/",
+          "summary": "Clients for classic Internet protocols including FTP, SMTP, Telnet, and NTP."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:info.picocli:picocli",
+      "category_keys": [
+        "public:utility-cli"
+      ],
+      "evidence": [
+        {
+          "url": "https://picocli.info/",
+          "summary": "Annotation-driven Java command-line argument and subcommand parser."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:io.github.openfeign:feign-core",
+      "category_keys": [
+        "public:http-client"
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/OpenFeign/feign",
+          "summary": "Declarative Java HTTP client binder with pluggable HTTP transports and codecs."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:io.jsonwebtoken:jjwt-api",
+      "category_keys": [],
+      "evidence": [
+        {
+          "url": "https://github.com/jwtk/jjwt",
+          "summary": "JJWT compile-time API for building and parsing JSON Web Tokens; requires jjwt-impl at runtime. [Role: api; intentionally ungrouped in flat v1 projection to avoid false overlap.]"
+        }
+      ]
+    },
+    {
+      "package_key": "maven:io.jsonwebtoken:jjwt-impl",
+      "category_keys": [
+        "public:security-jwt"
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/jwtk/jjwt",
+          "summary": "JJWT runtime implementation engine."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:io.lettuce:lettuce-core",
+      "category_keys": [
+        "public:caching-distributed-redis"
+      ],
+      "evidence": [
+        {
+          "url": "https://lettuce.io/",
+          "summary": "Non-blocking Netty-based Java Redis client for distributed caching and key-value access."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:io.micrometer:micrometer-core",
+      "category_keys": [
+        "public:observability-metrics"
+      ],
+      "evidence": [
+        {
+          "url": "https://micrometer.io/docs",
+          "summary": "Vendor-neutral JVM metrics instrumentation core and meter registry abstraction."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:io.micrometer:micrometer-registry-prometheus",
+      "category_keys": [],
+      "evidence": [
+        {
+          "url": "https://micrometer.io/docs/registry/prometheus",
+          "summary": "Micrometer Prometheus registry exporter using the current Prometheus Java client. [Role: bridge; intentionally ungrouped in flat v1 projection to avoid false overlap.]"
+        }
+      ]
+    },
+    {
+      "package_key": "maven:io.micrometer:micrometer-registry-prometheus-simpleclient",
+      "category_keys": [],
+      "evidence": [
+        {
+          "url": "https://micrometer.io/docs/registry/prometheus",
+          "summary": "Micrometer Prometheus exporter targeting legacy Prometheus simpleclient. [Role: bridge; intentionally ungrouped in flat v1 projection to avoid false overlap.]"
+        }
+      ]
+    },
+    {
+      "package_key": "maven:io.opentelemetry:opentelemetry-api",
+      "category_keys": [],
+      "evidence": [
+        {
+          "url": "https://opentelemetry.io/docs/languages/java/",
+          "summary": "OpenTelemetry instrumentation API for spans, context propagation, and metrics. [Role: api; intentionally ungrouped in flat v1 projection to avoid false overlap.]"
+        }
+      ]
+    },
+    {
+      "package_key": "maven:io.opentelemetry:opentelemetry-sdk",
+      "category_keys": [
+        "public:observability-tracing"
+      ],
+      "evidence": [
+        {
+          "url": "https://opentelemetry.io/docs/languages/java/",
+          "summary": "OpenTelemetry Java SDK runtime implementing opentelemetry-api."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:io.undertow:undertow-core",
+      "category_keys": [
+        "public:http-server"
+      ],
+      "evidence": [
+        {
+          "url": "https://undertow.io/",
+          "summary": "Undertow non-blocking and blocking embedded HTTP server engine."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:jakarta.annotation:jakarta.annotation-api",
+      "category_keys": [],
+      "evidence": [
+        {
+          "url": "https://jakarta.ee/specifications/annotations/",
+          "summary": "Common lifecycle and resource injection annotations (@PostConstruct, @PreDestroy, @Resource). [Role: api; intentionally ungrouped in flat v1 projection to avoid false overlap.]"
+        }
+      ]
+    },
+    {
+      "package_key": "maven:jakarta.json:jakarta.json-api",
+      "category_keys": [],
+      "evidence": [
+        {
+          "url": "https://jakarta.ee/specifications/jsonp/",
+          "summary": "Jakarta JSON Processing specification API without a concrete parser implementation. [Role: api; intentionally ungrouped in flat v1 projection to avoid false overlap.]"
+        }
+      ]
+    },
+    {
+      "package_key": "maven:jakarta.persistence:jakarta.persistence-api",
+      "category_keys": [],
+      "evidence": [
+        {
+          "url": "https://jakarta.ee/specifications/persistence/",
+          "summary": "Jakarta Persistence (JPA) specification API; requires a concrete provider such as Hibernate. [Role: api; intentionally ungrouped in flat v1 projection to avoid false overlap.]"
+        }
+      ]
+    },
+    {
+      "package_key": "maven:jakarta.transaction:jakarta.transaction-api",
+      "category_keys": [],
+      "evidence": [
+        {
+          "url": "https://jakarta.ee/specifications/transactions/1.3/",
+          "summary": "Jakarta Transactions (JTA) demarcation contract; not a JDBC pool or transaction manager implementation. [Role: api; intentionally ungrouped in flat v1 projection to avoid false overlap.]"
+        }
+      ]
+    },
+    {
+      "package_key": "maven:jakarta.validation:jakarta.validation-api",
+      "category_keys": [],
+      "evidence": [
+        {
+          "url": "https://jakarta.ee/specifications/bean-validation/",
+          "summary": "Jakarta Bean Validation API annotations and contracts without a validation engine. [Role: api; intentionally ungrouped in flat v1 projection to avoid false overlap.]"
+        }
+      ]
+    },
+    {
+      "package_key": "maven:jakarta.xml.bind:jakarta.xml.bind-api",
+      "category_keys": [],
+      "evidence": [
+        {
+          "url": "https://jakarta.ee/specifications/xml-binding/",
+          "summary": "Jakarta XML Binding (JAXB) specification API; requires a runtime provider. [Role: api; intentionally ungrouped in flat v1 projection to avoid false overlap.]"
+        }
+      ]
+    },
+    {
+      "package_key": "maven:javax.cache:cache-api",
+      "category_keys": [
+        "public:caching-in-process-api"
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/jsr107/jsr107spec",
+          "summary": "JSR-107 JCache specification API defining caching interfaces without providing a storage engine."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:junit:junit",
+      "category_keys": [
+        "public:testing-framework"
+      ],
+      "evidence": [
+        {
+          "url": "https://junit.org/junit4/",
+          "summary": "Legacy JUnit 4 combined test API and runner; superseded by JUnit 5 Jupiter."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:net.sf.saxon:Saxon-HE",
+      "category_keys": [
+        "public:serialization-xml-xslt-xpath"
+      ],
+      "evidence": [
+        {
+          "url": "https://www.saxonica.com/products/products.xml",
+          "summary": "Saxon Home Edition XSLT, XQuery, and XPath processor; distinct from JAXB binding and ANTLR grammar parsing."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.antlr:antlr4-runtime",
+      "category_keys": [],
+      "evidence": [
+        {
+          "url": "https://www.antlr.org/",
+          "summary": "Runtime library required by lexers and parsers generated by ANTLR 4. [Role: supporting; intentionally ungrouped in flat v1 projection to avoid false overlap.]"
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.apache.avro:avro",
+      "category_keys": [
+        "public:serialization-binary-avro"
+      ],
+      "evidence": [
+        {
+          "url": "https://avro.apache.org/",
+          "summary": "Apache Avro Java runtime for schema-based binary data serialization."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.apache.commons:commons-collections4",
+      "category_keys": [
+        "public:utility-collections"
+      ],
+      "evidence": [
+        {
+          "url": "https://commons.apache.org/proper/commons-collections/",
+          "summary": "Modern generics-based Apache Commons Collections 4.x."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.apache.commons:commons-compress",
+      "category_keys": [
+        "public:serialization-compression"
+      ],
+      "evidence": [
+        {
+          "url": "https://commons.apache.org/proper/commons-compress/",
+          "summary": "Archive and compression library for ar, cpio, tar, zip, gzip, bzip2, and related formats."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.apache.commons:commons-dbcp2",
+      "category_keys": [
+        "public:persistence-connection-pool"
+      ],
+      "evidence": [
+        {
+          "url": "https://commons.apache.org/proper/commons-dbcp/",
+          "summary": "Apache Commons DBCP 2 JDBC connection pool built on Commons Pool 2."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.apache.commons:commons-jexl",
+      "category_keys": [
+        "public:parsing-expression-script-expression"
+      ],
+      "evidence": [
+        {
+          "url": "https://commons.apache.org/proper/commons-jexl/",
+          "summary": "Dynamic scripting expression language evaluator over Java objects."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.apache.commons:commons-lang3",
+      "category_keys": [
+        "public:utility-general"
+      ],
+      "evidence": [
+        {
+          "url": "https://commons.apache.org/proper/commons-lang/",
+          "summary": "General helpers for Java core types, strings, numbers, and reflection; broad utility overlap with Guava requires call-site verification."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.apache.commons:commons-pool2",
+      "category_keys": [
+        "public:utility-object-pool"
+      ],
+      "evidence": [
+        {
+          "url": "https://commons.apache.org/proper/commons-pool/",
+          "summary": "Generic Java object pooling library; often used underneath JDBC or client pools."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.apache.commons:commons-text",
+      "category_keys": [
+        "public:utility-text"
+      ],
+      "evidence": [
+        {
+          "url": "https://commons.apache.org/proper/commons-text/",
+          "summary": "Specialized string algorithms including escaping, substitution, and similarity; separate from general utilities."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.apache.commons:commons-vfs2",
+      "category_keys": [
+        "public:utility-io-virtual-fs"
+      ],
+      "evidence": [
+        {
+          "url": "https://commons.apache.org/proper/commons-vfs/",
+          "summary": "Virtual filesystem API over pluggable local and remote protocol providers; distinct from simple stream utilities."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.apache.httpcomponents.client5:httpclient5",
+      "category_keys": [
+        "public:http-client"
+      ],
+      "evidence": [
+        {
+          "url": "https://hc.apache.org/httpcomponents-client-5.5.x/",
+          "summary": "Apache HttpComponents 5.x high-level HTTP/1.1 and HTTP/2 client."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.apache.httpcomponents.core5:httpcore5",
+      "category_keys": [],
+      "evidence": [
+        {
+          "url": "https://hc.apache.org/httpcomponents-core-5.3.x/",
+          "summary": "HttpComponents 5 low-level HTTP transport foundation used by httpclient5. [Role: supporting; intentionally ungrouped in flat v1 projection to avoid false overlap.]"
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.apache.httpcomponents.core5:httpcore5-h2",
+      "category_keys": [],
+      "evidence": [
+        {
+          "url": "https://hc.apache.org/httpcomponents-core-5.3.x/",
+          "summary": "HTTP/2 protocol extension layered on HttpCore 5. [Role: supporting; intentionally ungrouped in flat v1 projection to avoid false overlap.]"
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.apache.httpcomponents:httpclient",
+      "category_keys": [
+        "public:http-client"
+      ],
+      "evidence": [
+        {
+          "url": "https://hc.apache.org/httpcomponents-client-4.5.x/",
+          "summary": "Apache HttpComponents 4.x high-level HTTP client; separate API generation from HttpClient 5."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.apache.httpcomponents:httpcore",
+      "category_keys": [],
+      "evidence": [
+        {
+          "url": "https://hc.apache.org/httpcomponents-core-4.4.x/",
+          "summary": "Low-level HTTP transport primitives underpinning Apache HttpClient 4.x. [Role: supporting; intentionally ungrouped in flat v1 projection to avoid false overlap.]"
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.apache.httpcomponents:httpcore-nio",
+      "category_keys": [],
+      "evidence": [
+        {
+          "url": "https://hc.apache.org/httpcomponents-core-4.4.x/",
+          "summary": "Non-blocking NIO HTTP transport extension layered on top of HttpCore 4.x. [Role: supporting; intentionally ungrouped in flat v1 projection to avoid false overlap.]"
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.apache.kafka:kafka-clients",
+      "category_keys": [
+        "public:messaging-client-kafka"
+      ],
+      "evidence": [
+        {
+          "url": "https://kafka.apache.org/documentation/",
+          "summary": "Official Apache Kafka producer, consumer, and admin Java client."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.apache.logging.log4j:log4j-1.2-api",
+      "category_keys": [],
+      "evidence": [
+        {
+          "url": "https://logging.apache.org/log4j/2.x/components.html",
+          "summary": "Compatibility bridge routing legacy Log4j 1.x calls into Log4j 2; not a competing logging engine. [Role: bridge; intentionally ungrouped in flat v1 projection to avoid false overlap.]"
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.apache.logging.log4j:log4j-api",
+      "category_keys": [
+        "public:logging-core-api"
+      ],
+      "evidence": [
+        {
+          "url": "https://logging.apache.org/log4j/2.x/components.html",
+          "summary": "Log4j 2 logging API separated from its runtime implementation; cooperates with log4j-core or routing bridges."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.apache.logging.log4j:log4j-core",
+      "category_keys": [
+        "public:logging-core"
+      ],
+      "evidence": [
+        {
+          "url": "https://logging.apache.org/log4j/2.x/components.html",
+          "summary": "Concrete Log4j 2 logging engine implementing log4j-api."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.apache.logging.log4j:log4j-slf4j2-impl",
+      "category_keys": [],
+      "evidence": [
+        {
+          "url": "https://logging.apache.org/log4j/2.x/log4j-slf4j2-impl.html",
+          "summary": "SLF4J 2 binding adapter delegating SLF4J calls to Log4j 2. [Role: bridge; intentionally ungrouped in flat v1 projection to avoid false overlap.]"
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.apache.logging.log4j:log4j-to-slf4j",
+      "category_keys": [],
+      "evidence": [
+        {
+          "url": "https://logging.apache.org/log4j/2.x/log4j-to-slf4j.html",
+          "summary": "Bridge redirecting Log4j 2 API calls to an SLF4J provider. [Role: bridge; intentionally ungrouped in flat v1 projection to avoid false overlap.]"
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.apache.tomcat.embed:tomcat-embed-core",
+      "category_keys": [
+        "public:http-server"
+      ],
+      "evidence": [
+        {
+          "url": "https://tomcat.apache.org/",
+          "summary": "Embedded Apache Tomcat HTTP and Servlet container engine."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.apache.tomcat:tomcat-jdbc",
+      "category_keys": [
+        "public:persistence-connection-pool"
+      ],
+      "evidence": [
+        {
+          "url": "https://tomcat.apache.org/tomcat-10.1-doc/jdbc-pool.html",
+          "summary": "Apache Tomcat standalone JDBC connection pooling module."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.assertj:assertj-core",
+      "category_keys": [
+        "public:testing-assertions"
+      ],
+      "evidence": [
+        {
+          "url": "https://assertj.github.io/doc/",
+          "summary": "Fluent Java assertion library for tests."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.bouncycastle:bcprov-jdk18on",
+      "category_keys": [
+        "public:security-crypto"
+      ],
+      "evidence": [
+        {
+          "url": "https://www.bouncycastle.org/",
+          "summary": "Bouncy Castle JCA/JCE cryptographic provider for Java 8 through 18+."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.eclipse.jetty:jetty-server",
+      "category_keys": [
+        "public:http-server"
+      ],
+      "evidence": [
+        {
+          "url": "https://jetty.org/",
+          "summary": "Eclipse Jetty embedded HTTP server engine."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.ehcache:ehcache",
+      "category_keys": [
+        "public:caching-in-process"
+      ],
+      "evidence": [
+        {
+          "url": "https://www.ehcache.org/documentation/",
+          "summary": "Ehcache 3 local/tiered caching engine with built-in JCache provider integration."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.flywaydb:flyway-core",
+      "category_keys": [
+        "public:persistence-schema-migration"
+      ],
+      "evidence": [
+        {
+          "url": "https://flywaydb.org/",
+          "summary": "Flyway versioned database schema migration engine."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.freemarker:freemarker",
+      "category_keys": [
+        "public:web-templating"
+      ],
+      "evidence": [
+        {
+          "url": "https://freemarker.apache.org/",
+          "summary": "Apache FreeMarker template engine generating HTML, email, and text output."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.glassfish.jaxb:jaxb-runtime",
+      "category_keys": [
+        "public:serialization-xml-binding"
+      ],
+      "evidence": [
+        {
+          "url": "https://eclipse-ee4j.github.io/jaxb-ri/",
+          "summary": "Reference implementation runtime for Jakarta XML Binding."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.hamcrest:hamcrest",
+      "category_keys": [
+        "public:testing-assertions"
+      ],
+      "evidence": [
+        {
+          "url": "https://hamcrest.org/JavaHamcrest/",
+          "summary": "Composable test matcher and assertion library."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.hibernate.orm:hibernate-core",
+      "category_keys": [
+        "public:persistence-orm"
+      ],
+      "evidence": [
+        {
+          "url": "https://hibernate.org/orm/",
+          "summary": "Hibernate ORM runtime engine and Jakarta Persistence provider."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.hibernate.orm:hibernate-jcache",
+      "category_keys": [],
+      "evidence": [
+        {
+          "url": "https://hibernate.org/orm/documentation/",
+          "summary": "Bridge integrating Hibernate ORM second-level caching with any JCache provider. [Role: bridge; intentionally ungrouped in flat v1 projection to avoid false overlap.]"
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.hibernate.validator:hibernate-validator",
+      "category_keys": [
+        "public:validation-schema"
+      ],
+      "evidence": [
+        {
+          "url": "https://hibernate.org/validator/",
+          "summary": "Reference implementation engine for Jakarta Bean Validation."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.jooq:jooq",
+      "category_keys": [
+        "public:persistence-orm"
+      ],
+      "evidence": [
+        {
+          "url": "https://www.jooq.org/",
+          "summary": "Type-safe SQL query builder and relational persistence library."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.json:json",
+      "category_keys": [
+        "public:serialization-json"
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/stleary/JSON-java",
+          "summary": "Reference JSON-java library providing JSONObject/JSONArray parsing and generation."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.junit.jupiter:junit-jupiter-api",
+      "category_keys": [
+        "public:testing-framework-api"
+      ],
+      "evidence": [
+        {
+          "url": "https://junit.org/junit5/docs/current/user-guide/",
+          "summary": "JUnit 5 Jupiter test authoring API annotations and assertions; executed by junit-jupiter-engine."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.junit.jupiter:junit-jupiter-engine",
+      "category_keys": [
+        "public:testing-framework"
+      ],
+      "evidence": [
+        {
+          "url": "https://junit.org/junit5/docs/current/user-guide/",
+          "summary": "JUnit 5 Jupiter runtime test execution engine."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.liquibase:liquibase-core",
+      "category_keys": [
+        "public:persistence-schema-migration"
+      ],
+      "evidence": [
+        {
+          "url": "https://www.liquibase.org/",
+          "summary": "Liquibase database schema change-tracking and migration engine."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.mapstruct:mapstruct",
+      "category_keys": [],
+      "evidence": [
+        {
+          "url": "https://mapstruct.org/",
+          "summary": "MapStruct mapping annotations and runtime contracts; code generation runs via a separate annotation processor. [Role: api; intentionally ungrouped in flat v1 projection to avoid false overlap.]"
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.mariadb.jdbc:mariadb-java-client",
+      "category_keys": [
+        "public:persistence-db-driver-mariadb"
+      ],
+      "evidence": [
+        {
+          "url": "https://mariadb.com/kb/en/about-mariadb-connector-j/",
+          "summary": "MariaDB Connector/J JDBC driver."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.mockito:mockito-core",
+      "category_keys": [
+        "public:testing-mocking"
+      ],
+      "evidence": [
+        {
+          "url": "https://site.mockito.org/",
+          "summary": "Mockito test double and mocking framework for Java."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.modelmapper:modelmapper",
+      "category_keys": [
+        "public:validation-object-mapping"
+      ],
+      "evidence": [
+        {
+          "url": "https://modelmapper.org/",
+          "summary": "Reflection-based Java object-to-object mapping library."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.mybatis:mybatis",
+      "category_keys": [
+        "public:persistence-orm"
+      ],
+      "evidence": [
+        {
+          "url": "https://mybatis.org/mybatis-3/",
+          "summary": "SQL mapper framework binding SQL statements and stored procedures to Java objects."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.postgresql:postgresql",
+      "category_keys": [
+        "public:persistence-db-driver-postgresql"
+      ],
+      "evidence": [
+        {
+          "url": "https://jdbc.postgresql.org/",
+          "summary": "Official PostgreSQL JDBC wire driver; requires PostgreSQL server compatibility and is not interchangeable with other database drivers."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.quartz-scheduler:quartz",
+      "category_keys": [
+        "public:runtime-scheduling"
+      ],
+      "evidence": [
+        {
+          "url": "https://www.quartz-scheduler.org/documentation/",
+          "summary": "Quartz job scheduling library supporting cron triggers and clustered persistence."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.redisson:redisson",
+      "category_keys": [
+        "public:caching-distributed-redis"
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/redisson/redisson",
+          "summary": "Redis Java client offering distributed caches, locks, and collections."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.reflections:reflections",
+      "category_keys": [
+        "public:utility-classpath"
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/ronmamo/reflections",
+          "summary": "Runtime classpath scanner indexing subtypes, annotations, and resources."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.slf4j:jcl-over-slf4j",
+      "category_keys": [],
+      "evidence": [
+        {
+          "url": "https://www.slf4j.org/legacy.html",
+          "summary": "Drop-in replacement bridging Jakarta Commons Logging calls into SLF4J. [Role: bridge; intentionally ungrouped in flat v1 projection to avoid false overlap.]"
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.slf4j:jul-to-slf4j",
+      "category_keys": [],
+      "evidence": [
+        {
+          "url": "https://www.slf4j.org/legacy.html",
+          "summary": "Bridge handler forwarding java.util.logging records to SLF4J. [Role: bridge; intentionally ungrouped in flat v1 projection to avoid false overlap.]"
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.slf4j:slf4j-api",
+      "category_keys": [
+        "public:logging-core-api"
+      ],
+      "evidence": [
+        {
+          "url": "https://www.slf4j.org/manual.html",
+          "summary": "SLF4J logging facade allowing a concrete logging backend to be bound at deployment time; not a logging implementation."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.slf4j:slf4j-simple",
+      "category_keys": [
+        "public:logging-core"
+      ],
+      "evidence": [
+        {
+          "url": "https://www.slf4j.org/manual.html",
+          "summary": "Simple stderr SLF4J logging provider implementation, commonly used in CLI tools."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.springdoc:springdoc-openapi-starter-webmvc-api",
+      "category_keys": [],
+      "evidence": [
+        {
+          "url": "https://springdoc.org/",
+          "summary": "Springdoc starter generating OpenAPI 3 specifications for Spring MVC endpoints. [Role: supporting; intentionally ungrouped in flat v1 projection to avoid false overlap.]"
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.springframework.amqp:spring-amqp",
+      "category_keys": [],
+      "evidence": [
+        {
+          "url": "https://spring.io/projects/spring-amqp",
+          "summary": "Spring messaging abstraction for AMQP brokers. [Role: bridge; intentionally ungrouped in flat v1 projection to avoid false overlap.]"
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.springframework.boot:spring-boot-devtools",
+      "category_keys": [],
+      "evidence": [
+        {
+          "url": "https://docs.spring.io/spring-boot/reference/using/devtools.html",
+          "summary": "Development-time automatic restart and live-reload tooling; usually optional and excluded from production jars. [Role: supporting; intentionally ungrouped in flat v1 projection to avoid false overlap.]"
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.springframework.boot:spring-boot-loader-tools",
+      "category_keys": [],
+      "evidence": [
+        {
+          "url": "https://docs.spring.io/spring-boot/reference/packaging/executable-jar.html",
+          "summary": "Executable archive repackaging support for Spring Boot build tooling. [Role: supporting; intentionally ungrouped in flat v1 projection to avoid false overlap.]"
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.springframework.boot:spring-boot-starter-actuator",
+      "category_keys": [],
+      "evidence": [
+        {
+          "url": "https://docs.spring.io/spring-boot/reference/actuator/index.html",
+          "summary": "Spring Boot Actuator starter adding health, info, and operational management endpoints. [Role: supporting; intentionally ungrouped in flat v1 projection to avoid false overlap.]"
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.springframework.boot:spring-boot-starter-aop",
+      "category_keys": [],
+      "evidence": [
+        {
+          "url": "https://docs.spring.io/spring-framework/reference/core/aop.html",
+          "summary": "Spring Boot starter enabling AspectJ-based AOP proxying in Spring applications. [Role: supporting; intentionally ungrouped in flat v1 projection to avoid false overlap.]"
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.springframework.boot:spring-boot-starter-cache",
+      "category_keys": [],
+      "evidence": [
+        {
+          "url": "https://docs.spring.io/spring-boot/reference/io/caching.html",
+          "summary": "Spring Boot cache abstraction starter; coordinates provider auto-configuration rather than providing an engine. [Role: supporting; intentionally ungrouped in flat v1 projection to avoid false overlap.]"
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.springframework.boot:spring-boot-starter-data-jpa",
+      "category_keys": [],
+      "evidence": [
+        {
+          "url": "https://docs.spring.io/spring-boot/reference/data/sql.html",
+          "summary": "Spring Boot starter bundling Spring Data JPA, Hibernate ORM, and JDBC connection pooling. [Role: supporting; intentionally ungrouped in flat v1 projection to avoid false overlap.]"
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.springframework.boot:spring-boot-starter-logging",
+      "category_keys": [],
+      "evidence": [
+        {
+          "url": "https://docs.spring.io/spring-boot/reference/features/logging.html",
+          "summary": "Spring Boot default logging dependency starter bundling Logback and SLF4J bridges. [Role: supporting; intentionally ungrouped in flat v1 projection to avoid false overlap.]"
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.springframework.boot:spring-boot-starter-mail",
+      "category_keys": [],
+      "evidence": [
+        {
+          "url": "https://docs.spring.io/spring-boot/reference/io/email.html",
+          "summary": "Spring Boot starter bundling JavaMail and Spring email sending auto-configuration. [Role: supporting; intentionally ungrouped in flat v1 projection to avoid false overlap.]"
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.springframework.boot:spring-boot-starter-oauth2-resource-server",
+      "category_keys": [],
+      "evidence": [
+        {
+          "url": "https://docs.spring.io/spring-boot/reference/web/spring-security.html",
+          "summary": "Spring Boot starter for OAuth2/JWT resource server protection atop Spring Security. [Role: supporting; intentionally ungrouped in flat v1 projection to avoid false overlap.]"
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.springframework.boot:spring-boot-starter-security",
+      "category_keys": [],
+      "evidence": [
+        {
+          "url": "https://docs.spring.io/spring-boot/reference/web/spring-security.html",
+          "summary": "Spring Boot starter bundling Spring Security auto-configuration. [Role: supporting; intentionally ungrouped in flat v1 projection to avoid false overlap.]"
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.springframework.boot:spring-boot-starter-thymeleaf",
+      "category_keys": [],
+      "evidence": [
+        {
+          "url": "https://docs.spring.io/spring-boot/reference/web/servlet.html",
+          "summary": "Spring Boot starter bundling Thymeleaf view rendering auto-configuration. [Role: supporting; intentionally ungrouped in flat v1 projection to avoid false overlap.]"
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.springframework.boot:spring-boot-starter-undertow",
+      "category_keys": [],
+      "evidence": [
+        {
+          "url": "https://docs.spring.io/spring-boot/reference/web/servlet.html",
+          "summary": "Spring Boot starter selecting Undertow as the embedded servlet container. [Role: supporting; intentionally ungrouped in flat v1 projection to avoid false overlap.]"
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.springframework.boot:spring-boot-starter-validation",
+      "category_keys": [],
+      "evidence": [
+        {
+          "url": "https://docs.spring.io/spring-boot/reference/io/validation.html",
+          "summary": "Spring Boot starter bundling Hibernate Validator and validation auto-configuration. [Role: supporting; intentionally ungrouped in flat v1 projection to avoid false overlap.]"
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.springframework.boot:spring-boot-starter-web",
+      "category_keys": [],
+      "evidence": [
+        {
+          "url": "https://docs.spring.io/spring-boot/reference/web/servlet.html",
+          "summary": "Spring Boot starter bundling Spring Web MVC and default servlet container auto-configuration. [Role: supporting; intentionally ungrouped in flat v1 projection to avoid false overlap.]"
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.springframework.boot:spring-boot-starter-webflux",
+      "category_keys": [],
+      "evidence": [
+        {
+          "url": "https://docs.spring.io/spring-boot/reference/web/reactive.html",
+          "summary": "Spring Boot starter bundling Spring WebFlux reactive stack. [Role: supporting; intentionally ungrouped in flat v1 projection to avoid false overlap.]"
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.springframework.boot:spring-boot-starter-webmvc",
+      "category_keys": [],
+      "evidence": [
+        {
+          "url": "https://docs.spring.io/spring-boot/reference/web/servlet.html",
+          "summary": "Spring Boot 4.x starter bundling Spring Web MVC; shares the Spring MVC family with spring-boot-starter-web. [Role: supporting; intentionally ungrouped in flat v1 projection to avoid false overlap.]"
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.springframework.data:spring-data-jpa",
+      "category_keys": [],
+      "evidence": [
+        {
+          "url": "https://spring.io/projects/spring-data-jpa",
+          "summary": "Spring repository abstraction layered over a Jakarta Persistence provider. [Role: bridge; intentionally ungrouped in flat v1 projection to avoid false overlap.]"
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.springframework.kafka:spring-kafka",
+      "category_keys": [],
+      "evidence": [
+        {
+          "url": "https://spring.io/projects/spring-kafka",
+          "summary": "Spring integration layer and listener container over kafka-clients. [Role: bridge; intentionally ungrouped in flat v1 projection to avoid false overlap.]"
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.springframework.security:spring-security-core",
+      "category_keys": [],
+      "evidence": [
+        {
+          "url": "https://docs.spring.io/spring-security/reference/",
+          "summary": "Core authentication and access-control primitives for Spring Security. [Role: supporting; intentionally ungrouped in flat v1 projection to avoid false overlap.]"
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.springframework.security:spring-security-data",
+      "category_keys": [],
+      "evidence": [
+        {
+          "url": "https://docs.spring.io/spring-security/reference/features/integrations/data.html",
+          "summary": "Integration module enabling Spring Security expressions inside Spring Data queries. [Role: bridge; intentionally ungrouped in flat v1 projection to avoid false overlap.]"
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.springframework.security:spring-security-web",
+      "category_keys": [
+        "public:security-framework"
+      ],
+      "evidence": [
+        {
+          "url": "https://docs.spring.io/spring-security/reference/servlet/architecture.html",
+          "summary": "Servlet filter-chain security enforcement implementation for Spring Security."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.springframework:spring-beans",
+      "category_keys": [],
+      "evidence": [
+        {
+          "url": "https://docs.spring.io/spring-framework/reference/core/beans/introduction.html",
+          "summary": "Spring BeanFactory and dependency wiring infrastructure complementary to spring-core. [Role: supporting; intentionally ungrouped in flat v1 projection to avoid false overlap.]"
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.springframework:spring-context",
+      "category_keys": [
+        "public:runtime-di-container"
+      ],
+      "evidence": [
+        {
+          "url": "https://docs.spring.io/spring-framework/reference/core/beans/context-introduction.html",
+          "summary": "Spring ApplicationContext IoC container implementation."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.springframework:spring-core",
+      "category_keys": [],
+      "evidence": [
+        {
+          "url": "https://docs.spring.io/spring-framework/reference/core.html",
+          "summary": "Core Spring infrastructure helpers for reflection, resources, and type conversion. [Role: supporting; intentionally ungrouped in flat v1 projection to avoid false overlap.]"
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.springframework:spring-web",
+      "category_keys": [],
+      "evidence": [
+        {
+          "url": "https://docs.spring.io/spring-framework/reference/web.html",
+          "summary": "Common Spring HTTP abstractions, converters, and multipart support underpinning Spring MVC and WebFlux. [Role: supporting; intentionally ungrouped in flat v1 projection to avoid false overlap.]"
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.springframework:spring-webflux",
+      "category_keys": [
+        "public:web-framework"
+      ],
+      "evidence": [
+        {
+          "url": "https://docs.spring.io/spring-framework/reference/web/webflux.html",
+          "summary": "Reactive non-blocking Spring WebFlux application framework."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.springframework:spring-webmvc",
+      "category_keys": [
+        "public:web-framework"
+      ],
+      "evidence": [
+        {
+          "url": "https://docs.spring.io/spring-framework/reference/web/webmvc.html",
+          "summary": "Servlet-based Spring Web MVC application framework."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.testcontainers:testcontainers",
+      "category_keys": [
+        "public:testing-containers"
+      ],
+      "evidence": [
+        {
+          "url": "https://java.testcontainers.org/",
+          "summary": "Core Java library managing ephemeral Docker containers during integration tests."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.testng:testng",
+      "category_keys": [
+        "public:testing-framework"
+      ],
+      "evidence": [
+        {
+          "url": "https://testng.org/",
+          "summary": "TestNG unit and integration test execution framework."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.thymeleaf:thymeleaf",
+      "category_keys": [
+        "public:web-templating"
+      ],
+      "evidence": [
+        {
+          "url": "https://www.thymeleaf.org/documentation.html",
+          "summary": "Server-side Java XML/XHTML/HTML5 template engine."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.webjars.npm:bootstrap",
+      "category_keys": [],
+      "evidence": [
+        {
+          "url": "https://getbootstrap.com/",
+          "summary": "Bootstrap browser CSS/JS styling framework packaged as a WebJar static asset. [Role: supporting; intentionally ungrouped in flat v1 projection to avoid false overlap.]"
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.webjars.npm:font-awesome",
+      "category_keys": [],
+      "evidence": [
+        {
+          "url": "https://fontawesome.com/",
+          "summary": "Font Awesome browser icon assets packaged as a WebJar; complementary to CSS layout frameworks. [Role: supporting; intentionally ungrouped in flat v1 projection to avoid false overlap.]"
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.webjars:webjars-locator-lite",
+      "category_keys": [],
+      "evidence": [
+        {
+          "url": "https://www.webjars.org/documentation",
+          "summary": "Locates versionless packaged browser asset paths inside WebJar archives; not a front-end asset itself. [Role: bridge; intentionally ungrouped in flat v1 projection to avoid false overlap.]"
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.wiremock:wiremock",
+      "category_keys": [
+        "public:testing-http-mock"
+      ],
+      "evidence": [
+        {
+          "url": "https://wiremock.org/docs/",
+          "summary": "HTTP mock server for stubbing and verifying API interactions in tests."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.yaml:snakeyaml",
+      "category_keys": [
+        "public:serialization-yaml"
+      ],
+      "evidence": [
+        {
+          "url": "https://bitbucket.org/snakeyaml/snakeyaml",
+          "summary": "Standalone Java YAML 1.1 parser and emitter; format-specific and distinct from JSON binders."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:redis.clients:jedis",
+      "category_keys": [
+        "public:caching-distributed-redis"
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/redis/jedis",
+          "summary": "Java Redis client for distributed caching and Redis data structures."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:tech.jhipster:jhipster-framework",
+      "category_keys": [],
+      "evidence": [
+        {
+          "url": "https://www.jhipster.tech/",
+          "summary": "JHipster opinionated application support and configuration conventions library. [Role: supporting; intentionally ungrouped in flat v1 projection to avoid false overlap.]"
+        }
+      ]
+    },
+    {
+      "package_key": "maven:xml-resolver:xml-resolver",
+      "category_keys": [
+        "public:serialization-xml-entity-catalog"
+      ],
+      "evidence": [
+        {
+          "url": "https://xerces.apache.org/xml-commons/components/resolver/",
+          "summary": "Resolves XML external entities and URIs through OASIS catalogs; not a full XML parser or binder."
+        }
+      ]
+    }
+  ]
+}

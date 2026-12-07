@@ -1,0 +1,555 @@
+{
+  "schema_version": "0.1",
+  "taxonomy_version": "0.1.0",
+  "ecosystem": "pypi",
+  "description": "Cross-ecosystem validation dataset for Python (PyPI) demonstrating that the hybrid 4-role + product model works identically outside the JVM without schema changes.",
+  "packages": [
+    {
+      "package_key": "pypi::aiohttp",
+      "product": "aiohttp",
+      "capabilities": [
+        "http.client"
+      ],
+      "role": "implementation",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://docs.aiohttp.org/en/stable/",
+          "summary": "Asyncio HTTP client (and server) library for Python."
+        }
+      ]
+    },
+    {
+      "package_key": "pypi::alembic",
+      "product": "alembic",
+      "capabilities": [
+        "persistence.schema-migration"
+      ],
+      "role": "implementation",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://alembic.sqlalchemy.org/en/latest/",
+          "summary": "Database schema migration tool for SQLAlchemy."
+        }
+      ]
+    },
+    {
+      "package_key": "pypi::django",
+      "product": "django",
+      "capabilities": [
+        "web.framework"
+      ],
+      "role": "implementation",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://www.djangoproject.com/",
+          "summary": "Full-featured Python web application framework."
+        }
+      ]
+    },
+    {
+      "package_key": "pypi::django-redis",
+      "product": "django-redis",
+      "capabilities": [
+        "caching.distributed"
+      ],
+      "role": "bridge",
+      "traits": {
+        "target_datastore": "redis"
+      },
+      "relations": [
+        {
+          "type": "bridges",
+          "target": "pypi::redis"
+        }
+      ],
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://github.com/jazzband/django-redis",
+          "summary": "Django cache backend bridge connecting Django to redis-py."
+        }
+      ]
+    },
+    {
+      "package_key": "pypi::fastapi",
+      "product": "fastapi",
+      "capabilities": [
+        "web.framework"
+      ],
+      "role": "implementation",
+      "relations": [
+        {
+          "type": "builds_on",
+          "target": "pypi::starlette"
+        }
+      ],
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://fastapi.tiangolo.com/",
+          "summary": "ASGI web API framework built atop Starlette and Pydantic."
+        }
+      ]
+    },
+    {
+      "package_key": "pypi::flask",
+      "product": "flask",
+      "capabilities": [
+        "web.framework"
+      ],
+      "role": "implementation",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://flask.palletsprojects.com/",
+          "summary": "WSGI web application micro-framework for Python."
+        }
+      ]
+    },
+    {
+      "package_key": "pypi::gunicorn",
+      "product": "gunicorn",
+      "capabilities": [
+        "http.server"
+      ],
+      "role": "implementation",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://gunicorn.org/",
+          "summary": "WSGI HTTP server engine for Unix Python deployments."
+        }
+      ]
+    },
+    {
+      "package_key": "pypi::httpx",
+      "product": "httpx",
+      "capabilities": [
+        "http.client"
+      ],
+      "role": "implementation",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://www.python-httpx.org/",
+          "summary": "Sync and async Python HTTP/1.1 and HTTP/2 client library."
+        }
+      ]
+    },
+    {
+      "package_key": "pypi::loguru",
+      "product": "loguru",
+      "capabilities": [
+        "logging.core"
+      ],
+      "role": "implementation",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://loguru.readthedocs.io/en/stable/",
+          "summary": "Python logging library providing pre-configured handlers and structured formatting."
+        }
+      ]
+    },
+    {
+      "package_key": "pypi::marshmallow",
+      "product": "marshmallow",
+      "capabilities": [
+        "validation.schema"
+      ],
+      "role": "implementation",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://marshmallow.readthedocs.io/en/stable/",
+          "summary": "Python object schema validation and deserialization library."
+        }
+      ]
+    },
+    {
+      "package_key": "pypi::opentelemetry-api",
+      "product": "opentelemetry",
+      "capabilities": [
+        "observability.tracing"
+      ],
+      "role": "api",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://opentelemetry.io/docs/languages/python/",
+          "summary": "OpenTelemetry Python instrumentation API without the runtime SDK."
+        }
+      ]
+    },
+    {
+      "package_key": "pypi::opentelemetry-sdk",
+      "product": "opentelemetry",
+      "capabilities": [
+        "observability.tracing"
+      ],
+      "role": "implementation",
+      "relations": [
+        {
+          "type": "implements",
+          "target": "pypi::opentelemetry-api"
+        }
+      ],
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://opentelemetry.io/docs/languages/python/",
+          "summary": "OpenTelemetry Python SDK implementing opentelemetry-api."
+        }
+      ]
+    },
+    {
+      "package_key": "pypi::orjson",
+      "product": "orjson",
+      "capabilities": [
+        "serialization.json"
+      ],
+      "role": "implementation",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://github.com/ijl/orjson",
+          "summary": "Fast Rust-backed JSON serializer and parser for Python."
+        }
+      ]
+    },
+    {
+      "package_key": "pypi::psycopg",
+      "product": "psycopg",
+      "capabilities": [
+        "persistence.db-driver"
+      ],
+      "role": "implementation",
+      "traits": {
+        "target_database": "postgresql"
+      },
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://www.psycopg.org/psycopg3/docs/",
+          "summary": "Modern PostgreSQL database adapter for Python (DB-API 2.0)."
+        }
+      ]
+    },
+    {
+      "package_key": "pypi::pydantic",
+      "product": "pydantic",
+      "capabilities": [
+        "validation.schema"
+      ],
+      "role": "implementation",
+      "relations": [
+        {
+          "type": "builds_on",
+          "target": "pypi::pydantic-core"
+        }
+      ],
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://docs.pydantic.dev/latest/",
+          "summary": "Type-hint driven data validation and schema modeling library for Python."
+        }
+      ]
+    },
+    {
+      "package_key": "pypi::pydantic-core",
+      "product": "pydantic",
+      "capabilities": [
+        "validation.schema"
+      ],
+      "role": "supporting",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://github.com/pydantic/pydantic-core",
+          "summary": "Rust-compiled validation kernel backing Pydantic v2; non-substitutable sub-module of the pydantic product."
+        }
+      ]
+    },
+    {
+      "package_key": "pypi::pymysql",
+      "product": "pymysql",
+      "capabilities": [
+        "persistence.db-driver"
+      ],
+      "role": "implementation",
+      "traits": {
+        "target_database": "mysql"
+      },
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://pymysql.readthedocs.io/en/latest/",
+          "summary": "Pure-Python MySQL database wire driver."
+        }
+      ]
+    },
+    {
+      "package_key": "pypi::pytest",
+      "product": "pytest",
+      "capabilities": [
+        "testing.framework"
+      ],
+      "role": "implementation",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://docs.pytest.org/en/stable/",
+          "summary": "Python unit and integration test execution framework."
+        }
+      ]
+    },
+    {
+      "package_key": "pypi::pytest-cov",
+      "product": "pytest-cov",
+      "capabilities": [
+        "testing.framework"
+      ],
+      "role": "supporting",
+      "relations": [
+        {
+          "type": "extends",
+          "target": "pypi::pytest"
+        }
+      ],
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://pytest-cov.readthedocs.io/en/latest/",
+          "summary": "Coverage plugin extending pytest; not a competing test runner."
+        }
+      ]
+    },
+    {
+      "package_key": "pypi::pytest-django",
+      "product": "pytest-django",
+      "capabilities": [
+        "testing.framework"
+      ],
+      "role": "bridge",
+      "relations": [
+        {
+          "type": "bridges",
+          "target": "pypi::pytest"
+        }
+      ],
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://pytest-django.readthedocs.io/en/latest/",
+          "summary": "Pytest integration bridge for running Django test suites."
+        }
+      ]
+    },
+    {
+      "package_key": "pypi::pyyaml",
+      "product": "pyyaml",
+      "capabilities": [
+        "serialization.yaml"
+      ],
+      "role": "implementation",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://pyyaml.org/",
+          "summary": "YAML parser and emitter for Python; format-specific and distinct from JSON libraries."
+        }
+      ]
+    },
+    {
+      "package_key": "pypi::redis",
+      "product": "redis-py",
+      "capabilities": [
+        "caching.distributed"
+      ],
+      "role": "implementation",
+      "traits": {
+        "target_datastore": "redis"
+      },
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://redis.readthedocs.io/en/stable/",
+          "summary": "Official Python client for Redis distributed caching and data structures."
+        }
+      ]
+    },
+    {
+      "package_key": "pypi::requests",
+      "product": "requests",
+      "capabilities": [
+        "http.client"
+      ],
+      "role": "implementation",
+      "relations": [
+        {
+          "type": "builds_on",
+          "target": "pypi::urllib3"
+        }
+      ],
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://requests.readthedocs.io/en/latest/",
+          "summary": "Synchronous high-level Python HTTP client library built on urllib3."
+        }
+      ]
+    },
+    {
+      "package_key": "pypi::sqlalchemy",
+      "product": "sqlalchemy",
+      "capabilities": [
+        "persistence.orm"
+      ],
+      "role": "implementation",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://www.sqlalchemy.org/",
+          "summary": "Python SQL toolkit and object-relational mapper."
+        }
+      ]
+    },
+    {
+      "package_key": "pypi::starlette",
+      "product": "starlette",
+      "capabilities": [
+        "web.framework"
+      ],
+      "role": "supporting",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://www.starlette.io/",
+          "summary": "Lightweight ASGI web toolkit underpinning FastAPI; cooperates with FastAPI when both appear in an SBOM."
+        }
+      ]
+    },
+    {
+      "package_key": "pypi::structlog",
+      "product": "structlog",
+      "capabilities": [
+        "logging.core"
+      ],
+      "role": "implementation",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://www.structlog.org/en/stable/",
+          "summary": "Structured logging library for Python applications."
+        }
+      ]
+    },
+    {
+      "package_key": "pypi::ujson",
+      "product": "ujson",
+      "capabilities": [
+        "serialization.json"
+      ],
+      "role": "implementation",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://github.com/ultrajson/ultrajson",
+          "summary": "C-backed JSON encoder and decoder for Python."
+        }
+      ]
+    },
+    {
+      "package_key": "pypi::urllib3",
+      "product": "urllib3",
+      "capabilities": [
+        "http.transport"
+      ],
+      "role": "supporting",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://urllib3.readthedocs.io/en/stable/",
+          "summary": "Low-level HTTP connection pooling and transport foundation underpinning requests and cloud SDKs."
+        }
+      ]
+    },
+    {
+      "package_key": "pypi::uvicorn",
+      "product": "uvicorn",
+      "capabilities": [
+        "http.server"
+      ],
+      "role": "implementation",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://www.uvicorn.org/",
+          "summary": "ASGI HTTP server engine for Python async web applications."
+        }
+      ]
+    }
+  ]
+}

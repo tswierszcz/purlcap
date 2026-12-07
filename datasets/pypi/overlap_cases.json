@@ -1,0 +1,118 @@
+{
+  "schema_version": "0.1",
+  "ecosystem": "pypi",
+  "cases": [
+    {
+      "id": "pypi-requests-vs-httpx",
+      "package_a": "pypi::requests",
+      "package_b": "pypi::httpx",
+      "expected_verdict": "review_candidate",
+      "expected_reason_code": "comparable_implementations",
+      "rationale": "Two competing Python HTTP client implementations."
+    },
+    {
+      "id": "pypi-requests-vs-urllib3",
+      "package_a": "pypi::requests",
+      "package_b": "pypi::urllib3",
+      "expected_verdict": "no_shared_capability",
+      "expected_reason_code": "no_shared_capability",
+      "rationale": "High-level HTTP client vs underlying low-level HTTP transport."
+    },
+    {
+      "id": "pypi-fastapi-vs-flask",
+      "package_a": "pypi::fastapi",
+      "package_b": "pypi::flask",
+      "expected_verdict": "review_candidate",
+      "expected_reason_code": "comparable_implementations",
+      "rationale": "Two competing Python web frameworks."
+    },
+    {
+      "id": "pypi-fastapi-vs-starlette",
+      "package_a": "pypi::fastapi",
+      "package_b": "pypi::starlette",
+      "expected_verdict": "non_redundant",
+      "expected_reason_code": "cooperating_relation",
+      "rationale": "FastAPI builds on Starlette; they coexist in every FastAPI SBOM."
+    },
+    {
+      "id": "pypi-uvicorn-vs-gunicorn",
+      "package_a": "pypi::uvicorn",
+      "package_b": "pypi::gunicorn",
+      "expected_verdict": "review_candidate",
+      "expected_reason_code": "comparable_implementations",
+      "rationale": "Two Python HTTP server engines (architect review checks whether Gunicorn is intentionally used as process manager for Uvicorn workers)."
+    },
+    {
+      "id": "pypi-pydantic-vs-pydantic-core",
+      "package_a": "pypi::pydantic",
+      "package_b": "pypi::pydantic-core",
+      "expected_verdict": "non_redundant",
+      "expected_reason_code": "cooperating_relation",
+      "rationale": "pydantic-core is the Rust validation kernel for pydantic within the same product."
+    },
+    {
+      "id": "pypi-pydantic-vs-marshmallow",
+      "package_a": "pypi::pydantic",
+      "package_b": "pypi::marshmallow",
+      "expected_verdict": "review_candidate",
+      "expected_reason_code": "comparable_implementations",
+      "rationale": "Two competing Python schema validation libraries."
+    },
+    {
+      "id": "pypi-orjson-vs-ujson",
+      "package_a": "pypi::orjson",
+      "package_b": "pypi::ujson",
+      "expected_verdict": "review_candidate",
+      "expected_reason_code": "comparable_implementations",
+      "rationale": "Two competing high-speed Python JSON implementations."
+    },
+    {
+      "id": "pypi-psycopg-vs-pymysql",
+      "package_a": "pypi::psycopg",
+      "package_b": "pypi::pymysql",
+      "expected_verdict": "non_redundant",
+      "expected_reason_code": "differentiating_trait_mismatch",
+      "rationale": "Database drivers targeting PostgreSQL vs MySQL are backend choices, not interchangeable libraries."
+    },
+    {
+      "id": "pypi-redis-vs-django-redis",
+      "package_a": "pypi::redis",
+      "package_b": "pypi::django-redis",
+      "expected_verdict": "non_redundant",
+      "expected_reason_code": "cooperating_relation",
+      "rationale": "django-redis bridges Django caching to redis-py."
+    },
+    {
+      "id": "pypi-structlog-vs-loguru",
+      "package_a": "pypi::structlog",
+      "package_b": "pypi::loguru",
+      "expected_verdict": "review_candidate",
+      "expected_reason_code": "comparable_implementations",
+      "rationale": "Two competing Python structured logging implementations."
+    },
+    {
+      "id": "pypi-otel-api-vs-sdk",
+      "package_a": "pypi::opentelemetry-api",
+      "package_b": "pypi::opentelemetry-sdk",
+      "expected_verdict": "non_redundant",
+      "expected_reason_code": "cooperating_relation",
+      "rationale": "OpenTelemetry SDK implements OpenTelemetry API within the same product."
+    },
+    {
+      "id": "pypi-pytest-vs-pytest-django",
+      "package_a": "pypi::pytest",
+      "package_b": "pypi::pytest-django",
+      "expected_verdict": "non_redundant",
+      "expected_reason_code": "cooperating_relation",
+      "rationale": "pytest-django is an integration bridge for pytest, not a competing test runner."
+    },
+    {
+      "id": "pypi-pytest-vs-pytest-cov",
+      "package_a": "pypi::pytest",
+      "package_b": "pypi::pytest-cov",
+      "expected_verdict": "non_redundant",
+      "expected_reason_code": "cooperating_relation",
+      "rationale": "pytest-cov is a coverage plugin extending pytest."
+    }
+  ]
+}

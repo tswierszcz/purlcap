@@ -1,0 +1,62 @@
+{
+  "schema_version": "0.1",
+  "domain": "messaging",
+  "name": "Messaging and Email",
+  "description": "Asynchronous message broker clients, event streaming adapters, and email transport integrations.",
+  "capabilities": [
+    {
+      "id": "messaging.client",
+      "name": "Message broker client",
+      "definition": "Producing and consuming asynchronous messages or event streams against a message broker such as Kafka or RabbitMQ.",
+      "includes": [
+        "Apache Kafka Clients, Spring Kafka",
+        "RabbitMQ AMQP Client, Spring AMQP"
+      ],
+      "excludes": [
+        "Outbound HTTP/REST clients (use http.client)",
+        "Email delivery libraries (use messaging.mail)"
+      ],
+      "comparability": {
+        "comparable_roles": [
+          "implementation"
+        ],
+        "differentiating_traits": [
+          "target_broker"
+        ],
+        "notes": "Clients targeting different brokers (e.g. Kafka vs AMQP/RabbitMQ) reflect platform infrastructure choices, not drop-in library swaps; framework integration bridges cooperate with the underlying broker client."
+      },
+      "v1_key": "public:messaging-client",
+      "legacy_categories": [
+        "messaging"
+      ],
+      "oss_taxonomy_refs": [
+        "function:messaging",
+        "domain:distributed-systems"
+      ]
+    },
+    {
+      "id": "messaging.mail",
+      "name": "Email transport and composition",
+      "definition": "Constructing and sending SMTP/MIME emails from backend services.",
+      "includes": [
+        "Spring Boot Mail starter and Jakarta Mail integrations"
+      ],
+      "excludes": [
+        "Event streaming and message queue brokers (use messaging.client)"
+      ],
+      "comparability": {
+        "comparable_roles": [
+          "implementation"
+        ],
+        "notes": "Compare concrete mail libraries separately from framework starters."
+      },
+      "v1_key": "public:messaging-mail",
+      "legacy_categories": [
+        "messaging"
+      ],
+      "oss_taxonomy_refs": [
+        "function:email"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "schema_version": "0.1",
+  "domain": "logging",
+  "name": "Logging",
+  "description": "Application log emission facades, concrete logging engines, and cross-framework logging bridges.",
+  "capabilities": [
+    {
+      "id": "logging.core",
+      "name": "Application logging",
+      "definition": "Emitting, formatting, filtering, and routing application diagnostic log events at runtime.",
+      "includes": [
+        "Logging facades and APIs (SLF4J API, Log4j2 API, Commons Logging)",
+        "Concrete logging backends and engines (Logback Classic, Log4j2 Core, SLF4J Simple)",
+        "Cross-API logging bridges and compatibility shims (log4j-to-slf4j, jcl-over-slf4j, log4j-1.2-api)"
+      ],
+      "excludes": [
+        "Metrics collection and Prometheus registries (use observability.metrics or observability.exporter)",
+        "Distributed tracing SDKs (use observability.tracing)"
+      ],
+      "comparability": {
+        "comparable_roles": [
+          "implementation"
+        ],
+        "caution_roles": [
+          "api"
+        ],
+        "notes": "Two concrete logging implementations in the same deployment are a strong review candidate. Multiple logging APIs require checking whether routing bridges unify them onto a single runtime engine."
+      },
+      "v1_key": "public:logging-core",
+      "legacy_categories": [
+        "logging"
+      ],
+      "oss_taxonomy_refs": [
+        "function:logging"
+      ]
+    }
+  ]
+}

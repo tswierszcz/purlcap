@@ -1,0 +1,134 @@
+{
+  "schema_version": "0.1",
+  "domain": "persistence",
+  "name": "Persistence and Databases",
+  "description": "Database drivers, connection pools, ORM and SQL access layers, schema migration tools, and transaction contracts.",
+  "capabilities": [
+    {
+      "id": "persistence.db-driver",
+      "name": "Database wire-protocol driver",
+      "definition": "Database-specific wire-protocol drivers (JDBC, Python DB-API, native SQL clients) connecting applications to a specific relational database engine.",
+      "includes": [
+        "JVM JDBC drivers (PostgreSQL, MySQL, MariaDB, H2, SQL Server, Oracle)",
+        "Python DB-API drivers (psycopg, PyMySQL), Node/Go/Rust SQL drivers"
+      ],
+      "excludes": [
+        "JDBC connection pools (use persistence.connection-pool)",
+        "ORM engines (use persistence.orm)"
+      ],
+      "comparability": {
+        "comparable_roles": [
+          "implementation"
+        ],
+        "differentiating_traits": [
+          "target_database"
+        ],
+        "notes": "Drivers for different database engines (e.g. PostgreSQL vs MySQL vs embedded H2) are NOT interchangeable library choices; only multiple drivers targeting the same database engine are comparable."
+      },
+      "v1_key": "public:persistence-db-driver",
+      "oss_taxonomy_refs": [
+        "function:database-driver",
+        "domain:databases"
+      ]
+    },
+    {
+      "id": "persistence.connection-pool",
+      "name": "Database connection pool",
+      "definition": "Pooling and lifecycle management for reusable JDBC database connections.",
+      "includes": [
+        "HikariCP",
+        "Apache Commons DBCP2",
+        "Tomcat JDBC Pool"
+      ],
+      "excludes": [
+        "Database wire-protocol JDBC drivers (use persistence.db-driver)",
+        "Generic non-JDBC object pools (use utility.object-pool)"
+      ],
+      "comparability": {
+        "comparable_roles": [
+          "implementation"
+        ],
+        "notes": "Multiple JDBC connection pools across services (e.g. HikariCP vs Commons DBCP2) are a strong standardization candidate."
+      },
+      "v1_key": "public:persistence-connection-pool",
+      "oss_taxonomy_refs": [
+        "function:database-management",
+        "domain:databases"
+      ]
+    },
+    {
+      "id": "persistence.orm",
+      "name": "ORM and SQL persistence",
+      "definition": "Object-relational mapping engines, JPA providers, SQL mappers, and fluent type-safe SQL access layers.",
+      "includes": [
+        "Hibernate ORM, MyBatis, jOOQ",
+        "Jakarta Persistence API (role: api)",
+        "Spring Data JPA (role: bridge/extension over JPA)"
+      ],
+      "excludes": [
+        "JDBC wire drivers (use persistence.db-driver)",
+        "Connection pools (use persistence.connection-pool)",
+        "Database schema migration tools (use persistence.schema-migration)"
+      ],
+      "comparability": {
+        "comparable_roles": [
+          "implementation"
+        ],
+        "notes": "Comparing ORM/SQL access engines (e.g. Hibernate vs MyBatis vs jOOQ) is a valid review topic, though jOOQ and Hibernate are frequently used together intentionally for query vs entity workloads."
+      },
+      "v1_key": "public:persistence-orm",
+      "legacy_categories": [
+        "orm-persistence"
+      ],
+      "oss_taxonomy_refs": [
+        "function:orm",
+        "domain:databases"
+      ]
+    },
+    {
+      "id": "persistence.schema-migration",
+      "name": "Database schema migration",
+      "definition": "Versioned, repeatable execution and tracking of relational database DDL schema migrations.",
+      "includes": [
+        "Liquibase",
+        "Flyway"
+      ],
+      "excludes": [
+        "ORM runtime engines (use persistence.orm)"
+      ],
+      "comparability": {
+        "comparable_roles": [
+          "implementation"
+        ],
+        "notes": "Liquibase and Flyway serve the same schema-migration capability and are a classic organizational standardization choice."
+      },
+      "v1_key": "public:persistence-schema-migration",
+      "oss_taxonomy_refs": [
+        "function:database-migration",
+        "domain:databases"
+      ]
+    },
+    {
+      "id": "persistence.transaction",
+      "name": "Transaction coordination",
+      "definition": "Transaction demarcation and distributed transaction coordination contracts and managers (JTA).",
+      "includes": [
+        "Jakarta Transaction API (jakarta.transaction-api)"
+      ],
+      "excludes": [
+        "JDBC connection pools (use persistence.connection-pool)",
+        "ORM engines (use persistence.orm)"
+      ],
+      "comparability": {
+        "comparable_roles": [
+          "implementation"
+        ],
+        "notes": "API contracts such as jakarta.transaction-api do not compete with pools or ORMs."
+      },
+      "v1_key": "public:persistence-transaction",
+      "oss_taxonomy_refs": [
+        "function:database-management"
+      ]
+    }
+  ]
+}

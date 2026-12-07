@@ -1,0 +1,103 @@
+{
+  "schema_version": "0.1",
+  "domain": "web",
+  "name": "Web Frameworks, Templating, and Assets",
+  "description": "Server-side web application frameworks, template rendering engines, API documentation generators, and static browser assets.",
+  "capabilities": [
+    {
+      "id": "web.framework",
+      "name": "Web application framework",
+      "definition": "Server-side HTTP request routing, controller dispatch, content negotiation, and web MVC or reactive application frameworks.",
+      "includes": [
+        "Spring Web MVC and Spring WebFlux",
+        "Framework web starters / meta-packages (with role: supporting)"
+      ],
+      "excludes": [
+        "Underlying embedded servlet containers (use http.server)",
+        "Server-side HTML template engines (use web.templating)",
+        "Outbound-only HTTP clients (use http.client)"
+      ],
+      "comparability": {
+        "comparable_roles": [
+          "implementation"
+        ],
+        "notes": "Starter artifacts within the same framework family across major Boot lines (e.g. starter-web vs starter-webmvc) indicate framework upgrade alignment rather than two competing web engines."
+      },
+      "v1_key": "public:web-framework",
+      "legacy_categories": [
+        "web-framework"
+      ],
+      "oss_taxonomy_refs": [
+        "domain:web-development",
+        "layer:backend"
+      ]
+    },
+    {
+      "id": "web.templating",
+      "name": "Server-side templating engine",
+      "definition": "Rendering server-side HTML, email, or text views from templates and model data.",
+      "includes": [
+        "Thymeleaf",
+        "Apache FreeMarker"
+      ],
+      "excludes": [
+        "Web MVC routing frameworks (use web.framework)",
+        "Static CSS/JS browser assets (use web.assets)"
+      ],
+      "comparability": {
+        "comparable_roles": [
+          "implementation"
+        ],
+        "notes": "Two server-side template engines across services are a valid review candidate."
+      },
+      "v1_key": "public:web-templating",
+      "oss_taxonomy_refs": [
+        "function:templating",
+        "domain:web-development"
+      ]
+    },
+    {
+      "id": "web.api-docs",
+      "name": "OpenAPI / API documentation",
+      "definition": "Generating and serving OpenAPI/Swagger specifications and interactive API documentation from application endpoints.",
+      "includes": [
+        "springdoc-openapi modules"
+      ],
+      "excludes": [
+        "Web application frameworks themselves (use web.framework)"
+      ],
+      "comparability": {
+        "comparable_roles": [
+          "implementation"
+        ],
+        "notes": "Compare concrete OpenAPI integration libraries when multiple compete in the same web stack."
+      },
+      "v1_key": "public:web-api-docs",
+      "oss_taxonomy_refs": [
+        "domain:api-development",
+        "function:documentation"
+      ]
+    },
+    {
+      "id": "web.assets",
+      "name": "Packaged browser assets and locators",
+      "definition": "Static front-end CSS/icon/JS libraries packaged for JVM servers (WebJars) and runtime locators for those assets.",
+      "includes": [
+        "WebJar CSS frameworks (Bootstrap) and icon packs (Font Awesome)",
+        "WebJar locator bridges (webjars-locator-lite)"
+      ],
+      "excludes": [
+        "Server-side template engines (use web.templating)"
+      ],
+      "comparability": {
+        "comparable_roles": [],
+        "notes": "Static asset packs (CSS vs icons) and asset locators serve complementary front-end roles and are not presumed interchangeable."
+      },
+      "v1_key": "public:web-assets",
+      "oss_taxonomy_refs": [
+        "domain:web-development",
+        "layer:frontend"
+      ]
+    }
+  ]
+}

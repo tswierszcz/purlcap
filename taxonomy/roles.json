@@ -1,0 +1,60 @@
+{
+  "schema_version": "0.1",
+  "taxonomy_version": "0.1.0",
+  "roles": [
+    {
+      "id": "implementation",
+      "name": "Runtime Implementation",
+      "definition": "Concrete runtime library, driver, or engine representing an independent architectural choice that teams select and can standardize across services.",
+      "comparable_within_role": "yes",
+      "examples": [
+        "maven:com.github.ben-manes.caffeine:caffeine",
+        "maven:com.fasterxml.jackson.core:jackson-databind",
+        "pypi::requests",
+        "npm::axios",
+        "golang:go.uber.org:zap"
+      ],
+      "notes": "Primary unit of architectural comparability, subject to capability comparability rules, product grouping, and differentiating traits."
+    },
+    {
+      "id": "api",
+      "name": "API / Facade / Contract",
+      "definition": "Interface specification, logging/telemetry facade, annotation set, or type-only contract that callers program against without supplying the concrete runtime implementation.",
+      "comparable_within_role": "caution",
+      "examples": [
+        "maven:org.slf4j:slf4j-api",
+        "maven:javax.cache:cache-api",
+        "maven:io.opentelemetry:opentelemetry-api",
+        "npm:@opentelemetry:api"
+      ],
+      "notes": "Never directly substitutable for an implementation. Multiple API facades in the same capability warrant checking whether routing bridges unify them at runtime."
+    },
+    {
+      "id": "bridge",
+      "name": "Bridge / Adapter / Integration",
+      "definition": "Compatibility shim, routing adapter, or framework glue connecting two distinct libraries, specifications, or subsystems.",
+      "comparable_within_role": "no",
+      "examples": [
+        "maven:org.apache.logging.log4j:log4j-to-slf4j",
+        "maven:org.hibernate.orm:hibernate-jcache",
+        "maven:org.springframework.kafka:spring-kafka",
+        "pypi::django-redis"
+      ],
+      "notes": "Bridges cooperate with APIs and implementations; they do not compete with runtime engines."
+    },
+    {
+      "id": "supporting",
+      "name": "Supporting Module / Extension / Tooling",
+      "definition": "Non-substitutable sub-module, datatype/protocol extension plugin, low-level kernel, meta-package/starter bundle, packaged static asset, or dev/build tooling that accompanies a product rather than representing an independent library choice.",
+      "comparable_within_role": "no",
+      "examples": [
+        "maven:com.fasterxml.jackson.core:jackson-core",
+        "maven:com.fasterxml.jackson.datatype:jackson-datatype-jsr310",
+        "maven:org.springframework.boot:spring-boot-starter-web",
+        "maven:org.springframework.boot:spring-boot-devtools",
+        "pypi::pydantic-core"
+      ],
+      "notes": "Parts of a library or starter bundles are not swapped independently. Sibling supporting modules do not compete; a supersedes relation between supporting packages still surfaces a caution for framework/stack upgrade alignment."
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "schema_version": "0.1",
+  "domain": "observability",
+  "name": "Observability, Metrics, and Tracing",
+  "description": "Application metrics instrumentation, distributed tracing, telemetry backend exporters, and runtime health endpoints.",
+  "capabilities": [
+    {
+      "id": "observability.metrics",
+      "name": "Metrics instrumentation",
+      "definition": "Application-level metric registries, counters, timers, and gauges independent of a specific telemetry backend.",
+      "includes": [
+        "Micrometer Core"
+      ],
+      "excludes": [
+        "Backend-specific metric exporters (use observability.exporter)",
+        "Application logging (use logging.core)"
+      ],
+      "comparability": {
+        "comparable_roles": [
+          "implementation"
+        ],
+        "notes": "Compare core metrics instrumentation facades/libraries separately from backend-specific exporters."
+      },
+      "v1_key": "public:observability-metrics",
+      "legacy_categories": [
+        "metrics-observability"
+      ],
+      "oss_taxonomy_refs": [
+        "function:monitoring",
+        "domain:observability"
+      ]
+    },
+    {
+      "id": "observability.tracing",
+      "name": "Distributed tracing and telemetry SDK",
+      "definition": "Context propagation, span creation, and unified OpenTelemetry tracing/telemetry APIs and SDKs.",
+      "includes": [
+        "OpenTelemetry API (role: api) and OpenTelemetry SDK (role: implementation)"
+      ],
+      "excludes": [
+        "Application logging (use logging.core)",
+        "Metrics-only instrumentation (use observability.metrics)"
+      ],
+      "comparability": {
+        "comparable_roles": [
+          "implementation"
+        ],
+        "notes": "Tracing API and SDK cooperate; compare competing tracing SDKs only."
+      },
+      "v1_key": "public:observability-tracing",
+      "legacy_categories": [
+        "metrics-observability"
+      ],
+      "oss_taxonomy_refs": [
+        "function:tracing",
+        "domain:observability"
+      ]
+    },
+    {
+      "id": "observability.exporter",
+      "name": "Telemetry backend exporter",
+      "definition": "Adapters and registries exporting metrics or traces to a specific monitoring backend such as Prometheus or OTLP.",
+      "includes": [
+        "Micrometer Prometheus registries"
+      ],
+      "excludes": [
+        "Core backend-agnostic metrics libraries (use observability.metrics)"
+      ],
+      "comparability": {
+        "comparable_roles": [
+          "implementation"
+        ],
+        "differentiating_traits": [
+          "target_backend"
+        ],
+        "notes": "Exporters for different monitoring backends are not interchangeable; multiple exporters for the same backend (e.g. legacy simpleclient vs current Prometheus client) warrant review."
+      },
+      "v1_key": "public:observability-exporter",
+      "legacy_categories": [
+        "metrics-observability"
+      ],
+      "oss_taxonomy_refs": [
+        "function:monitoring",
+        "domain:observability"
+      ]
+    },
+    {
+      "id": "observability.health",
+      "name": "Runtime health and operational endpoints",
+      "definition": "Operational health probes, liveness/readiness indicators, and runtime management endpoint bundles.",
+      "includes": [
+        "Spring Boot Actuator starter"
+      ],
+      "excludes": [
+        "Core metrics libraries (use observability.metrics)"
+      ],
+      "comparability": {
+        "comparable_roles": [
+          "implementation"
+        ],
+        "notes": "Framework operational endpoint starters do not replace metrics or tracing backends."
+      },
+      "v1_key": "public:observability-health",
+      "legacy_categories": [
+        "metrics-observability"
+      ],
+      "oss_taxonomy_refs": [
+        "function:monitoring",
+        "domain:observability"
+      ]
+    }
+  ]
+}

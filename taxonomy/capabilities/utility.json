@@ -1,0 +1,195 @@
+{
+  "schema_version": "0.1",
+  "domain": "utility",
+  "name": "General and Specialized Utilities",
+  "description": "Broad language helper suites and specialized text, collection, I/O, pooling, CLI, reflection, and non-HTTP protocol libraries.",
+  "capabilities": [
+    {
+      "id": "utility.general",
+      "name": "General language utilities",
+      "definition": "Broad, multi-purpose core language helper suites spanning strings, primitives, preconditions, concurrency, and small data helpers.",
+      "includes": [
+        "Google Guava",
+        "Apache Commons Lang"
+      ],
+      "excludes": [
+        "Specialized text algorithms (use utility.text)",
+        "Stream and filesystem I/O helpers (use utility.io)",
+        "Standalone collection libraries (use utility.collections)"
+      ],
+      "comparability": {
+        "comparable_roles": [
+          "implementation"
+        ],
+        "caution_only": true,
+        "notes": "Broad utility suites overlap only partially (e.g. Guava ClassPath/ImmutableMap vs Commons Lang StringUtils). Shared membership in utility.general ALWAYS requires call-site inspection and never implies blanket substitutability."
+      },
+      "v1_key": "public:utility-general",
+      "legacy_categories": [
+        "utility"
+      ],
+      "oss_taxonomy_refs": [
+        "domain:utilities"
+      ]
+    },
+    {
+      "id": "utility.text",
+      "name": "Specialized text processing",
+      "definition": "Dedicated algorithms for text escaping, string interpolation, edit distance, and similarity beyond basic language helpers.",
+      "includes": [
+        "Apache Commons Text"
+      ],
+      "excludes": [
+        "Broad general language helpers (use utility.general)"
+      ],
+      "comparability": {
+        "comparable_roles": [
+          "implementation"
+        ],
+        "notes": "Classified separately from utility.general to avoid false redundancy flags against Commons Lang or Guava."
+      },
+      "v1_key": "public:utility-text",
+      "oss_taxonomy_refs": [
+        "function:text-processing"
+      ]
+    },
+    {
+      "id": "utility.collections",
+      "name": "Collection data structures",
+      "definition": "Specialized collection types, multimaps, tries, and collection decorators beyond the standard library.",
+      "includes": [
+        "Apache Commons Collections 3.x and 4.x"
+      ],
+      "excludes": [
+        "Broad multi-purpose utility suites (use utility.general)"
+      ],
+      "comparability": {
+        "comparable_roles": [
+          "implementation"
+        ],
+        "notes": "Legacy and modern generations (commons-collections vs commons-collections4) are valid migration review candidates, though API packages differ."
+      },
+      "v1_key": "public:utility-collections",
+      "oss_taxonomy_refs": [
+        "function:data-structures"
+      ]
+    },
+    {
+      "id": "utility.io",
+      "name": "Stream and filesystem I/O utilities",
+      "definition": "Helpers for streams, readers, writers, file operations, and virtual filesystem abstractions.",
+      "includes": [
+        "Apache Commons IO",
+        "Apache Commons VFS2"
+      ],
+      "excludes": [
+        "Archive compression containers (use serialization.compression)",
+        "Network protocol clients (use utility.network-protocol)"
+      ],
+      "comparability": {
+        "comparable_roles": [
+          "implementation"
+        ],
+        "differentiating_traits": [
+          "io_abstraction"
+        ],
+        "notes": "Direct stream/file helpers (Commons IO) and pluggable virtual filesystem layers (Commons VFS2) have different abstractions."
+      },
+      "v1_key": "public:utility-io",
+      "oss_taxonomy_refs": [
+        "function:file-management"
+      ]
+    },
+    {
+      "id": "utility.object-pool",
+      "name": "Generic object pooling",
+      "definition": "Reusable generic object pooling independent of database JDBC connections.",
+      "includes": [
+        "Apache Commons Pool 2"
+      ],
+      "excludes": [
+        "JDBC connection pools (use persistence.connection-pool)",
+        "In-process caches (use caching.in-process)"
+      ],
+      "comparability": {
+        "comparable_roles": [
+          "implementation"
+        ],
+        "notes": "Generic object pools often underpin JDBC or Redis pools rather than competing with them."
+      },
+      "v1_key": "public:utility-object-pool",
+      "oss_taxonomy_refs": [
+        "function:resource-management"
+      ]
+    },
+    {
+      "id": "utility.network-protocol",
+      "name": "Non-HTTP network protocol clients",
+      "definition": "Clients for specialized internet or file-transfer protocols such as SSH/SFTP, FTP, Telnet, or NNTP.",
+      "includes": [
+        "JSch (SSH2/SFTP)",
+        "Apache Commons Net (FTP/SMTP/NTP)"
+      ],
+      "excludes": [
+        "HTTP clients (use http.client)",
+        "Message broker clients (use messaging.client)"
+      ],
+      "comparability": {
+        "comparable_roles": [
+          "implementation"
+        ],
+        "differentiating_traits": [
+          "protocol"
+        ],
+        "notes": "Clients supporting different wire protocols (e.g. SSH2 vs FTP) are not interchangeable."
+      },
+      "v1_key": "public:utility-network-protocol",
+      "oss_taxonomy_refs": [
+        "domain:networking"
+      ]
+    },
+    {
+      "id": "utility.cli",
+      "name": "Command-line argument parsing",
+      "definition": "Parsing CLI flags, subcommands, positional arguments, and generating usage help for command-line tools.",
+      "includes": [
+        "Picocli",
+        "Apache Commons CLI"
+      ],
+      "excludes": [
+        "Grammar parser generators (use parsing.grammar)"
+      ],
+      "comparability": {
+        "comparable_roles": [
+          "implementation"
+        ],
+        "notes": "Multiple CLI argument parsers across CLI tools (e.g. Picocli vs Commons CLI) are a valid standardization review candidate."
+      },
+      "v1_key": "public:utility-cli",
+      "oss_taxonomy_refs": [
+        "function:cli-parsing"
+      ]
+    },
+    {
+      "id": "utility.classpath",
+      "name": "Classpath scanning and reflection discovery",
+      "definition": "Scanning runtime classpaths and metadata indexes to discover annotated classes, subtypes, or resources.",
+      "includes": [
+        "org.reflections:reflections"
+      ],
+      "excludes": [
+        "JavaBean property mappers (use validation.object-mapping)"
+      ],
+      "comparability": {
+        "comparable_roles": [
+          "implementation"
+        ],
+        "notes": "Distinct from IoC container wiring and general language utilities."
+      },
+      "v1_key": "public:utility-classpath",
+      "oss_taxonomy_refs": [
+        "function:reflection"
+      ]
+    }
+  ]
+}

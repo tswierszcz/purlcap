@@ -1,0 +1,165 @@
+{
+  "schema_version": "0.1",
+  "domain": "serialization",
+  "name": "Serialization, Encoding, and Compression",
+  "description": "Data format parsing, object binding, schema-based binary serialization, codecs, and archive compression.",
+  "capabilities": [
+    {
+      "id": "serialization.json",
+      "name": "JSON processing and binding",
+      "definition": "Parsing, generating, and binding JSON documents to and from language objects.",
+      "includes": [
+        "JSON object-binding libraries (Jackson Databind, Gson, org.json)",
+        "JSON streaming foundations (Jackson Core) and mapping annotations (Jackson Annotations)",
+        "JSON datatype and module extensions (jackson-datatype-jsr310, jackson-datatype-hibernate6)"
+      ],
+      "excludes": [
+        "YAML processors (use serialization.yaml)",
+        "XML binding and XPath engines (use serialization.xml)",
+        "Schema-based binary formats like Protobuf or Avro (use serialization.binary)"
+      ],
+      "comparability": {
+        "comparable_roles": [
+          "implementation"
+        ],
+        "notes": "Compare concrete JSON binding engines (e.g. Jackson Databind vs Gson). Jackson core, annotations, and datatype modules cooperate with Jackson Databind and are not redundant with it or with each other."
+      },
+      "v1_key": "public:serialization-json",
+      "legacy_categories": [
+        "json-processing"
+      ],
+      "oss_taxonomy_refs": [
+        "function:serialization"
+      ]
+    },
+    {
+      "id": "serialization.yaml",
+      "name": "YAML processing",
+      "definition": "Parsing, emitting, and binding YAML documents and configuration files.",
+      "includes": [
+        "Standalone YAML parsers (SnakeYAML)",
+        "YAML dataformat plugins for serialization frameworks (jackson-dataformat-yaml)"
+      ],
+      "excludes": [
+        "JSON-only processors (use serialization.json)"
+      ],
+      "comparability": {
+        "comparable_roles": [
+          "implementation"
+        ],
+        "notes": "YAML format support is distinct from JSON binding; Jackson YAML dataformat extends Jackson rather than replacing a standalone parser without verifying callers."
+      },
+      "v1_key": "public:serialization-yaml",
+      "legacy_categories": [
+        "serialization"
+      ],
+      "oss_taxonomy_refs": [
+        "function:serialization"
+      ]
+    },
+    {
+      "id": "serialization.xml",
+      "name": "XML processing, binding, and XPath",
+      "definition": "Parsing, object binding, entity catalog resolution, and XPath/XSLT evaluation over XML documents.",
+      "includes": [
+        "JAXB XML binding APIs and runtimes",
+        "XSLT and XPath processors (Saxon-HE)",
+        "XML entity catalog resolvers (xml-resolver)"
+      ],
+      "excludes": [
+        "JSON object binders (use serialization.json)",
+        "General grammar parser runtimes (use parsing.grammar)"
+      ],
+      "comparability": {
+        "comparable_roles": [
+          "implementation"
+        ],
+        "differentiating_traits": [
+          "xml_subfunction"
+        ],
+        "notes": "XML encompasses distinct subfunctions (binding vs XSLT/XPath vs entity resolution); packages with different xml_subfunction traits cooperate rather than compete."
+      },
+      "v1_key": "public:serialization-xml",
+      "legacy_categories": [
+        "serialization"
+      ],
+      "oss_taxonomy_refs": [
+        "function:serialization"
+      ]
+    },
+    {
+      "id": "serialization.binary",
+      "name": "Schema-based binary serialization",
+      "definition": "Compact binary wire serialization driven by explicit schemas such as Protocol Buffers or Apache Avro.",
+      "includes": [
+        "Protocol Buffers Java runtime (protobuf-java)",
+        "Apache Avro Java runtime (avro)"
+      ],
+      "excludes": [
+        "Text-based JSON/YAML/XML formats",
+        "Archive compression codecs (use serialization.compression)",
+        "Base64/hex text encoding (use serialization.encoding)"
+      ],
+      "comparability": {
+        "comparable_roles": [
+          "implementation"
+        ],
+        "differentiating_traits": [
+          "wire_format"
+        ],
+        "notes": "Binary wire formats are governed by cross-service contracts; differing wire_format traits indicate protocol boundaries rather than drop-in library redundancy."
+      },
+      "v1_key": "public:serialization-binary",
+      "legacy_categories": [
+        "serialization"
+      ],
+      "oss_taxonomy_refs": [
+        "function:serialization"
+      ]
+    },
+    {
+      "id": "serialization.encoding",
+      "name": "Binary and text encoding codecs",
+      "definition": "Low-level character and binary representation encoders/decoders such as Base64, hexadecimal, URL, and phonetic codecs.",
+      "includes": [
+        "Apache Commons Codec"
+      ],
+      "excludes": [
+        "Archive and compression containers like ZIP/tar/gzip (use serialization.compression)",
+        "Cryptographic hashing/encryption providers (use security.crypto)"
+      ],
+      "comparability": {
+        "comparable_roles": [
+          "implementation"
+        ],
+        "notes": "Distinct from archive compression and high-level structured serialization."
+      },
+      "v1_key": "public:serialization-encoding",
+      "oss_taxonomy_refs": [
+        "function:encoding"
+      ]
+    },
+    {
+      "id": "serialization.compression",
+      "name": "Archive and compression formats",
+      "definition": "Reading, writing, compressing, and decompressing archive containers and compressed streams (ZIP, tar, gzip, bzip2, zstd).",
+      "includes": [
+        "Apache Commons Compress"
+      ],
+      "excludes": [
+        "Base64/hex encoding codecs (use serialization.encoding)",
+        "General file copy utilities (use utility.io)"
+      ],
+      "comparability": {
+        "comparable_roles": [
+          "implementation"
+        ],
+        "notes": "Verify supported archive/compression algorithms before consolidating."
+      },
+      "v1_key": "public:serialization-compression",
+      "oss_taxonomy_refs": [
+        "function:compression"
+      ]
+    }
+  ]
+}

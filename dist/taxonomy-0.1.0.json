@@ -1,0 +1,1460 @@
+{
+  "schema_version": "0.1",
+  "taxonomy_version": "0.1.0",
+  "roles": [
+    {
+      "id": "implementation",
+      "name": "Runtime Implementation",
+      "definition": "Concrete runtime library, driver, or engine representing an independent architectural choice that teams select and can standardize across services.",
+      "comparable_within_role": "yes",
+      "examples": [
+        "maven:com.github.ben-manes.caffeine:caffeine",
+        "maven:com.fasterxml.jackson.core:jackson-databind",
+        "pypi::requests",
+        "npm::axios",
+        "golang:go.uber.org:zap"
+      ],
+      "notes": "Primary unit of architectural comparability, subject to capability comparability rules, product grouping, and differentiating traits."
+    },
+    {
+      "id": "api",
+      "name": "API / Facade / Contract",
+      "definition": "Interface specification, logging/telemetry facade, annotation set, or type-only contract that callers program against without supplying the concrete runtime implementation.",
+      "comparable_within_role": "caution",
+      "examples": [
+        "maven:org.slf4j:slf4j-api",
+        "maven:javax.cache:cache-api",
+        "maven:io.opentelemetry:opentelemetry-api",
+        "npm:@opentelemetry:api"
+      ],
+      "notes": "Never directly substitutable for an implementation. Multiple API facades in the same capability warrant checking whether routing bridges unify them at runtime."
+    },
+    {
+      "id": "bridge",
+      "name": "Bridge / Adapter / Integration",
+      "definition": "Compatibility shim, routing adapter, or framework glue connecting two distinct libraries, specifications, or subsystems.",
+      "comparable_within_role": "no",
+      "examples": [
+        "maven:org.apache.logging.log4j:log4j-to-slf4j",
+        "maven:org.hibernate.orm:hibernate-jcache",
+        "maven:org.springframework.kafka:spring-kafka",
+        "pypi::django-redis"
+      ],
+      "notes": "Bridges cooperate with APIs and implementations; they do not compete with runtime engines."
+    },
+    {
+      "id": "supporting",
+      "name": "Supporting Module / Extension / Tooling",
+      "definition": "Non-substitutable sub-module, datatype/protocol extension plugin, low-level kernel, meta-package/starter bundle, packaged static asset, or dev/build tooling that accompanies a product rather than representing an independent library choice.",
+      "comparable_within_role": "no",
+      "examples": [
+        "maven:com.fasterxml.jackson.core:jackson-core",
+        "maven:com.fasterxml.jackson.datatype:jackson-datatype-jsr310",
+        "maven:org.springframework.boot:spring-boot-starter-web",
+        "maven:org.springframework.boot:spring-boot-devtools",
+        "pypi::pydantic-core"
+      ],
+      "notes": "Parts of a library or starter bundles are not swapped independently. Sibling supporting modules do not compete; a supersedes relation between supporting packages still surfaces a caution for framework/stack upgrade alignment."
+    }
+  ],
+  "domains": [
+    {
+      "schema_version": "0.1",
+      "domain": "caching",
+      "name": "Caching",
+      "description": "In-process memory caches, distributed cache clients, and cache specification contracts.",
+      "capabilities": [
+        {
+          "id": "caching.distributed",
+          "name": "Distributed cache and key-value client",
+          "definition": "Network clients for remote cache and in-memory data-grid servers such as Redis or Memcached.",
+          "includes": [
+            "Redis Java clients (Lettuce, Jedis, Redisson)"
+          ],
+          "excludes": [
+            "In-process heap/off-heap cache engines without a remote cluster (use caching.in-process)",
+            "Relational JDBC drivers (use persistence.db-driver)"
+          ],
+          "comparability": {
+            "comparable_roles": [
+              "implementation"
+            ],
+            "differentiating_traits": [
+              "target_datastore"
+            ],
+            "notes": "Clients targeting the same datastore (e.g. Lettuce vs Jedis for Redis) are strong review candidates; clients for different datastores are not directly comparable."
+          },
+          "v1_key": "public:caching-distributed",
+          "oss_taxonomy_refs": [
+            "function:caching",
+            "domain:databases"
+          ]
+        },
+        {
+          "id": "caching.in-process",
+          "name": "In-process caching",
+          "definition": "Local in-memory caching inside an application process, including eviction policies, TTL, and local JCache providers.",
+          "includes": [
+            "Local cache engines (Caffeine, Ehcache)",
+            "Standard cache interfaces (JCache / javax.cache / jakarta.cache)",
+            "ORM second-level cache bridges and framework cache starters"
+          ],
+          "excludes": [
+            "Remote Redis/Memcached clients (use caching.distributed)",
+            "General-purpose object pools (use utility.object-pool)",
+            "HTTP reverse-proxy caching"
+          ],
+          "comparability": {
+            "comparable_roles": [
+              "implementation"
+            ],
+            "caution_roles": [
+              "api"
+            ],
+            "notes": "Two local cache engines across a portfolio (e.g. Caffeine vs Ehcache) are a valid standardization candidate, but eviction semantics, JCache support, Hibernate L2 integration, and workload profiling must be evaluated before migrating."
+          },
+          "v1_key": "public:caching-in-process",
+          "oss_taxonomy_refs": [
+            "function:caching"
+          ]
+        }
+      ]
+    },
+    {
+      "schema_version": "0.1",
+      "domain": "http",
+      "name": "HTTP Clients, Transports, and Servers",
+      "description": "Outbound HTTP clients, low-level HTTP wire transports, and embedded HTTP/servlet servers.",
+      "capabilities": [
+        {
+          "id": "http.client",
+          "name": "HTTP client",
+          "definition": "High-level outbound HTTP/REST client libraries for sending requests, managing connection pools, retries, and response bodies.",
+          "includes": [
+            "Apache HttpClient (legacy 3.x, 4.x, 5.x)",
+            "OkHttp",
+            "Declarative HTTP clients (OpenFeign)"
+          ],
+          "excludes": [
+            "Low-level HTTP transport primitives without high-level client orchestration (use http.transport)",
+            "Server-side web frameworks (use web.framework)",
+            "Non-HTTP protocol clients such as SSH/FTP (use utility.network-protocol)"
+          ],
+          "comparability": {
+            "comparable_roles": [
+              "implementation"
+            ],
+            "notes": "Multiple HTTP client implementations (or legacy + current generations like httpclient 4.x and httpclient5) are strong candidates for standardization review."
+          },
+          "v1_key": "public:http-client",
+          "legacy_categories": [
+            "http-client"
+          ],
+          "oss_taxonomy_refs": [
+            "function:http-client",
+            "domain:networking"
+          ]
+        },
+        {
+          "id": "http.server",
+          "name": "Embedded HTTP server engine",
+          "definition": "Concrete embedded HTTP, servlet, or reactive network server engines that bind sockets and dispatch incoming web requests.",
+          "includes": [
+            "Embedded Apache Tomcat",
+            "Eclipse Jetty server",
+            "Undertow core server"
+          ],
+          "excludes": [
+            "Application MVC routing frameworks (use web.framework)",
+            "HTTP test stub servers (use testing.http-mock)"
+          ],
+          "comparability": {
+            "comparable_roles": [
+              "implementation"
+            ],
+            "notes": "Using different embedded server engines (e.g. Tomcat vs Undertow vs Jetty) across an organization's services is a clear standardization topic."
+          },
+          "v1_key": "public:http-server",
+          "oss_taxonomy_refs": [
+            "function:http-server",
+            "layer:backend"
+          ]
+        },
+        {
+          "id": "http.transport",
+          "name": "Low-level HTTP transport",
+          "definition": "Low-level HTTP protocol framing, non-blocking I/O, and HTTP/2 transport primitives designed to underpin clients or servers.",
+          "includes": [
+            "Apache HttpCore 4.x and 5.x",
+            "HttpCore NIO and HTTP/2 transport extensions"
+          ],
+          "excludes": [
+            "High-level application HTTP clients (use http.client)",
+            "Full embedded servlet containers (use http.server)"
+          ],
+          "comparability": {
+            "comparable_roles": [
+              "implementation"
+            ],
+            "notes": "Foundation transport primitives and HTTP/2 extensions normally accompany a higher-level client and are not redundant with it."
+          },
+          "v1_key": "public:http-transport",
+          "oss_taxonomy_refs": [
+            "domain:networking"
+          ]
+        }
+      ]
+    },
+    {
+      "schema_version": "0.1",
+      "domain": "logging",
+      "name": "Logging",
+      "description": "Application log emission facades, concrete logging engines, and cross-framework logging bridges.",
+      "capabilities": [
+        {
+          "id": "logging.core",
+          "name": "Application logging",
+          "definition": "Emitting, formatting, filtering, and routing application diagnostic log events at runtime.",
+          "includes": [
+            "Logging facades and APIs (SLF4J API, Log4j2 API, Commons Logging)",
+            "Concrete logging backends and engines (Logback Classic, Log4j2 Core, SLF4J Simple)",
+            "Cross-API logging bridges and compatibility shims (log4j-to-slf4j, jcl-over-slf4j, log4j-1.2-api)"
+          ],
+          "excludes": [
+            "Metrics collection and Prometheus registries (use observability.metrics or observability.exporter)",
+            "Distributed tracing SDKs (use observability.tracing)"
+          ],
+          "comparability": {
+            "comparable_roles": [
+              "implementation"
+            ],
+            "caution_roles": [
+              "api"
+            ],
+            "notes": "Two concrete logging implementations in the same deployment are a strong review candidate. Multiple logging APIs require checking whether routing bridges unify them onto a single runtime engine."
+          },
+          "v1_key": "public:logging-core",
+          "legacy_categories": [
+            "logging"
+          ],
+          "oss_taxonomy_refs": [
+            "function:logging"
+          ]
+        }
+      ]
+    },
+    {
+      "schema_version": "0.1",
+      "domain": "messaging",
+      "name": "Messaging and Email",
+      "description": "Asynchronous message broker clients, event streaming adapters, and email transport integrations.",
+      "capabilities": [
+        {
+          "id": "messaging.client",
+          "name": "Message broker client",
+          "definition": "Producing and consuming asynchronous messages or event streams against a message broker such as Kafka or RabbitMQ.",
+          "includes": [
+            "Apache Kafka Clients, Spring Kafka",
+            "RabbitMQ AMQP Client, Spring AMQP"
+          ],
+          "excludes": [
+            "Outbound HTTP/REST clients (use http.client)",
+            "Email delivery libraries (use messaging.mail)"
+          ],
+          "comparability": {
+            "comparable_roles": [
+              "implementation"
+            ],
+            "differentiating_traits": [
+              "target_broker"
+            ],
+            "notes": "Clients targeting different brokers (e.g. Kafka vs AMQP/RabbitMQ) reflect platform infrastructure choices, not drop-in library swaps; framework integration bridges cooperate with the underlying broker client."
+          },
+          "v1_key": "public:messaging-client",
+          "legacy_categories": [
+            "messaging"
+          ],
+          "oss_taxonomy_refs": [
+            "function:messaging",
+            "domain:distributed-systems"
+          ]
+        },
+        {
+          "id": "messaging.mail",
+          "name": "Email transport and composition",
+          "definition": "Constructing and sending SMTP/MIME emails from backend services.",
+          "includes": [
+            "Spring Boot Mail starter and Jakarta Mail integrations"
+          ],
+          "excludes": [
+            "Event streaming and message queue brokers (use messaging.client)"
+          ],
+          "comparability": {
+            "comparable_roles": [
+              "implementation"
+            ],
+            "notes": "Compare concrete mail libraries separately from framework starters."
+          },
+          "v1_key": "public:messaging-mail",
+          "legacy_categories": [
+            "messaging"
+          ],
+          "oss_taxonomy_refs": [
+            "function:email"
+          ]
+        }
+      ]
+    },
+    {
+      "schema_version": "0.1",
+      "domain": "observability",
+      "name": "Observability, Metrics, and Tracing",
+      "description": "Application metrics instrumentation, distributed tracing, telemetry backend exporters, and runtime health endpoints.",
+      "capabilities": [
+        {
+          "id": "observability.exporter",
+          "name": "Telemetry backend exporter",
+          "definition": "Adapters and registries exporting metrics or traces to a specific monitoring backend such as Prometheus or OTLP.",
+          "includes": [
+            "Micrometer Prometheus registries"
+          ],
+          "excludes": [
+            "Core backend-agnostic metrics libraries (use observability.metrics)"
+          ],
+          "comparability": {
+            "comparable_roles": [
+              "implementation"
+            ],
+            "differentiating_traits": [
+              "target_backend"
+            ],
+            "notes": "Exporters for different monitoring backends are not interchangeable; multiple exporters for the same backend (e.g. legacy simpleclient vs current Prometheus client) warrant review."
+          },
+          "v1_key": "public:observability-exporter",
+          "legacy_categories": [
+            "metrics-observability"
+          ],
+          "oss_taxonomy_refs": [
+            "function:monitoring",
+            "domain:observability"
+          ]
+        },
+        {
+          "id": "observability.health",
+          "name": "Runtime health and operational endpoints",
+          "definition": "Operational health probes, liveness/readiness indicators, and runtime management endpoint bundles.",
+          "includes": [
+            "Spring Boot Actuator starter"
+          ],
+          "excludes": [
+            "Core metrics libraries (use observability.metrics)"
+          ],
+          "comparability": {
+            "comparable_roles": [
+              "implementation"
+            ],
+            "notes": "Framework operational endpoint starters do not replace metrics or tracing backends."
+          },
+          "v1_key": "public:observability-health",
+          "legacy_categories": [
+            "metrics-observability"
+          ],
+          "oss_taxonomy_refs": [
+            "function:monitoring",
+            "domain:observability"
+          ]
+        },
+        {
+          "id": "observability.metrics",
+          "name": "Metrics instrumentation",
+          "definition": "Application-level metric registries, counters, timers, and gauges independent of a specific telemetry backend.",
+          "includes": [
+            "Micrometer Core"
+          ],
+          "excludes": [
+            "Backend-specific metric exporters (use observability.exporter)",
+            "Application logging (use logging.core)"
+          ],
+          "comparability": {
+            "comparable_roles": [
+              "implementation"
+            ],
+            "notes": "Compare core metrics instrumentation facades/libraries separately from backend-specific exporters."
+          },
+          "v1_key": "public:observability-metrics",
+          "legacy_categories": [
+            "metrics-observability"
+          ],
+          "oss_taxonomy_refs": [
+            "function:monitoring",
+            "domain:observability"
+          ]
+        },
+        {
+          "id": "observability.tracing",
+          "name": "Distributed tracing and telemetry SDK",
+          "definition": "Context propagation, span creation, and unified OpenTelemetry tracing/telemetry APIs and SDKs.",
+          "includes": [
+            "OpenTelemetry API (role: api) and OpenTelemetry SDK (role: implementation)"
+          ],
+          "excludes": [
+            "Application logging (use logging.core)",
+            "Metrics-only instrumentation (use observability.metrics)"
+          ],
+          "comparability": {
+            "comparable_roles": [
+              "implementation"
+            ],
+            "notes": "Tracing API and SDK cooperate; compare competing tracing SDKs only."
+          },
+          "v1_key": "public:observability-tracing",
+          "legacy_categories": [
+            "metrics-observability"
+          ],
+          "oss_taxonomy_refs": [
+            "function:tracing",
+            "domain:observability"
+          ]
+        }
+      ]
+    },
+    {
+      "schema_version": "0.1",
+      "domain": "parsing",
+      "name": "Grammar and Expression Parsing",
+      "description": "Formal language parser runtimes and runtime expression/graph query evaluators.",
+      "capabilities": [
+        {
+          "id": "parsing.expression",
+          "name": "Expression and object-graph evaluation",
+          "definition": "Dynamically parsing and evaluating expressions or path queries against runtime object graphs.",
+          "includes": [
+            "Apache Commons JEXL",
+            "Apache Commons JXPath"
+          ],
+          "excludes": [
+            "XML XSLT/XPath processors over XML documents (use serialization.xml)",
+            "Formal grammar runtimes (use parsing.grammar)"
+          ],
+          "comparability": {
+            "comparable_roles": [
+              "implementation"
+            ],
+            "differentiating_traits": [
+              "expression_paradigm"
+            ],
+            "notes": "General scripting expressions (JEXL) and XPath-over-object-graph traversal (JXPath) use distinct query paradigms."
+          },
+          "v1_key": "public:parsing-expression",
+          "oss_taxonomy_refs": [
+            "function:parsing"
+          ]
+        },
+        {
+          "id": "parsing.grammar",
+          "name": "Formal grammar parser runtime",
+          "definition": "Runtime support libraries for lexers and parsers generated from formal language grammars.",
+          "includes": [
+            "ANTLR 4 Runtime"
+          ],
+          "excludes": [
+            "CLI argument parsers (use utility.cli)",
+            "XML/XPath engines (use serialization.xml)",
+            "JSON parsers (use serialization.json)"
+          ],
+          "comparability": {
+            "comparable_roles": [
+              "implementation"
+            ],
+            "notes": "Formal grammar runtimes cooperate with downstream AST/XPath/CLI stages and do not compete with them."
+          },
+          "v1_key": "public:parsing-grammar",
+          "oss_taxonomy_refs": [
+            "function:parsing"
+          ]
+        }
+      ]
+    },
+    {
+      "schema_version": "0.1",
+      "domain": "persistence",
+      "name": "Persistence and Databases",
+      "description": "Database drivers, connection pools, ORM and SQL access layers, schema migration tools, and transaction contracts.",
+      "capabilities": [
+        {
+          "id": "persistence.connection-pool",
+          "name": "Database connection pool",
+          "definition": "Pooling and lifecycle management for reusable JDBC database connections.",
+          "includes": [
+            "HikariCP",
+            "Apache Commons DBCP2",
+            "Tomcat JDBC Pool"
+          ],
+          "excludes": [
+            "Database wire-protocol JDBC drivers (use persistence.db-driver)",
+            "Generic non-JDBC object pools (use utility.object-pool)"
+          ],
+          "comparability": {
+            "comparable_roles": [
+              "implementation"
+            ],
+            "notes": "Multiple JDBC connection pools across services (e.g. HikariCP vs Commons DBCP2) are a strong standardization candidate."
+          },
+          "v1_key": "public:persistence-connection-pool",
+          "oss_taxonomy_refs": [
+            "function:database-management",
+            "domain:databases"
+          ]
+        },
+        {
+          "id": "persistence.db-driver",
+          "name": "Database wire-protocol driver",
+          "definition": "Database-specific wire-protocol drivers (JDBC, Python DB-API, native SQL clients) connecting applications to a specific relational database engine.",
+          "includes": [
+            "JVM JDBC drivers (PostgreSQL, MySQL, MariaDB, H2, SQL Server, Oracle)",
+            "Python DB-API drivers (psycopg, PyMySQL), Node/Go/Rust SQL drivers"
+          ],
+          "excludes": [
+            "JDBC connection pools (use persistence.connection-pool)",
+            "ORM engines (use persistence.orm)"
+          ],
+          "comparability": {
+            "comparable_roles": [
+              "implementation"
+            ],
+            "differentiating_traits": [
+              "target_database"
+            ],
+            "notes": "Drivers for different database engines (e.g. PostgreSQL vs MySQL vs embedded H2) are NOT interchangeable library choices; only multiple drivers targeting the same database engine are comparable."
+          },
+          "v1_key": "public:persistence-db-driver",
+          "oss_taxonomy_refs": [
+            "function:database-driver",
+            "domain:databases"
+          ]
+        },
+        {
+          "id": "persistence.orm",
+          "name": "ORM and SQL persistence",
+          "definition": "Object-relational mapping engines, JPA providers, SQL mappers, and fluent type-safe SQL access layers.",
+          "includes": [
+            "Hibernate ORM, MyBatis, jOOQ",
+            "Jakarta Persistence API (role: api)",
+            "Spring Data JPA (role: bridge/extension over JPA)"
+          ],
+          "excludes": [
+            "JDBC wire drivers (use persistence.db-driver)",
+            "Connection pools (use persistence.connection-pool)",
+            "Database schema migration tools (use persistence.schema-migration)"
+          ],
+          "comparability": {
+            "comparable_roles": [
+              "implementation"
+            ],
+            "notes": "Comparing ORM/SQL access engines (e.g. Hibernate vs MyBatis vs jOOQ) is a valid review topic, though jOOQ and Hibernate are frequently used together intentionally for query vs entity workloads."
+          },
+          "v1_key": "public:persistence-orm",
+          "legacy_categories": [
+            "orm-persistence"
+          ],
+          "oss_taxonomy_refs": [
+            "function:orm",
+            "domain:databases"
+          ]
+        },
+        {
+          "id": "persistence.schema-migration",
+          "name": "Database schema migration",
+          "definition": "Versioned, repeatable execution and tracking of relational database DDL schema migrations.",
+          "includes": [
+            "Liquibase",
+            "Flyway"
+          ],
+          "excludes": [
+            "ORM runtime engines (use persistence.orm)"
+          ],
+          "comparability": {
+            "comparable_roles": [
+              "implementation"
+            ],
+            "notes": "Liquibase and Flyway serve the same schema-migration capability and are a classic organizational standardization choice."
+          },
+          "v1_key": "public:persistence-schema-migration",
+          "oss_taxonomy_refs": [
+            "function:database-migration",
+            "domain:databases"
+          ]
+        },
+        {
+          "id": "persistence.transaction",
+          "name": "Transaction coordination",
+          "definition": "Transaction demarcation and distributed transaction coordination contracts and managers (JTA).",
+          "includes": [
+            "Jakarta Transaction API (jakarta.transaction-api)"
+          ],
+          "excludes": [
+            "JDBC connection pools (use persistence.connection-pool)",
+            "ORM engines (use persistence.orm)"
+          ],
+          "comparability": {
+            "comparable_roles": [
+              "implementation"
+            ],
+            "notes": "API contracts such as jakarta.transaction-api do not compete with pools or ORMs."
+          },
+          "v1_key": "public:persistence-transaction",
+          "oss_taxonomy_refs": [
+            "function:database-management"
+          ]
+        }
+      ]
+    },
+    {
+      "schema_version": "0.1",
+      "domain": "runtime",
+      "name": "Application Runtime, DI, and Tooling",
+      "description": "Dependency injection containers, AOP kernels, job scheduling, opinionated application platforms, and dev/packaging tooling.",
+      "capabilities": [
+        {
+          "id": "runtime.app-platform",
+          "name": "Opinionated application platform support",
+          "definition": "Cross-cutting framework opinion layers and scaffolding libraries that bundle configuration conventions for an application generator.",
+          "includes": [
+            "JHipster Framework"
+          ],
+          "excludes": [
+            "Single-capability libraries such as logging, caching, or JSON binding"
+          ],
+          "comparability": {
+            "comparable_roles": [],
+            "notes": "Platform convention layers are architectural choices at the application-template level rather than interchangeable single-purpose libraries."
+          },
+          "v1_key": "public:runtime-app-platform",
+          "oss_taxonomy_refs": [
+            "domain:web-development"
+          ]
+        },
+        {
+          "id": "runtime.dev-tooling",
+          "name": "Development and executable packaging tooling",
+          "definition": "Local development hot-restart utilities and executable archive packaging support not intended as business runtime capabilities.",
+          "includes": [
+            "Spring Boot DevTools",
+            "Spring Boot Loader Tools"
+          ],
+          "excludes": [
+            "Production runtime libraries"
+          ],
+          "comparability": {
+            "comparable_roles": [],
+            "notes": "Tooling artifacts are distinct from runtime libraries and frequently optional or build-scoped."
+          },
+          "v1_key": "public:runtime-dev-tooling",
+          "legacy_categories": [
+            "build-tooling"
+          ],
+          "oss_taxonomy_refs": [
+            "domain:developer-tools"
+          ]
+        },
+        {
+          "id": "runtime.di-container",
+          "name": "Dependency injection and IoC container",
+          "definition": "Inversion-of-control containers, bean lifecycle wiring, core reflection/AOP kernels, and standard lifecycle annotations.",
+          "includes": [
+            "Spring Core, Spring Beans, Spring Context",
+            "Jakarta Common Annotations API",
+            "Spring Boot AOP starter"
+          ],
+          "excludes": [
+            "JavaBean property reflection helpers (use validation.object-mapping)"
+          ],
+          "comparability": {
+            "comparable_roles": [
+              "implementation"
+            ],
+            "notes": "Foundation kernel modules within the same IoC framework (spring-core, spring-beans, spring-context) cooperate and are not redundant."
+          },
+          "v1_key": "public:runtime-di-container",
+          "legacy_categories": [
+            "dependency-injection"
+          ],
+          "oss_taxonomy_refs": [
+            "function:dependency-injection"
+          ]
+        },
+        {
+          "id": "runtime.scheduling",
+          "name": "Job scheduling and cron orchestration",
+          "definition": "Persistent or in-memory scheduled job execution, cron triggers, and clustered task coordination.",
+          "includes": [
+            "Quartz Scheduler"
+          ],
+          "excludes": [
+            "Asynchronous message brokers (use messaging.client)"
+          ],
+          "comparability": {
+            "comparable_roles": [
+              "implementation"
+            ],
+            "notes": "Compare competing standalone job schedulers; check clustering and persistence requirements."
+          },
+          "v1_key": "public:runtime-scheduling",
+          "oss_taxonomy_refs": [
+            "function:scheduling"
+          ]
+        }
+      ]
+    },
+    {
+      "schema_version": "0.1",
+      "domain": "security",
+      "name": "Security, Identity, and Cryptography",
+      "description": "Application security frameworks, JWT/JOSE token processing, and cryptographic providers.",
+      "capabilities": [
+        {
+          "id": "security.crypto",
+          "name": "Cryptographic provider and primitives",
+          "definition": "Cryptographic algorithms, JCA/JCE security providers, X.509/PKI handling, and TLS/ASN.1 primitives.",
+          "includes": [
+            "Bouncy Castle JCA provider (bcprov-jdk18on)"
+          ],
+          "excludes": [
+            "Base64/hex non-cryptographic encoding (use serialization.encoding)",
+            "JWT libraries (use security.jwt)"
+          ],
+          "comparability": {
+            "comparable_roles": [
+              "implementation"
+            ],
+            "notes": "Verify FIPS/regulatory compliance and provider registration before consolidating crypto providers."
+          },
+          "v1_key": "public:security-crypto",
+          "legacy_categories": [
+            "security-crypto"
+          ],
+          "oss_taxonomy_refs": [
+            "function:cryptography",
+            "domain:security"
+          ]
+        },
+        {
+          "id": "security.framework",
+          "name": "Application security framework",
+          "definition": "Authentication, authorization, OAuth2/OIDC resource server integration, and web security enforcement frameworks.",
+          "includes": [
+            "Spring Security core and web modules",
+            "Spring Security integration bridges (spring-security-data) and Boot security starters"
+          ],
+          "excludes": [
+            "Standalone JWT signing/parsing libraries (use security.jwt)",
+            "Low-level cryptographic providers (use security.crypto)"
+          ],
+          "comparability": {
+            "comparable_roles": [
+              "implementation"
+            ],
+            "notes": "Security sub-modules within the same framework family (e.g. core, web, data bridge) cooperate rather than compete."
+          },
+          "v1_key": "public:security-framework",
+          "legacy_categories": [
+            "security-crypto"
+          ],
+          "oss_taxonomy_refs": [
+            "function:authentication",
+            "function:authorization",
+            "domain:security"
+          ]
+        },
+        {
+          "id": "security.jwt",
+          "name": "JWT and JOSE token processing",
+          "definition": "Creating, signing, verifying, encrypting, and parsing JSON Web Tokens (JWT) and JOSE structures (JWS, JWE, JWK).",
+          "includes": [
+            "JJWT (jjwt-api, jjwt-impl)",
+            "Nimbus JOSE+JWT",
+            "Auth0 java-jwt"
+          ],
+          "excludes": [
+            "Full application security frameworks (use security.framework)",
+            "General JSON parsers (use serialization.json)"
+          ],
+          "comparability": {
+            "comparable_roles": [
+              "implementation"
+            ],
+            "notes": "Multiple JWT implementations (e.g. Nimbus JOSE+JWT vs Auth0 java-jwt vs JJWT impl) are strong standardization candidates."
+          },
+          "v1_key": "public:security-jwt",
+          "legacy_categories": [
+            "security-crypto"
+          ],
+          "oss_taxonomy_refs": [
+            "function:authentication",
+            "domain:security"
+          ]
+        }
+      ]
+    },
+    {
+      "schema_version": "0.1",
+      "domain": "serialization",
+      "name": "Serialization, Encoding, and Compression",
+      "description": "Data format parsing, object binding, schema-based binary serialization, codecs, and archive compression.",
+      "capabilities": [
+        {
+          "id": "serialization.binary",
+          "name": "Schema-based binary serialization",
+          "definition": "Compact binary wire serialization driven by explicit schemas such as Protocol Buffers or Apache Avro.",
+          "includes": [
+            "Protocol Buffers Java runtime (protobuf-java)",
+            "Apache Avro Java runtime (avro)"
+          ],
+          "excludes": [
+            "Text-based JSON/YAML/XML formats",
+            "Archive compression codecs (use serialization.compression)",
+            "Base64/hex text encoding (use serialization.encoding)"
+          ],
+          "comparability": {
+            "comparable_roles": [
+              "implementation"
+            ],
+            "differentiating_traits": [
+              "wire_format"
+            ],
+            "notes": "Binary wire formats are governed by cross-service contracts; differing wire_format traits indicate protocol boundaries rather than drop-in library redundancy."
+          },
+          "v1_key": "public:serialization-binary",
+          "legacy_categories": [
+            "serialization"
+          ],
+          "oss_taxonomy_refs": [
+            "function:serialization"
+          ]
+        },
+        {
+          "id": "serialization.compression",
+          "name": "Archive and compression formats",
+          "definition": "Reading, writing, compressing, and decompressing archive containers and compressed streams (ZIP, tar, gzip, bzip2, zstd).",
+          "includes": [
+            "Apache Commons Compress"
+          ],
+          "excludes": [
+            "Base64/hex encoding codecs (use serialization.encoding)",
+            "General file copy utilities (use utility.io)"
+          ],
+          "comparability": {
+            "comparable_roles": [
+              "implementation"
+            ],
+            "notes": "Verify supported archive/compression algorithms before consolidating."
+          },
+          "v1_key": "public:serialization-compression",
+          "oss_taxonomy_refs": [
+            "function:compression"
+          ]
+        },
+        {
+          "id": "serialization.encoding",
+          "name": "Binary and text encoding codecs",
+          "definition": "Low-level character and binary representation encoders/decoders such as Base64, hexadecimal, URL, and phonetic codecs.",
+          "includes": [
+            "Apache Commons Codec"
+          ],
+          "excludes": [
+            "Archive and compression containers like ZIP/tar/gzip (use serialization.compression)",
+            "Cryptographic hashing/encryption providers (use security.crypto)"
+          ],
+          "comparability": {
+            "comparable_roles": [
+              "implementation"
+            ],
+            "notes": "Distinct from archive compression and high-level structured serialization."
+          },
+          "v1_key": "public:serialization-encoding",
+          "oss_taxonomy_refs": [
+            "function:encoding"
+          ]
+        },
+        {
+          "id": "serialization.json",
+          "name": "JSON processing and binding",
+          "definition": "Parsing, generating, and binding JSON documents to and from language objects.",
+          "includes": [
+            "JSON object-binding libraries (Jackson Databind, Gson, org.json)",
+            "JSON streaming foundations (Jackson Core) and mapping annotations (Jackson Annotations)",
+            "JSON datatype and module extensions (jackson-datatype-jsr310, jackson-datatype-hibernate6)"
+          ],
+          "excludes": [
+            "YAML processors (use serialization.yaml)",
+            "XML binding and XPath engines (use serialization.xml)",
+            "Schema-based binary formats like Protobuf or Avro (use serialization.binary)"
+          ],
+          "comparability": {
+            "comparable_roles": [
+              "implementation"
+            ],
+            "notes": "Compare concrete JSON binding engines (e.g. Jackson Databind vs Gson). Jackson core, annotations, and datatype modules cooperate with Jackson Databind and are not redundant with it or with each other."
+          },
+          "v1_key": "public:serialization-json",
+          "legacy_categories": [
+            "json-processing"
+          ],
+          "oss_taxonomy_refs": [
+            "function:serialization"
+          ]
+        },
+        {
+          "id": "serialization.xml",
+          "name": "XML processing, binding, and XPath",
+          "definition": "Parsing, object binding, entity catalog resolution, and XPath/XSLT evaluation over XML documents.",
+          "includes": [
+            "JAXB XML binding APIs and runtimes",
+            "XSLT and XPath processors (Saxon-HE)",
+            "XML entity catalog resolvers (xml-resolver)"
+          ],
+          "excludes": [
+            "JSON object binders (use serialization.json)",
+            "General grammar parser runtimes (use parsing.grammar)"
+          ],
+          "comparability": {
+            "comparable_roles": [
+              "implementation"
+            ],
+            "differentiating_traits": [
+              "xml_subfunction"
+            ],
+            "notes": "XML encompasses distinct subfunctions (binding vs XSLT/XPath vs entity resolution); packages with different xml_subfunction traits cooperate rather than compete."
+          },
+          "v1_key": "public:serialization-xml",
+          "legacy_categories": [
+            "serialization"
+          ],
+          "oss_taxonomy_refs": [
+            "function:serialization"
+          ]
+        },
+        {
+          "id": "serialization.yaml",
+          "name": "YAML processing",
+          "definition": "Parsing, emitting, and binding YAML documents and configuration files.",
+          "includes": [
+            "Standalone YAML parsers (SnakeYAML)",
+            "YAML dataformat plugins for serialization frameworks (jackson-dataformat-yaml)"
+          ],
+          "excludes": [
+            "JSON-only processors (use serialization.json)"
+          ],
+          "comparability": {
+            "comparable_roles": [
+              "implementation"
+            ],
+            "notes": "YAML format support is distinct from JSON binding; Jackson YAML dataformat extends Jackson rather than replacing a standalone parser without verifying callers."
+          },
+          "v1_key": "public:serialization-yaml",
+          "legacy_categories": [
+            "serialization"
+          ],
+          "oss_taxonomy_refs": [
+            "function:serialization"
+          ]
+        }
+      ]
+    },
+    {
+      "schema_version": "0.1",
+      "domain": "testing",
+      "name": "Testing",
+      "description": "Test execution frameworks, mocking libraries, fluent assertions, HTTP stubbing, and test container orchestration.",
+      "capabilities": [
+        {
+          "id": "testing.assertions",
+          "name": "Test assertions and matchers",
+          "definition": "Fluent assertion APIs and composable matcher libraries used inside test cases.",
+          "includes": [
+            "AssertJ",
+            "Hamcrest"
+          ],
+          "excludes": [
+            "Test execution frameworks (use testing.framework)",
+            "Mocking frameworks (use testing.mocking)"
+          ],
+          "comparability": {
+            "comparable_roles": [
+              "implementation"
+            ],
+            "notes": "Multiple assertion libraries (e.g. AssertJ and Hamcrest) are a mild standardization candidate; check whether one is pulled transitively by legacy tests."
+          },
+          "v1_key": "public:testing-assertions",
+          "legacy_categories": [
+            "testing"
+          ],
+          "oss_taxonomy_refs": [
+            "function:testing",
+            "domain:testing"
+          ]
+        },
+        {
+          "id": "testing.containers",
+          "name": "Integration test container orchestration",
+          "definition": "Programmatic lifecycle management of ephemeral Docker/OCI containers for integration tests.",
+          "includes": [
+            "Testcontainers"
+          ],
+          "excludes": [
+            "Unit test runners (use testing.framework)"
+          ],
+          "comparability": {
+            "comparable_roles": [
+              "implementation"
+            ],
+            "notes": "Testcontainers database/broker modules extend the core orchestration library."
+          },
+          "v1_key": "public:testing-containers",
+          "legacy_categories": [
+            "testing"
+          ],
+          "oss_taxonomy_refs": [
+            "function:testing",
+            "domain:testing"
+          ]
+        },
+        {
+          "id": "testing.framework",
+          "name": "Test framework and runner",
+          "definition": "Unit and integration test authoring APIs, lifecycle annotations, and test execution engines.",
+          "includes": [
+            "JUnit 5 Jupiter (API + engine), JUnit 4, TestNG"
+          ],
+          "excludes": [
+            "Mocking libraries (use testing.mocking)",
+            "Assertion/matcher libraries (use testing.assertions)"
+          ],
+          "comparability": {
+            "comparable_roles": [
+              "implementation"
+            ],
+            "caution_roles": [
+              "api"
+            ],
+            "notes": "JUnit 4 alongside JUnit 5 Jupiter or TestNG is a valid test-stack consolidation review; JUnit Jupiter API and Engine cooperate."
+          },
+          "v1_key": "public:testing-framework",
+          "legacy_categories": [
+            "testing"
+          ],
+          "oss_taxonomy_refs": [
+            "function:testing",
+            "domain:testing"
+          ]
+        },
+        {
+          "id": "testing.http-mock",
+          "name": "HTTP test mocking and stubbing",
+          "definition": "Programmable HTTP mock servers for testing outbound HTTP client calls in isolation.",
+          "includes": [
+            "WireMock"
+          ],
+          "excludes": [
+            "In-process object mocking (use testing.mocking)",
+            "Production embedded HTTP servers (use http.server)"
+          ],
+          "comparability": {
+            "comparable_roles": [
+              "implementation"
+            ],
+            "notes": "Distinct from production HTTP servers and unit-test mocking libraries."
+          },
+          "v1_key": "public:testing-http-mock",
+          "legacy_categories": [
+            "testing"
+          ],
+          "oss_taxonomy_refs": [
+            "function:mocking",
+            "domain:testing"
+          ]
+        },
+        {
+          "id": "testing.mocking",
+          "name": "Mocking and test doubles",
+          "definition": "Creating mocks, stubs, spies, and verifying interactions in automated tests.",
+          "includes": [
+            "Mockito"
+          ],
+          "excludes": [
+            "Test runners (use testing.framework)",
+            "HTTP wire-level stub servers (use testing.http-mock)"
+          ],
+          "comparability": {
+            "comparable_roles": [
+              "implementation"
+            ],
+            "notes": "Compare competing mocking frameworks separately from test runners and assertion libraries."
+          },
+          "v1_key": "public:testing-mocking",
+          "legacy_categories": [
+            "testing"
+          ],
+          "oss_taxonomy_refs": [
+            "function:mocking",
+            "domain:testing"
+          ]
+        }
+      ]
+    },
+    {
+      "schema_version": "0.1",
+      "domain": "utility",
+      "name": "General and Specialized Utilities",
+      "description": "Broad language helper suites and specialized text, collection, I/O, pooling, CLI, reflection, and non-HTTP protocol libraries.",
+      "capabilities": [
+        {
+          "id": "utility.classpath",
+          "name": "Classpath scanning and reflection discovery",
+          "definition": "Scanning runtime classpaths and metadata indexes to discover annotated classes, subtypes, or resources.",
+          "includes": [
+            "org.reflections:reflections"
+          ],
+          "excludes": [
+            "JavaBean property mappers (use validation.object-mapping)"
+          ],
+          "comparability": {
+            "comparable_roles": [
+              "implementation"
+            ],
+            "notes": "Distinct from IoC container wiring and general language utilities."
+          },
+          "v1_key": "public:utility-classpath",
+          "oss_taxonomy_refs": [
+            "function:reflection"
+          ]
+        },
+        {
+          "id": "utility.cli",
+          "name": "Command-line argument parsing",
+          "definition": "Parsing CLI flags, subcommands, positional arguments, and generating usage help for command-line tools.",
+          "includes": [
+            "Picocli",
+            "Apache Commons CLI"
+          ],
+          "excludes": [
+            "Grammar parser generators (use parsing.grammar)"
+          ],
+          "comparability": {
+            "comparable_roles": [
+              "implementation"
+            ],
+            "notes": "Multiple CLI argument parsers across CLI tools (e.g. Picocli vs Commons CLI) are a valid standardization review candidate."
+          },
+          "v1_key": "public:utility-cli",
+          "oss_taxonomy_refs": [
+            "function:cli-parsing"
+          ]
+        },
+        {
+          "id": "utility.collections",
+          "name": "Collection data structures",
+          "definition": "Specialized collection types, multimaps, tries, and collection decorators beyond the standard library.",
+          "includes": [
+            "Apache Commons Collections 3.x and 4.x"
+          ],
+          "excludes": [
+            "Broad multi-purpose utility suites (use utility.general)"
+          ],
+          "comparability": {
+            "comparable_roles": [
+              "implementation"
+            ],
+            "notes": "Legacy and modern generations (commons-collections vs commons-collections4) are valid migration review candidates, though API packages differ."
+          },
+          "v1_key": "public:utility-collections",
+          "oss_taxonomy_refs": [
+            "function:data-structures"
+          ]
+        },
+        {
+          "id": "utility.general",
+          "name": "General language utilities",
+          "definition": "Broad, multi-purpose core language helper suites spanning strings, primitives, preconditions, concurrency, and small data helpers.",
+          "includes": [
+            "Google Guava",
+            "Apache Commons Lang"
+          ],
+          "excludes": [
+            "Specialized text algorithms (use utility.text)",
+            "Stream and filesystem I/O helpers (use utility.io)",
+            "Standalone collection libraries (use utility.collections)"
+          ],
+          "comparability": {
+            "comparable_roles": [
+              "implementation"
+            ],
+            "caution_only": true,
+            "notes": "Broad utility suites overlap only partially (e.g. Guava ClassPath/ImmutableMap vs Commons Lang StringUtils). Shared membership in utility.general ALWAYS requires call-site inspection and never implies blanket substitutability."
+          },
+          "v1_key": "public:utility-general",
+          "legacy_categories": [
+            "utility"
+          ],
+          "oss_taxonomy_refs": [
+            "domain:utilities"
+          ]
+        },
+        {
+          "id": "utility.io",
+          "name": "Stream and filesystem I/O utilities",
+          "definition": "Helpers for streams, readers, writers, file operations, and virtual filesystem abstractions.",
+          "includes": [
+            "Apache Commons IO",
+            "Apache Commons VFS2"
+          ],
+          "excludes": [
+            "Archive compression containers (use serialization.compression)",
+            "Network protocol clients (use utility.network-protocol)"
+          ],
+          "comparability": {
+            "comparable_roles": [
+              "implementation"
+            ],
+            "differentiating_traits": [
+              "io_abstraction"
+            ],
+            "notes": "Direct stream/file helpers (Commons IO) and pluggable virtual filesystem layers (Commons VFS2) have different abstractions."
+          },
+          "v1_key": "public:utility-io",
+          "oss_taxonomy_refs": [
+            "function:file-management"
+          ]
+        },
+        {
+          "id": "utility.network-protocol",
+          "name": "Non-HTTP network protocol clients",
+          "definition": "Clients for specialized internet or file-transfer protocols such as SSH/SFTP, FTP, Telnet, or NNTP.",
+          "includes": [
+            "JSch (SSH2/SFTP)",
+            "Apache Commons Net (FTP/SMTP/NTP)"
+          ],
+          "excludes": [
+            "HTTP clients (use http.client)",
+            "Message broker clients (use messaging.client)"
+          ],
+          "comparability": {
+            "comparable_roles": [
+              "implementation"
+            ],
+            "differentiating_traits": [
+              "protocol"
+            ],
+            "notes": "Clients supporting different wire protocols (e.g. SSH2 vs FTP) are not interchangeable."
+          },
+          "v1_key": "public:utility-network-protocol",
+          "oss_taxonomy_refs": [
+            "domain:networking"
+          ]
+        },
+        {
+          "id": "utility.object-pool",
+          "name": "Generic object pooling",
+          "definition": "Reusable generic object pooling independent of database JDBC connections.",
+          "includes": [
+            "Apache Commons Pool 2"
+          ],
+          "excludes": [
+            "JDBC connection pools (use persistence.connection-pool)",
+            "In-process caches (use caching.in-process)"
+          ],
+          "comparability": {
+            "comparable_roles": [
+              "implementation"
+            ],
+            "notes": "Generic object pools often underpin JDBC or Redis pools rather than competing with them."
+          },
+          "v1_key": "public:utility-object-pool",
+          "oss_taxonomy_refs": [
+            "function:resource-management"
+          ]
+        },
+        {
+          "id": "utility.text",
+          "name": "Specialized text processing",
+          "definition": "Dedicated algorithms for text escaping, string interpolation, edit distance, and similarity beyond basic language helpers.",
+          "includes": [
+            "Apache Commons Text"
+          ],
+          "excludes": [
+            "Broad general language helpers (use utility.general)"
+          ],
+          "comparability": {
+            "comparable_roles": [
+              "implementation"
+            ],
+            "notes": "Classified separately from utility.general to avoid false redundancy flags against Commons Lang or Guava."
+          },
+          "v1_key": "public:utility-text",
+          "oss_taxonomy_refs": [
+            "function:text-processing"
+          ]
+        }
+      ]
+    },
+    {
+      "schema_version": "0.1",
+      "domain": "validation",
+      "name": "Validation and Object Mapping",
+      "description": "Declarative bean/schema validation and DTO/JavaBean property mapping libraries.",
+      "capabilities": [
+        {
+          "id": "validation.object-mapping",
+          "name": "Object and bean mapping",
+          "definition": "Copying or transforming data between JavaBeans, DTOs, and domain models via code generation or reflection.",
+          "includes": [
+            "MapStruct, ModelMapper, Dozer",
+            "Apache Commons BeanUtils"
+          ],
+          "excludes": [
+            "JSON serialization/deserialization (use serialization.json)",
+            "IoC bean containers (use runtime.di-container)"
+          ],
+          "comparability": {
+            "comparable_roles": [
+              "implementation"
+            ],
+            "notes": "Multiple object mapping libraries (e.g. ModelMapper vs Dozer vs MapStruct) are a common consolidation candidate; note that MapStruct splits compile-time codegen from runtime annotations."
+          },
+          "v1_key": "public:validation-object-mapping",
+          "oss_taxonomy_refs": [
+            "function:data-transformation"
+          ]
+        },
+        {
+          "id": "validation.schema",
+          "name": "Data and schema validation",
+          "definition": "Declarative constraint and schema validation for domain objects, DTOs, API payloads, and configuration models.",
+          "includes": [
+            "Jakarta Bean Validation API and Hibernate Validator (Java)",
+            "Pydantic and Marshmallow (Python), Zod/Joi (JS/TS)"
+          ],
+          "excludes": [
+            "Object-to-object DTO mappers (use validation.object-mapping)"
+          ],
+          "comparability": {
+            "comparable_roles": [
+              "implementation"
+            ],
+            "notes": "Compare concrete validation implementations (e.g. Pydantic vs Marshmallow); specification APIs, native core kernels (pydantic-core), and framework starters cooperate with the implementation."
+          },
+          "v1_key": "public:validation-schema",
+          "legacy_categories": [
+            "validation"
+          ],
+          "oss_taxonomy_refs": [
+            "function:validation"
+          ]
+        }
+      ]
+    },
+    {
+      "schema_version": "0.1",
+      "domain": "web",
+      "name": "Web Frameworks, Templating, and Assets",
+      "description": "Server-side web application frameworks, template rendering engines, API documentation generators, and static browser assets.",
+      "capabilities": [
+        {
+          "id": "web.api-docs",
+          "name": "OpenAPI / API documentation",
+          "definition": "Generating and serving OpenAPI/Swagger specifications and interactive API documentation from application endpoints.",
+          "includes": [
+            "springdoc-openapi modules"
+          ],
+          "excludes": [
+            "Web application frameworks themselves (use web.framework)"
+          ],
+          "comparability": {
+            "comparable_roles": [
+              "implementation"
+            ],
+            "notes": "Compare concrete OpenAPI integration libraries when multiple compete in the same web stack."
+          },
+          "v1_key": "public:web-api-docs",
+          "oss_taxonomy_refs": [
+            "domain:api-development",
+            "function:documentation"
+          ]
+        },
+        {
+          "id": "web.assets",
+          "name": "Packaged browser assets and locators",
+          "definition": "Static front-end CSS/icon/JS libraries packaged for JVM servers (WebJars) and runtime locators for those assets.",
+          "includes": [
+            "WebJar CSS frameworks (Bootstrap) and icon packs (Font Awesome)",
+            "WebJar locator bridges (webjars-locator-lite)"
+          ],
+          "excludes": [
+            "Server-side template engines (use web.templating)"
+          ],
+          "comparability": {
+            "comparable_roles": [],
+            "notes": "Static asset packs (CSS vs icons) and asset locators serve complementary front-end roles and are not presumed interchangeable."
+          },
+          "v1_key": "public:web-assets",
+          "oss_taxonomy_refs": [
+            "domain:web-development",
+            "layer:frontend"
+          ]
+        },
+        {
+          "id": "web.framework",
+          "name": "Web application framework",
+          "definition": "Server-side HTTP request routing, controller dispatch, content negotiation, and web MVC or reactive application frameworks.",
+          "includes": [
+            "Spring Web MVC and Spring WebFlux",
+            "Framework web starters / meta-packages (with role: supporting)"
+          ],
+          "excludes": [
+            "Underlying embedded servlet containers (use http.server)",
+            "Server-side HTML template engines (use web.templating)",
+            "Outbound-only HTTP clients (use http.client)"
+          ],
+          "comparability": {
+            "comparable_roles": [
+              "implementation"
+            ],
+            "notes": "Starter artifacts within the same framework family across major Boot lines (e.g. starter-web vs starter-webmvc) indicate framework upgrade alignment rather than two competing web engines."
+          },
+          "v1_key": "public:web-framework",
+          "legacy_categories": [
+            "web-framework"
+          ],
+          "oss_taxonomy_refs": [
+            "domain:web-development",
+            "layer:backend"
+          ]
+        },
+        {
+          "id": "web.templating",
+          "name": "Server-side templating engine",
+          "definition": "Rendering server-side HTML, email, or text views from templates and model data.",
+          "includes": [
+            "Thymeleaf",
+            "Apache FreeMarker"
+          ],
+          "excludes": [
+            "Web MVC routing frameworks (use web.framework)",
+            "Static CSS/JS browser assets (use web.assets)"
+          ],
+          "comparability": {
+            "comparable_roles": [
+              "implementation"
+            ],
+            "notes": "Two server-side template engines across services are a valid review candidate."
+          },
+          "v1_key": "public:web-templating",
+          "oss_taxonomy_refs": [
+            "function:templating",
+            "domain:web-development"
+          ]
+        }
+      ]
+    }
+  ]
+}

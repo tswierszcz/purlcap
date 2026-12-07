@@ -1,0 +1,62 @@
+{
+  "schema_version": "0.1",
+  "domain": "caching",
+  "name": "Caching",
+  "description": "In-process memory caches, distributed cache clients, and cache specification contracts.",
+  "capabilities": [
+    {
+      "id": "caching.in-process",
+      "name": "In-process caching",
+      "definition": "Local in-memory caching inside an application process, including eviction policies, TTL, and local JCache providers.",
+      "includes": [
+        "Local cache engines (Caffeine, Ehcache)",
+        "Standard cache interfaces (JCache / javax.cache / jakarta.cache)",
+        "ORM second-level cache bridges and framework cache starters"
+      ],
+      "excludes": [
+        "Remote Redis/Memcached clients (use caching.distributed)",
+        "General-purpose object pools (use utility.object-pool)",
+        "HTTP reverse-proxy caching"
+      ],
+      "comparability": {
+        "comparable_roles": [
+          "implementation"
+        ],
+        "caution_roles": [
+          "api"
+        ],
+        "notes": "Two local cache engines across a portfolio (e.g. Caffeine vs Ehcache) are a valid standardization candidate, but eviction semantics, JCache support, Hibernate L2 integration, and workload profiling must be evaluated before migrating."
+      },
+      "v1_key": "public:caching-in-process",
+      "oss_taxonomy_refs": [
+        "function:caching"
+      ]
+    },
+    {
+      "id": "caching.distributed",
+      "name": "Distributed cache and key-value client",
+      "definition": "Network clients for remote cache and in-memory data-grid servers such as Redis or Memcached.",
+      "includes": [
+        "Redis Java clients (Lettuce, Jedis, Redisson)"
+      ],
+      "excludes": [
+        "In-process heap/off-heap cache engines without a remote cluster (use caching.in-process)",
+        "Relational JDBC drivers (use persistence.db-driver)"
+      ],
+      "comparability": {
+        "comparable_roles": [
+          "implementation"
+        ],
+        "differentiating_traits": [
+          "target_datastore"
+        ],
+        "notes": "Clients targeting the same datastore (e.g. Lettuce vs Jedis for Redis) are strong review candidates; clients for different datastores are not directly comparable."
+      },
+      "v1_key": "public:caching-distributed",
+      "oss_taxonomy_refs": [
+        "function:caching",
+        "domain:databases"
+      ]
+    }
+  ]
+}

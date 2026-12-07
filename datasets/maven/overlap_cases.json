@@ -1,0 +1,246 @@
+{
+  "schema_version": "0.1",
+  "ecosystem": "maven",
+  "cases": [
+    {
+      "id": "caffeine-vs-ehcache",
+      "package_a": "maven:com.github.ben-manes.caffeine:caffeine",
+      "package_b": "maven:org.ehcache:ehcache",
+      "expected_verdict": "review_candidate",
+      "expected_reason_code": "comparable_implementations",
+      "rationale": "Both are concrete in-process cache engines (Petclinic vs JHipster finding); valid standardization review topic pending TTL/JCache/workload evidence."
+    },
+    {
+      "id": "caffeine-vs-cache-api",
+      "package_a": "maven:com.github.ben-manes.caffeine:caffeine",
+      "package_b": "maven:javax.cache:cache-api",
+      "expected_verdict": "non_redundant",
+      "expected_reason_code": "different_roles",
+      "rationale": "Implementation engine vs JCache specification API; they do not compete."
+    },
+    {
+      "id": "caffeine-vs-caffeine-jcache",
+      "package_a": "maven:com.github.ben-manes.caffeine:caffeine",
+      "package_b": "maven:com.github.ben-manes.caffeine:jcache",
+      "expected_verdict": "non_redundant",
+      "expected_reason_code": "cooperating_relation",
+      "rationale": "caffeine:jcache bridges Caffeine core to javax.cache:cache-api."
+    },
+    {
+      "id": "ehcache-vs-hibernate-jcache",
+      "package_a": "maven:org.ehcache:ehcache",
+      "package_b": "maven:org.hibernate.orm:hibernate-jcache",
+      "expected_verdict": "non_redundant",
+      "expected_reason_code": "different_roles",
+      "rationale": "Cache engine vs ORM JCache bridge."
+    },
+    {
+      "id": "caffeine-vs-cache-starter",
+      "package_a": "maven:com.github.ben-manes.caffeine:caffeine",
+      "package_b": "maven:org.springframework.boot:spring-boot-starter-cache",
+      "expected_verdict": "non_redundant",
+      "expected_reason_code": "different_roles",
+      "rationale": "Spring Boot cache starter (supporting) coordinates abstraction auto-configuration; it does not compete with a cache engine."
+    },
+    {
+      "id": "lettuce-vs-jedis",
+      "package_a": "maven:io.lettuce:lettuce-core",
+      "package_b": "maven:redis.clients:jedis",
+      "expected_verdict": "review_candidate",
+      "expected_reason_code": "comparable_implementations",
+      "rationale": "Both are Redis Java client implementations targeting the same datastore."
+    },
+    {
+      "id": "postgresql-vs-h2",
+      "package_a": "maven:org.postgresql:postgresql",
+      "package_b": "maven:com.h2database:h2",
+      "expected_verdict": "non_redundant",
+      "expected_reason_code": "differentiating_trait_mismatch",
+      "rationale": "Petclinic false-alarm regression: JDBC drivers targeting different databases (postgresql vs h2) are profile/backend choices, not interchangeable libraries."
+    },
+    {
+      "id": "postgresql-vs-mysql",
+      "package_a": "maven:org.postgresql:postgresql",
+      "package_b": "maven:com.mysql:mysql-connector-j",
+      "expected_verdict": "non_redundant",
+      "expected_reason_code": "differentiating_trait_mismatch",
+      "rationale": "Drivers for PostgreSQL and MySQL target different database servers."
+    },
+    {
+      "id": "hikari-vs-dbcp2",
+      "package_a": "maven:com.zaxxer:HikariCP",
+      "package_b": "maven:org.apache.commons:commons-dbcp2",
+      "expected_verdict": "review_candidate",
+      "expected_reason_code": "comparable_implementations",
+      "rationale": "Both are concrete JDBC connection pools."
+    },
+    {
+      "id": "liquibase-vs-flyway",
+      "package_a": "maven:org.liquibase:liquibase-core",
+      "package_b": "maven:org.flywaydb:flyway-core",
+      "expected_verdict": "review_candidate",
+      "expected_reason_code": "comparable_implementations",
+      "rationale": "Both are relational database schema migration engines."
+    },
+    {
+      "id": "slf4j-api-vs-logback-classic",
+      "package_a": "maven:org.slf4j:slf4j-api",
+      "package_b": "maven:ch.qos.logback:logback-classic",
+      "expected_verdict": "non_redundant",
+      "expected_reason_code": "cooperating_relation",
+      "rationale": "logback-classic implements slf4j-api; cooperating API + implementation pair."
+    },
+    {
+      "id": "logback-vs-log4j-core",
+      "package_a": "maven:ch.qos.logback:logback-classic",
+      "package_b": "maven:org.apache.logging.log4j:log4j-core",
+      "expected_verdict": "review_candidate",
+      "expected_reason_code": "comparable_implementations",
+      "rationale": "Two concrete logging backend engines."
+    },
+    {
+      "id": "slf4j-api-vs-commons-logging",
+      "package_a": "maven:org.slf4j:slf4j-api",
+      "package_b": "maven:commons-logging:commons-logging",
+      "expected_verdict": "caution",
+      "expected_reason_code": "caution_role_overlap",
+      "rationale": "Checkstyle study regression: two logging facades require verifying active routing/bridges before flagging duplicate logging."
+    },
+    {
+      "id": "log4j-core-vs-log4j-12-bridge",
+      "package_a": "maven:org.apache.logging.log4j:log4j-core",
+      "package_b": "maven:org.apache.logging.log4j:log4j-1.2-api",
+      "expected_verdict": "non_redundant",
+      "expected_reason_code": "same_product",
+      "rationale": "Compatibility bridge belongs to the same log4j2 product and cooperates with log4j-core."
+    },
+    {
+      "id": "jackson-databind-vs-gson",
+      "package_a": "maven:com.fasterxml.jackson.core:jackson-databind",
+      "package_b": "maven:com.google.code.gson:gson",
+      "expected_verdict": "review_candidate",
+      "expected_reason_code": "comparable_implementations",
+      "rationale": "Two competing JSON object-binding engines."
+    },
+    {
+      "id": "jackson-databind-vs-jackson-core",
+      "package_a": "maven:com.fasterxml.jackson.core:jackson-databind",
+      "package_b": "maven:com.fasterxml.jackson.core:jackson-core",
+      "expected_verdict": "non_redundant",
+      "expected_reason_code": "cooperating_relation",
+      "rationale": "jackson-databind builds on jackson-core streaming primitives within the same Jackson product."
+    },
+    {
+      "id": "jackson-databind-vs-jsr310",
+      "package_a": "maven:com.fasterxml.jackson.core:jackson-databind",
+      "package_b": "maven:com.fasterxml.jackson.datatype:jackson-datatype-jsr310",
+      "expected_verdict": "non_redundant",
+      "expected_reason_code": "cooperating_relation",
+      "rationale": "Datatype module extends jackson-databind rather than competing with it."
+    },
+    {
+      "id": "jackson-jsr310-vs-hibernate6",
+      "package_a": "maven:com.fasterxml.jackson.datatype:jackson-datatype-jsr310",
+      "package_b": "maven:com.fasterxml.jackson.datatype:jackson-datatype-hibernate6",
+      "expected_verdict": "non_redundant",
+      "expected_reason_code": "same_product",
+      "rationale": "JHipster control case: sibling Jackson supporting modules handle different Java types (java.time vs Hibernate proxies)."
+    },
+    {
+      "id": "jackson-databind-vs-snakeyaml",
+      "package_a": "maven:com.fasterxml.jackson.core:jackson-databind",
+      "package_b": "maven:org.yaml:snakeyaml",
+      "expected_verdict": "no_shared_capability",
+      "expected_reason_code": "no_shared_capability",
+      "rationale": "JSON object binding and YAML processing are distinct data formats."
+    },
+    {
+      "id": "guava-vs-commons-lang3",
+      "package_a": "maven:com.google.guava:guava",
+      "package_b": "maven:org.apache.commons:commons-lang3",
+      "expected_verdict": "caution",
+      "expected_reason_code": "caution_only_capability",
+      "rationale": "Checkstyle vs JHipster regression: broad utility suites overlap only partially and require call-site analysis."
+    },
+    {
+      "id": "commons-lang3-vs-commons-text",
+      "package_a": "maven:org.apache.commons:commons-lang3",
+      "package_b": "maven:org.apache.commons:commons-text",
+      "expected_verdict": "no_shared_capability",
+      "expected_reason_code": "no_shared_capability",
+      "rationale": "General utilities vs specialized text algorithms."
+    },
+    {
+      "id": "starter-web-vs-starter-webmvc",
+      "package_a": "maven:org.springframework.boot:spring-boot-starter-web",
+      "package_b": "maven:org.springframework.boot:spring-boot-starter-webmvc",
+      "expected_verdict": "caution",
+      "expected_reason_code": "supporting_generation_migration",
+      "rationale": "Petclinic (Boot 4) vs JHipster (Boot 3) regression: starter-webmvc supersedes starter-web within Spring Boot; signals framework upgrade alignment, not two web engines."
+    },
+    {
+      "id": "httpclient5-vs-okhttp",
+      "package_a": "maven:org.apache.httpcomponents.client5:httpclient5",
+      "package_b": "maven:com.squareup.okhttp3:okhttp",
+      "expected_verdict": "review_candidate",
+      "expected_reason_code": "comparable_implementations",
+      "rationale": "Two competing outbound HTTP client implementations."
+    },
+    {
+      "id": "httpclient5-vs-httpclient4",
+      "package_a": "maven:org.apache.httpcomponents.client5:httpclient5",
+      "package_b": "maven:org.apache.httpcomponents:httpclient",
+      "expected_verdict": "review_candidate",
+      "expected_reason_code": "generation_migration_candidate",
+      "rationale": "HttpClient 5 supersedes HttpClient 4; valid generation-consolidation review candidate."
+    },
+    {
+      "id": "tomcat-vs-undertow",
+      "package_a": "maven:org.apache.tomcat.embed:tomcat-embed-core",
+      "package_b": "maven:io.undertow:undertow-core",
+      "expected_verdict": "review_candidate",
+      "expected_reason_code": "comparable_implementations",
+      "rationale": "Two competing embedded HTTP/servlet server engines."
+    },
+    {
+      "id": "nimbus-jwt-vs-auth0-jwt",
+      "package_a": "maven:com.nimbusds:nimbus-jose-jwt",
+      "package_b": "maven:com.auth0:java-jwt",
+      "expected_verdict": "review_candidate",
+      "expected_reason_code": "comparable_implementations",
+      "rationale": "Two competing JWT signing and verification libraries."
+    },
+    {
+      "id": "kafka-vs-rabbitmq",
+      "package_a": "maven:org.apache.kafka:kafka-clients",
+      "package_b": "maven:com.rabbitmq:amqp-client",
+      "expected_verdict": "non_redundant",
+      "expected_reason_code": "differentiating_trait_mismatch",
+      "rationale": "Broker clients for Kafka vs AMQP/RabbitMQ reflect messaging infrastructure boundaries."
+    },
+    {
+      "id": "antlr-vs-saxon",
+      "package_a": "maven:org.antlr:antlr4-runtime",
+      "package_b": "maven:net.sf.saxon:Saxon-HE",
+      "expected_verdict": "no_shared_capability",
+      "expected_reason_code": "no_shared_capability",
+      "rationale": "Checkstyle control case: formal grammar parser runtime vs XML/XPath engine do not compete."
+    },
+    {
+      "id": "picocli-vs-commons-cli",
+      "package_a": "maven:info.picocli:picocli",
+      "package_b": "maven:commons-cli:commons-cli",
+      "expected_verdict": "review_candidate",
+      "expected_reason_code": "comparable_implementations",
+      "rationale": "Two competing command-line argument parsing libraries."
+    },
+    {
+      "id": "junit5-engine-vs-junit4",
+      "package_a": "maven:org.junit.jupiter:junit-jupiter-engine",
+      "package_b": "maven:junit:junit",
+      "expected_verdict": "review_candidate",
+      "expected_reason_code": "generation_migration_candidate",
+      "rationale": "JUnit 5 engine supersedes legacy JUnit 4; warrants test-stack migration review."
+    }
+  ]
+}

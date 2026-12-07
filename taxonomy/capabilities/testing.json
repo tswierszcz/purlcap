@@ -1,0 +1,141 @@
+{
+  "schema_version": "0.1",
+  "domain": "testing",
+  "name": "Testing",
+  "description": "Test execution frameworks, mocking libraries, fluent assertions, HTTP stubbing, and test container orchestration.",
+  "capabilities": [
+    {
+      "id": "testing.framework",
+      "name": "Test framework and runner",
+      "definition": "Unit and integration test authoring APIs, lifecycle annotations, and test execution engines.",
+      "includes": [
+        "JUnit 5 Jupiter (API + engine), JUnit 4, TestNG"
+      ],
+      "excludes": [
+        "Mocking libraries (use testing.mocking)",
+        "Assertion/matcher libraries (use testing.assertions)"
+      ],
+      "comparability": {
+        "comparable_roles": [
+          "implementation"
+        ],
+        "caution_roles": [
+          "api"
+        ],
+        "notes": "JUnit 4 alongside JUnit 5 Jupiter or TestNG is a valid test-stack consolidation review; JUnit Jupiter API and Engine cooperate."
+      },
+      "v1_key": "public:testing-framework",
+      "legacy_categories": [
+        "testing"
+      ],
+      "oss_taxonomy_refs": [
+        "function:testing",
+        "domain:testing"
+      ]
+    },
+    {
+      "id": "testing.mocking",
+      "name": "Mocking and test doubles",
+      "definition": "Creating mocks, stubs, spies, and verifying interactions in automated tests.",
+      "includes": [
+        "Mockito"
+      ],
+      "excludes": [
+        "Test runners (use testing.framework)",
+        "HTTP wire-level stub servers (use testing.http-mock)"
+      ],
+      "comparability": {
+        "comparable_roles": [
+          "implementation"
+        ],
+        "notes": "Compare competing mocking frameworks separately from test runners and assertion libraries."
+      },
+      "v1_key": "public:testing-mocking",
+      "legacy_categories": [
+        "testing"
+      ],
+      "oss_taxonomy_refs": [
+        "function:mocking",
+        "domain:testing"
+      ]
+    },
+    {
+      "id": "testing.assertions",
+      "name": "Test assertions and matchers",
+      "definition": "Fluent assertion APIs and composable matcher libraries used inside test cases.",
+      "includes": [
+        "AssertJ",
+        "Hamcrest"
+      ],
+      "excludes": [
+        "Test execution frameworks (use testing.framework)",
+        "Mocking frameworks (use testing.mocking)"
+      ],
+      "comparability": {
+        "comparable_roles": [
+          "implementation"
+        ],
+        "notes": "Multiple assertion libraries (e.g. AssertJ and Hamcrest) are a mild standardization candidate; check whether one is pulled transitively by legacy tests."
+      },
+      "v1_key": "public:testing-assertions",
+      "legacy_categories": [
+        "testing"
+      ],
+      "oss_taxonomy_refs": [
+        "function:testing",
+        "domain:testing"
+      ]
+    },
+    {
+      "id": "testing.http-mock",
+      "name": "HTTP test mocking and stubbing",
+      "definition": "Programmable HTTP mock servers for testing outbound HTTP client calls in isolation.",
+      "includes": [
+        "WireMock"
+      ],
+      "excludes": [
+        "In-process object mocking (use testing.mocking)",
+        "Production embedded HTTP servers (use http.server)"
+      ],
+      "comparability": {
+        "comparable_roles": [
+          "implementation"
+        ],
+        "notes": "Distinct from production HTTP servers and unit-test mocking libraries."
+      },
+      "v1_key": "public:testing-http-mock",
+      "legacy_categories": [
+        "testing"
+      ],
+      "oss_taxonomy_refs": [
+        "function:mocking",
+        "domain:testing"
+      ]
+    },
+    {
+      "id": "testing.containers",
+      "name": "Integration test container orchestration",
+      "definition": "Programmatic lifecycle management of ephemeral Docker/OCI containers for integration tests.",
+      "includes": [
+        "Testcontainers"
+      ],
+      "excludes": [
+        "Unit test runners (use testing.framework)"
+      ],
+      "comparability": {
+        "comparable_roles": [
+          "implementation"
+        ],
+        "notes": "Testcontainers database/broker modules extend the core orchestration library."
+      },
+      "v1_key": "public:testing-containers",
+      "legacy_categories": [
+        "testing"
+      ],
+      "oss_taxonomy_refs": [
+        "function:testing",
+        "domain:testing"
+      ]
+    }
+  ]
+}

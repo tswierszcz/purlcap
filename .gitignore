@@ -1,0 +1,6 @@
+# Build outputs (can be regenerated with `go run ./cmd/purlcap build`)
+/purlcap
+/bin/
+*.test
+*.out
+.DS_Store

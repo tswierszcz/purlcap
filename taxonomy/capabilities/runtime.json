@@ -1,0 +1,97 @@
+{
+  "schema_version": "0.1",
+  "domain": "runtime",
+  "name": "Application Runtime, DI, and Tooling",
+  "description": "Dependency injection containers, AOP kernels, job scheduling, opinionated application platforms, and dev/packaging tooling.",
+  "capabilities": [
+    {
+      "id": "runtime.di-container",
+      "name": "Dependency injection and IoC container",
+      "definition": "Inversion-of-control containers, bean lifecycle wiring, core reflection/AOP kernels, and standard lifecycle annotations.",
+      "includes": [
+        "Spring Core, Spring Beans, Spring Context",
+        "Jakarta Common Annotations API",
+        "Spring Boot AOP starter"
+      ],
+      "excludes": [
+        "JavaBean property reflection helpers (use validation.object-mapping)"
+      ],
+      "comparability": {
+        "comparable_roles": [
+          "implementation"
+        ],
+        "notes": "Foundation kernel modules within the same IoC framework (spring-core, spring-beans, spring-context) cooperate and are not redundant."
+      },
+      "v1_key": "public:runtime-di-container",
+      "legacy_categories": [
+        "dependency-injection"
+      ],
+      "oss_taxonomy_refs": [
+        "function:dependency-injection"
+      ]
+    },
+    {
+      "id": "runtime.scheduling",
+      "name": "Job scheduling and cron orchestration",
+      "definition": "Persistent or in-memory scheduled job execution, cron triggers, and clustered task coordination.",
+      "includes": [
+        "Quartz Scheduler"
+      ],
+      "excludes": [
+        "Asynchronous message brokers (use messaging.client)"
+      ],
+      "comparability": {
+        "comparable_roles": [
+          "implementation"
+        ],
+        "notes": "Compare competing standalone job schedulers; check clustering and persistence requirements."
+      },
+      "v1_key": "public:runtime-scheduling",
+      "oss_taxonomy_refs": [
+        "function:scheduling"
+      ]
+    },
+    {
+      "id": "runtime.app-platform",
+      "name": "Opinionated application platform support",
+      "definition": "Cross-cutting framework opinion layers and scaffolding libraries that bundle configuration conventions for an application generator.",
+      "includes": [
+        "JHipster Framework"
+      ],
+      "excludes": [
+        "Single-capability libraries such as logging, caching, or JSON binding"
+      ],
+      "comparability": {
+        "comparable_roles": [],
+        "notes": "Platform convention layers are architectural choices at the application-template level rather than interchangeable single-purpose libraries."
+      },
+      "v1_key": "public:runtime-app-platform",
+      "oss_taxonomy_refs": [
+        "domain:web-development"
+      ]
+    },
+    {
+      "id": "runtime.dev-tooling",
+      "name": "Development and executable packaging tooling",
+      "definition": "Local development hot-restart utilities and executable archive packaging support not intended as business runtime capabilities.",
+      "includes": [
+        "Spring Boot DevTools",
+        "Spring Boot Loader Tools"
+      ],
+      "excludes": [
+        "Production runtime libraries"
+      ],
+      "comparability": {
+        "comparable_roles": [],
+        "notes": "Tooling artifacts are distinct from runtime libraries and frequently optional or build-scoped."
+      },
+      "v1_key": "public:runtime-dev-tooling",
+      "legacy_categories": [
+        "build-tooling"
+      ],
+      "oss_taxonomy_refs": [
+        "domain:developer-tools"
+      ]
+    }
+  ]
+}

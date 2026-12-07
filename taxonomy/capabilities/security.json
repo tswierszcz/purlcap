@@ -1,0 +1,90 @@
+{
+  "schema_version": "0.1",
+  "domain": "security",
+  "name": "Security, Identity, and Cryptography",
+  "description": "Application security frameworks, JWT/JOSE token processing, and cryptographic providers.",
+  "capabilities": [
+    {
+      "id": "security.framework",
+      "name": "Application security framework",
+      "definition": "Authentication, authorization, OAuth2/OIDC resource server integration, and web security enforcement frameworks.",
+      "includes": [
+        "Spring Security core and web modules",
+        "Spring Security integration bridges (spring-security-data) and Boot security starters"
+      ],
+      "excludes": [
+        "Standalone JWT signing/parsing libraries (use security.jwt)",
+        "Low-level cryptographic providers (use security.crypto)"
+      ],
+      "comparability": {
+        "comparable_roles": [
+          "implementation"
+        ],
+        "notes": "Security sub-modules within the same framework family (e.g. core, web, data bridge) cooperate rather than compete."
+      },
+      "v1_key": "public:security-framework",
+      "legacy_categories": [
+        "security-crypto"
+      ],
+      "oss_taxonomy_refs": [
+        "function:authentication",
+        "function:authorization",
+        "domain:security"
+      ]
+    },
+    {
+      "id": "security.jwt",
+      "name": "JWT and JOSE token processing",
+      "definition": "Creating, signing, verifying, encrypting, and parsing JSON Web Tokens (JWT) and JOSE structures (JWS, JWE, JWK).",
+      "includes": [
+        "JJWT (jjwt-api, jjwt-impl)",
+        "Nimbus JOSE+JWT",
+        "Auth0 java-jwt"
+      ],
+      "excludes": [
+        "Full application security frameworks (use security.framework)",
+        "General JSON parsers (use serialization.json)"
+      ],
+      "comparability": {
+        "comparable_roles": [
+          "implementation"
+        ],
+        "notes": "Multiple JWT implementations (e.g. Nimbus JOSE+JWT vs Auth0 java-jwt vs JJWT impl) are strong standardization candidates."
+      },
+      "v1_key": "public:security-jwt",
+      "legacy_categories": [
+        "security-crypto"
+      ],
+      "oss_taxonomy_refs": [
+        "function:authentication",
+        "domain:security"
+      ]
+    },
+    {
+      "id": "security.crypto",
+      "name": "Cryptographic provider and primitives",
+      "definition": "Cryptographic algorithms, JCA/JCE security providers, X.509/PKI handling, and TLS/ASN.1 primitives.",
+      "includes": [
+        "Bouncy Castle JCA provider (bcprov-jdk18on)"
+      ],
+      "excludes": [
+        "Base64/hex non-cryptographic encoding (use serialization.encoding)",
+        "JWT libraries (use security.jwt)"
+      ],
+      "comparability": {
+        "comparable_roles": [
+          "implementation"
+        ],
+        "notes": "Verify FIPS/regulatory compliance and provider registration before consolidating crypto providers."
+      },
+      "v1_key": "public:security-crypto",
+      "legacy_categories": [
+        "security-crypto"
+      ],
+      "oss_taxonomy_refs": [
+        "function:cryptography",
+        "domain:security"
+      ]
+    }
+  ]
+}

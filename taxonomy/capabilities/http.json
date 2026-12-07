@@ -1,0 +1,85 @@
+{
+  "schema_version": "0.1",
+  "domain": "http",
+  "name": "HTTP Clients, Transports, and Servers",
+  "description": "Outbound HTTP clients, low-level HTTP wire transports, and embedded HTTP/servlet servers.",
+  "capabilities": [
+    {
+      "id": "http.client",
+      "name": "HTTP client",
+      "definition": "High-level outbound HTTP/REST client libraries for sending requests, managing connection pools, retries, and response bodies.",
+      "includes": [
+        "Apache HttpClient (legacy 3.x, 4.x, 5.x)",
+        "OkHttp",
+        "Declarative HTTP clients (OpenFeign)"
+      ],
+      "excludes": [
+        "Low-level HTTP transport primitives without high-level client orchestration (use http.transport)",
+        "Server-side web frameworks (use web.framework)",
+        "Non-HTTP protocol clients such as SSH/FTP (use utility.network-protocol)"
+      ],
+      "comparability": {
+        "comparable_roles": [
+          "implementation"
+        ],
+        "notes": "Multiple HTTP client implementations (or legacy + current generations like httpclient 4.x and httpclient5) are strong candidates for standardization review."
+      },
+      "v1_key": "public:http-client",
+      "legacy_categories": [
+        "http-client"
+      ],
+      "oss_taxonomy_refs": [
+        "function:http-client",
+        "domain:networking"
+      ]
+    },
+    {
+      "id": "http.transport",
+      "name": "Low-level HTTP transport",
+      "definition": "Low-level HTTP protocol framing, non-blocking I/O, and HTTP/2 transport primitives designed to underpin clients or servers.",
+      "includes": [
+        "Apache HttpCore 4.x and 5.x",
+        "HttpCore NIO and HTTP/2 transport extensions"
+      ],
+      "excludes": [
+        "High-level application HTTP clients (use http.client)",
+        "Full embedded servlet containers (use http.server)"
+      ],
+      "comparability": {
+        "comparable_roles": [
+          "implementation"
+        ],
+        "notes": "Foundation transport primitives and HTTP/2 extensions normally accompany a higher-level client and are not redundant with it."
+      },
+      "v1_key": "public:http-transport",
+      "oss_taxonomy_refs": [
+        "domain:networking"
+      ]
+    },
+    {
+      "id": "http.server",
+      "name": "Embedded HTTP server engine",
+      "definition": "Concrete embedded HTTP, servlet, or reactive network server engines that bind sockets and dispatch incoming web requests.",
+      "includes": [
+        "Embedded Apache Tomcat",
+        "Eclipse Jetty server",
+        "Undertow core server"
+      ],
+      "excludes": [
+        "Application MVC routing frameworks (use web.framework)",
+        "HTTP test stub servers (use testing.http-mock)"
+      ],
+      "comparability": {
+        "comparable_roles": [
+          "implementation"
+        ],
+        "notes": "Using different embedded server engines (e.g. Tomcat vs Undertow vs Jetty) across an organization's services is a clear standardization topic."
+      },
+      "v1_key": "public:http-server",
+      "oss_taxonomy_refs": [
+        "function:http-server",
+        "layer:backend"
+      ]
+    }
+  ]
+}

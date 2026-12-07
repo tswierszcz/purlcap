@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/tswierszcz/purlcap/main/spec/schema/dataset.schema.json",
+  "title": "purlcap Reference Package Dataset",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "taxonomy_version", "ecosystem", "description", "packages"],
+  "properties": {
+    "schema_version": { "const": "0.1" },
+    "taxonomy_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "ecosystem": {
+      "type": "string",
+      "enum": ["maven", "pypi", "npm", "golang", "cargo", "nuget", "gem", "composer"]
+    },
+    "description": { "type": "string", "minLength": 10, "maxLength": 1000 },
+    "packages": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["package_key", "product", "capabilities", "role", "review_state", "reviewed_by", "reviewed_at", "evidence"],
+        "properties": {
+          "package_key": { "type": "string", "minLength": 5, "maxLength": 512 },
+          "product": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,47}$" },
+          "capabilities": {
+            "type": "array",
+            "items": { "type": "string", "pattern": "^[a-z][a-z0-9-]{1,31}\\.[a-z][a-z0-9-]{1,47}$" }
+          },
+          "role": { "type": "string", "enum": ["implementation", "api", "bridge", "supporting"] },
+          "traits": {
+            "type": "object",
+            "additionalProperties": { "type": "string", "minLength": 1, "maxLength": 100 }
+          },
+          "relations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["type", "target"],
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "enum": ["implements", "extends", "bridges", "builds_on", "bundles", "supersedes"]
+                },
+                "target": { "type": "string", "minLength": 5, "maxLength": 512 }
+              }
+            }
+          },
+          "review_state": { "type": "string", "enum": ["reviewed", "draft"] },
+          "reviewed_by": { "type": "string", "minLength": 1, "maxLength": 200 },
+          "reviewed_at": { "type": "string", "format": "date" },
+          "evidence": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 20,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["url", "summary"],
+              "properties": {
+                "url": { "type": "string", "pattern": "^https://[^?\\s]+$", "maxLength": 2000 },
+                "summary": { "type": "string", "minLength": 5, "maxLength": 2000 }
+              }
+            }
+          },
+          "notes": { "type": "string", "maxLength": 2000 }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "schema_version": "0.1",
+  "domain": "parsing",
+  "name": "Grammar and Expression Parsing",
+  "description": "Formal language parser runtimes and runtime expression/graph query evaluators.",
+  "capabilities": [
+    {
+      "id": "parsing.grammar",
+      "name": "Formal grammar parser runtime",
+      "definition": "Runtime support libraries for lexers and parsers generated from formal language grammars.",
+      "includes": [
+        "ANTLR 4 Runtime"
+      ],
+      "excludes": [
+        "CLI argument parsers (use utility.cli)",
+        "XML/XPath engines (use serialization.xml)",
+        "JSON parsers (use serialization.json)"
+      ],
+      "comparability": {
+        "comparable_roles": [
+          "implementation"
+        ],
+        "notes": "Formal grammar runtimes cooperate with downstream AST/XPath/CLI stages and do not compete with them."
+      },
+      "v1_key": "public:parsing-grammar",
+      "oss_taxonomy_refs": [
+        "function:parsing"
+      ]
+    },
+    {
+      "id": "parsing.expression",
+      "name": "Expression and object-graph evaluation",
+      "definition": "Dynamically parsing and evaluating expressions or path queries against runtime object graphs.",
+      "includes": [
+        "Apache Commons JEXL",
+        "Apache Commons JXPath"
+      ],
+      "excludes": [
+        "XML XSLT/XPath processors over XML documents (use serialization.xml)",
+        "Formal grammar runtimes (use parsing.grammar)"
+      ],
+      "comparability": {
+        "comparable_roles": [
+          "implementation"
+        ],
+        "differentiating_traits": [
+          "expression_paradigm"
+        ],
+        "notes": "General scripting expressions (JEXL) and XPath-over-object-graph traversal (JXPath) use distinct query paradigms."
+      },
+      "v1_key": "public:parsing-expression",
+      "oss_taxonomy_refs": [
+        "function:parsing"
+      ]
+    }
+  ]
+}

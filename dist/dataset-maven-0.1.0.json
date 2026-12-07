@@ -1,0 +1,2992 @@
+{
+  "schema_version": "0.1",
+  "taxonomy_version": "0.1.0",
+  "ecosystem": "maven",
+  "description": "Manually assessed Maven/JVM reference dataset for purlcap v0.1 (hybrid product + 4-role model). Consolidates packages reviewed in Shelfmark's empirical studies plus core enterprise JVM libraries. Entries are reference proposals for classifier evaluation and catalog curation, not organizational standardization approvals.",
+  "packages": [
+    {
+      "package_key": "maven:ch.qos.logback:logback-classic",
+      "product": "logback",
+      "capabilities": [
+        "logging.core"
+      ],
+      "role": "implementation",
+      "relations": [
+        {
+          "type": "implements",
+          "target": "maven:org.slf4j:slf4j-api"
+        },
+        {
+          "type": "builds_on",
+          "target": "maven:ch.qos.logback:logback-core"
+        }
+      ],
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://logback.qos.ch/manual/introduction.html",
+          "summary": "Concrete Logback logging engine natively implementing the SLF4J API."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:ch.qos.logback:logback-core",
+      "product": "logback",
+      "capabilities": [
+        "logging.core"
+      ],
+      "role": "supporting",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://logback.qos.ch/manual/introduction.html",
+          "summary": "Foundation module providing appenders, encoders, and configuration primitives for logback-classic."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:com.auth0:java-jwt",
+      "product": "auth0-jwt",
+      "capabilities": [
+        "security.jwt"
+      ],
+      "role": "implementation",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://github.com/auth0/java-jwt",
+          "summary": "Auth0 Java implementation of JSON Web Token signing and verification."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:com.fasterxml.jackson.core:jackson-annotations",
+      "product": "jackson",
+      "capabilities": [
+        "serialization.json"
+      ],
+      "role": "api",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://github.com/FasterXML/jackson-annotations",
+          "summary": "Mapping annotation contract for Jackson; provides no JSON parser or serializer."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:com.fasterxml.jackson.core:jackson-core",
+      "product": "jackson",
+      "capabilities": [
+        "serialization.json"
+      ],
+      "role": "supporting",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://github.com/FasterXML/jackson-core",
+          "summary": "Low-level streaming JSON parser and generator foundation used by jackson-databind."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:com.fasterxml.jackson.core:jackson-databind",
+      "product": "jackson",
+      "capabilities": [
+        "serialization.json"
+      ],
+      "role": "implementation",
+      "relations": [
+        {
+          "type": "builds_on",
+          "target": "maven:com.fasterxml.jackson.core:jackson-core"
+        },
+        {
+          "type": "implements",
+          "target": "maven:com.fasterxml.jackson.core:jackson-annotations"
+        }
+      ],
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://github.com/FasterXML/jackson-databind",
+          "summary": "General-purpose JSON data-binding engine mapping Java objects to and from JSON."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:com.fasterxml.jackson.dataformat:jackson-dataformat-yaml",
+      "product": "jackson",
+      "capabilities": [
+        "serialization.yaml"
+      ],
+      "role": "supporting",
+      "relations": [
+        {
+          "type": "extends",
+          "target": "maven:com.fasterxml.jackson.core:jackson-databind"
+        },
+        {
+          "type": "builds_on",
+          "target": "maven:org.yaml:snakeyaml"
+        }
+      ],
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://github.com/FasterXML/jackson-dataformats-text",
+          "summary": "Jackson dataformat extension supporting YAML reading and writing atop SnakeYAML."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:com.fasterxml.jackson.datatype:jackson-datatype-hibernate6",
+      "product": "jackson",
+      "capabilities": [
+        "serialization.json"
+      ],
+      "role": "supporting",
+      "relations": [
+        {
+          "type": "extends",
+          "target": "maven:com.fasterxml.jackson.core:jackson-databind"
+        }
+      ],
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://github.com/FasterXML/jackson-datatype-hibernate",
+          "summary": "Jackson datatype module handling Hibernate 6 lazy proxies and persistent collections."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:com.fasterxml.jackson.datatype:jackson-datatype-hppc",
+      "product": "jackson",
+      "capabilities": [
+        "serialization.json"
+      ],
+      "role": "supporting",
+      "relations": [
+        {
+          "type": "extends",
+          "target": "maven:com.fasterxml.jackson.core:jackson-databind"
+        }
+      ],
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://github.com/FasterXML/jackson-datatypes-collections",
+          "summary": "Jackson datatype module adding serialization support for HPPC primitive collections."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:com.fasterxml.jackson.datatype:jackson-datatype-jsr310",
+      "product": "jackson",
+      "capabilities": [
+        "serialization.json"
+      ],
+      "role": "supporting",
+      "relations": [
+        {
+          "type": "extends",
+          "target": "maven:com.fasterxml.jackson.core:jackson-databind"
+        }
+      ],
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://github.com/FasterXML/jackson-modules-java8",
+          "summary": "Jackson datatype module adding java.time serialization support to jackson-databind."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:com.fasterxml.jackson.module:jackson-module-jaxb-annotations",
+      "product": "jackson",
+      "capabilities": [
+        "serialization.json"
+      ],
+      "role": "supporting",
+      "relations": [
+        {
+          "type": "extends",
+          "target": "maven:com.fasterxml.jackson.core:jackson-databind"
+        }
+      ],
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://github.com/FasterXML/jackson-modules-base",
+          "summary": "Jackson module interpreting JAXB annotations during JSON object binding."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:com.github.ben-manes.caffeine:caffeine",
+      "product": "caffeine",
+      "capabilities": [
+        "caching.in-process"
+      ],
+      "role": "implementation",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://github.com/ben-manes/caffeine",
+          "summary": "High-performance in-process Java caching library; core artifact alone does not include the separate JCache adapter."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:com.github.ben-manes.caffeine:jcache",
+      "product": "caffeine",
+      "capabilities": [
+        "caching.in-process"
+      ],
+      "role": "bridge",
+      "relations": [
+        {
+          "type": "implements",
+          "target": "maven:javax.cache:cache-api"
+        },
+        {
+          "type": "bridges",
+          "target": "maven:com.github.ben-manes.caffeine:caffeine"
+        }
+      ],
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://github.com/ben-manes/caffeine",
+          "summary": "JSR-107 JCache provider adapter bridging Caffeine core to javax.cache:cache-api."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:com.github.dozermapper:dozer-core",
+      "product": "dozer",
+      "capabilities": [
+        "validation.object-mapping"
+      ],
+      "role": "implementation",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://dozermapper.github.io/",
+          "summary": "JavaBean-to-JavaBean recursive mapping implementation."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:com.google.code.gson:gson",
+      "product": "gson",
+      "capabilities": [
+        "serialization.json"
+      ],
+      "role": "implementation",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://github.com/google/gson",
+          "summary": "Java serialization/deserialization library converting Java objects to and from JSON."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:com.google.guava:guava",
+      "product": "guava",
+      "capabilities": [
+        "utility.general"
+      ],
+      "role": "implementation",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://github.com/google/guava",
+          "summary": "Google core Java libraries spanning immutable collections, caching, classpath, and general helpers; no blanket substitution for Commons Lang."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:com.google.protobuf:protobuf-java",
+      "product": "protobuf",
+      "capabilities": [
+        "serialization.binary"
+      ],
+      "role": "implementation",
+      "traits": {
+        "wire_format": "protobuf"
+      },
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://protobuf.dev/",
+          "summary": "Protocol Buffers Java runtime for schema-driven binary serialization."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:com.h2database:h2",
+      "product": "h2",
+      "capabilities": [
+        "persistence.db-driver"
+      ],
+      "role": "implementation",
+      "traits": {
+        "target_database": "h2"
+      },
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://www.h2database.com/html/main.html",
+          "summary": "H2 embedded relational database and JDBC driver, often used in local/default profiles alongside production drivers."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:com.jcraft:jsch",
+      "product": "jsch",
+      "capabilities": [
+        "utility.network-protocol"
+      ],
+      "role": "implementation",
+      "traits": {
+        "protocol": "ssh-sftp"
+      },
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://www.jcraft.com/jsch/",
+          "summary": "Pure Java SSH2 and SFTP protocol client; not interchangeable with HTTP or FTP clients."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:com.microsoft.sqlserver:mssql-jdbc",
+      "product": "mssql-jdbc",
+      "capabilities": [
+        "persistence.db-driver"
+      ],
+      "role": "implementation",
+      "traits": {
+        "target_database": "mssql"
+      },
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://github.com/microsoft/mssql-jdbc",
+          "summary": "Microsoft JDBC Driver for SQL Server."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:com.mysql:mysql-connector-j",
+      "product": "mysql-connector-j",
+      "capabilities": [
+        "persistence.db-driver"
+      ],
+      "role": "implementation",
+      "traits": {
+        "target_database": "mysql"
+      },
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://dev.mysql.com/doc/connector-j/en/",
+          "summary": "Official MySQL JDBC driver; specific to MySQL protocol and dialect."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:com.nimbusds:nimbus-jose-jwt",
+      "product": "nimbus",
+      "capabilities": [
+        "security.jwt"
+      ],
+      "role": "implementation",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://connect2id.com/products/nimbus-jose-jwt",
+          "summary": "Nimbus JOSE and JWT implementation for signing, encrypting, and validating JWTs."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:com.oracle.database.jdbc:ojdbc11",
+      "product": "oracle-jdbc",
+      "capabilities": [
+        "persistence.db-driver"
+      ],
+      "role": "implementation",
+      "traits": {
+        "target_database": "oracle"
+      },
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://www.oracle.com/database/technologies/appdev/jdbc.html",
+          "summary": "Oracle Database JDBC thin driver for JDK 11+."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:com.rabbitmq:amqp-client",
+      "product": "rabbitmq",
+      "capabilities": [
+        "messaging.client"
+      ],
+      "role": "implementation",
+      "traits": {
+        "target_broker": "amqp"
+      },
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://www.rabbitmq.com/client-libraries/java-client",
+          "summary": "Official RabbitMQ Java AMQP 0-9-1 client library."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:com.squareup.okhttp3:okhttp",
+      "product": "okhttp",
+      "capabilities": [
+        "http.client"
+      ],
+      "role": "implementation",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://square.github.io/okhttp/",
+          "summary": "Square OkHttp outbound HTTP/1.1 and HTTP/2 client library for JVM and Android."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:com.zaxxer:HikariCP",
+      "product": "hikaricp",
+      "capabilities": [
+        "persistence.connection-pool"
+      ],
+      "role": "implementation",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://github.com/brettwooldridge/HikariCP",
+          "summary": "High-performance JDBC connection pool; requires a database JDBC driver."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:commons-beanutils:commons-beanutils",
+      "product": "commons-beanutils",
+      "capabilities": [
+        "validation.object-mapping"
+      ],
+      "role": "implementation",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://commons.apache.org/proper/commons-beanutils/",
+          "summary": "Reflection and property-copying utilities for JavaBeans; distinct from IoC containers."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:commons-cli:commons-cli",
+      "product": "commons-cli",
+      "capabilities": [
+        "utility.cli"
+      ],
+      "role": "implementation",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://commons.apache.org/proper/commons-cli/",
+          "summary": "Apache Commons CLI library for parsing command-line options."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:commons-codec:commons-codec",
+      "product": "commons-codec",
+      "capabilities": [
+        "serialization.encoding"
+      ],
+      "role": "implementation",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://commons.apache.org/proper/commons-codec/",
+          "summary": "Encoders and decoders for Base64, hexadecimal, URL, and phonetic encodings; not an archive library."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:commons-collections:commons-collections",
+      "product": "commons-collections",
+      "capabilities": [
+        "utility.collections"
+      ],
+      "role": "implementation",
+      "traits": {
+        "generation": "legacy"
+      },
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://commons.apache.org/proper/commons-collections/",
+          "summary": "Legacy pre-generics Apache Commons Collections 3.x; distinct API generation from commons-collections4."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:commons-httpclient:commons-httpclient",
+      "product": "httpcomponents",
+      "capabilities": [
+        "http.client"
+      ],
+      "role": "implementation",
+      "traits": {
+        "generation": "legacy"
+      },
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://hc.apache.org/httpclient-legacy/",
+          "summary": "End-of-life legacy Jakarta Commons HttpClient 3.x high-level HTTP client."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:commons-io:commons-io",
+      "product": "commons-io",
+      "capabilities": [
+        "utility.io"
+      ],
+      "role": "implementation",
+      "traits": {
+        "io_abstraction": "stream-file"
+      },
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://commons.apache.org/proper/commons-io/",
+          "summary": "Helpers for Java streams, readers, writers, and local file operations."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:commons-jxpath:commons-jxpath",
+      "product": "commons-jxpath",
+      "capabilities": [
+        "parsing.expression"
+      ],
+      "role": "implementation",
+      "traits": {
+        "expression_paradigm": "object-xpath"
+      },
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://commons.apache.org/proper/commons-jxpath/",
+          "summary": "XPath interpreter operating over Java object graphs rather than general scripting expressions."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:commons-logging:commons-logging",
+      "product": "commons-logging",
+      "capabilities": [
+        "logging.core"
+      ],
+      "role": "api",
+      "traits": {
+        "generation": "legacy"
+      },
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://commons.apache.org/proper/commons-logging/",
+          "summary": "Apache Commons Logging facade abstracting underlying logging engines; distinct from concrete logging implementations."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:commons-net:commons-net",
+      "product": "commons-net",
+      "capabilities": [
+        "utility.network-protocol"
+      ],
+      "role": "implementation",
+      "traits": {
+        "protocol": "ftp-internet-suite"
+      },
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://commons.apache.org/proper/commons-net/",
+          "summary": "Clients for classic Internet protocols including FTP, SMTP, Telnet, and NTP."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:info.picocli:picocli",
+      "product": "picocli",
+      "capabilities": [
+        "utility.cli"
+      ],
+      "role": "implementation",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://picocli.info/",
+          "summary": "Annotation-driven Java command-line argument and subcommand parser."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:io.github.openfeign:feign-core",
+      "product": "openfeign",
+      "capabilities": [
+        "http.client"
+      ],
+      "role": "implementation",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://github.com/OpenFeign/feign",
+          "summary": "Declarative Java HTTP client binder with pluggable HTTP transports and codecs."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:io.jsonwebtoken:jjwt-api",
+      "product": "jjwt",
+      "capabilities": [
+        "security.jwt"
+      ],
+      "role": "api",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://github.com/jwtk/jjwt",
+          "summary": "JJWT compile-time API for building and parsing JSON Web Tokens; requires jjwt-impl at runtime."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:io.jsonwebtoken:jjwt-impl",
+      "product": "jjwt",
+      "capabilities": [
+        "security.jwt"
+      ],
+      "role": "implementation",
+      "relations": [
+        {
+          "type": "implements",
+          "target": "maven:io.jsonwebtoken:jjwt-api"
+        }
+      ],
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://github.com/jwtk/jjwt",
+          "summary": "JJWT runtime implementation engine."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:io.lettuce:lettuce-core",
+      "product": "lettuce",
+      "capabilities": [
+        "caching.distributed"
+      ],
+      "role": "implementation",
+      "traits": {
+        "target_datastore": "redis"
+      },
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://lettuce.io/",
+          "summary": "Non-blocking Netty-based Java Redis client for distributed caching and key-value access."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:io.micrometer:micrometer-core",
+      "product": "micrometer",
+      "capabilities": [
+        "observability.metrics"
+      ],
+      "role": "implementation",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://micrometer.io/docs",
+          "summary": "Vendor-neutral JVM metrics instrumentation core and meter registry abstraction."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:io.micrometer:micrometer-registry-prometheus",
+      "product": "micrometer",
+      "capabilities": [
+        "observability.exporter"
+      ],
+      "role": "bridge",
+      "traits": {
+        "generation": "current",
+        "target_backend": "prometheus"
+      },
+      "relations": [
+        {
+          "type": "extends",
+          "target": "maven:io.micrometer:micrometer-core"
+        }
+      ],
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://micrometer.io/docs/registry/prometheus",
+          "summary": "Micrometer Prometheus registry exporter using the current Prometheus Java client."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:io.micrometer:micrometer-registry-prometheus-simpleclient",
+      "product": "micrometer",
+      "capabilities": [
+        "observability.exporter"
+      ],
+      "role": "bridge",
+      "traits": {
+        "generation": "legacy",
+        "target_backend": "prometheus"
+      },
+      "relations": [
+        {
+          "type": "extends",
+          "target": "maven:io.micrometer:micrometer-core"
+        }
+      ],
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://micrometer.io/docs/registry/prometheus",
+          "summary": "Micrometer Prometheus exporter targeting legacy Prometheus simpleclient."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:io.opentelemetry:opentelemetry-api",
+      "product": "opentelemetry",
+      "capabilities": [
+        "observability.tracing"
+      ],
+      "role": "api",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://opentelemetry.io/docs/languages/java/",
+          "summary": "OpenTelemetry instrumentation API for spans, context propagation, and metrics."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:io.opentelemetry:opentelemetry-sdk",
+      "product": "opentelemetry",
+      "capabilities": [
+        "observability.tracing"
+      ],
+      "role": "implementation",
+      "relations": [
+        {
+          "type": "implements",
+          "target": "maven:io.opentelemetry:opentelemetry-api"
+        }
+      ],
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://opentelemetry.io/docs/languages/java/",
+          "summary": "OpenTelemetry Java SDK runtime implementing opentelemetry-api."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:io.undertow:undertow-core",
+      "product": "undertow",
+      "capabilities": [
+        "http.server"
+      ],
+      "role": "implementation",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://undertow.io/",
+          "summary": "Undertow non-blocking and blocking embedded HTTP server engine."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:jakarta.annotation:jakarta.annotation-api",
+      "product": "jakarta",
+      "capabilities": [
+        "runtime.di-container"
+      ],
+      "role": "api",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://jakarta.ee/specifications/annotations/",
+          "summary": "Common lifecycle and resource injection annotations (@PostConstruct, @PreDestroy, @Resource)."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:jakarta.json:jakarta.json-api",
+      "product": "jakarta-json",
+      "capabilities": [
+        "serialization.json"
+      ],
+      "role": "api",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://jakarta.ee/specifications/jsonp/",
+          "summary": "Jakarta JSON Processing specification API without a concrete parser implementation."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:jakarta.persistence:jakarta.persistence-api",
+      "product": "jpa",
+      "capabilities": [
+        "persistence.orm"
+      ],
+      "role": "api",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://jakarta.ee/specifications/persistence/",
+          "summary": "Jakarta Persistence (JPA) specification API; requires a concrete provider such as Hibernate."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:jakarta.transaction:jakarta.transaction-api",
+      "product": "jta",
+      "capabilities": [
+        "persistence.transaction"
+      ],
+      "role": "api",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://jakarta.ee/specifications/transactions/1.3/",
+          "summary": "Jakarta Transactions (JTA) demarcation contract; not a JDBC pool or transaction manager implementation."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:jakarta.validation:jakarta.validation-api",
+      "product": "bean-validation",
+      "capabilities": [
+        "validation.schema"
+      ],
+      "role": "api",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://jakarta.ee/specifications/bean-validation/",
+          "summary": "Jakarta Bean Validation API annotations and contracts without a validation engine."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:jakarta.xml.bind:jakarta.xml.bind-api",
+      "product": "jaxb",
+      "capabilities": [
+        "serialization.xml"
+      ],
+      "role": "api",
+      "traits": {
+        "xml_subfunction": "binding"
+      },
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://jakarta.ee/specifications/xml-binding/",
+          "summary": "Jakarta XML Binding (JAXB) specification API; requires a runtime provider."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:javax.cache:cache-api",
+      "product": "jcache",
+      "capabilities": [
+        "caching.in-process"
+      ],
+      "role": "api",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://github.com/jsr107/jsr107spec",
+          "summary": "JSR-107 JCache specification API defining caching interfaces without providing a storage engine."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:junit:junit",
+      "product": "junit",
+      "capabilities": [
+        "testing.framework"
+      ],
+      "role": "implementation",
+      "traits": {
+        "generation": "legacy"
+      },
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://junit.org/junit4/",
+          "summary": "Legacy JUnit 4 combined test API and runner; superseded by JUnit 5 Jupiter."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:net.sf.saxon:Saxon-HE",
+      "product": "saxon",
+      "capabilities": [
+        "serialization.xml"
+      ],
+      "role": "implementation",
+      "traits": {
+        "xml_subfunction": "xslt-xpath"
+      },
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://www.saxonica.com/products/products.xml",
+          "summary": "Saxon Home Edition XSLT, XQuery, and XPath processor; distinct from JAXB binding and ANTLR grammar parsing."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.antlr:antlr4-runtime",
+      "product": "antlr",
+      "capabilities": [
+        "parsing.grammar"
+      ],
+      "role": "supporting",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://www.antlr.org/",
+          "summary": "Runtime library required by lexers and parsers generated by ANTLR 4."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.apache.avro:avro",
+      "product": "avro",
+      "capabilities": [
+        "serialization.binary"
+      ],
+      "role": "implementation",
+      "traits": {
+        "wire_format": "avro"
+      },
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://avro.apache.org/",
+          "summary": "Apache Avro Java runtime for schema-based binary data serialization."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.apache.commons:commons-collections4",
+      "product": "commons-collections",
+      "capabilities": [
+        "utility.collections"
+      ],
+      "role": "implementation",
+      "traits": {
+        "generation": "current"
+      },
+      "relations": [
+        {
+          "type": "supersedes",
+          "target": "maven:commons-collections:commons-collections"
+        }
+      ],
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://commons.apache.org/proper/commons-collections/",
+          "summary": "Modern generics-based Apache Commons Collections 4.x."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.apache.commons:commons-compress",
+      "product": "commons-compress",
+      "capabilities": [
+        "serialization.compression"
+      ],
+      "role": "implementation",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://commons.apache.org/proper/commons-compress/",
+          "summary": "Archive and compression library for ar, cpio, tar, zip, gzip, bzip2, and related formats."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.apache.commons:commons-dbcp2",
+      "product": "commons-dbcp",
+      "capabilities": [
+        "persistence.connection-pool"
+      ],
+      "role": "implementation",
+      "relations": [
+        {
+          "type": "builds_on",
+          "target": "maven:org.apache.commons:commons-pool2"
+        }
+      ],
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://commons.apache.org/proper/commons-dbcp/",
+          "summary": "Apache Commons DBCP 2 JDBC connection pool built on Commons Pool 2."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.apache.commons:commons-jexl",
+      "product": "commons-jexl",
+      "capabilities": [
+        "parsing.expression"
+      ],
+      "role": "implementation",
+      "traits": {
+        "expression_paradigm": "script-expression"
+      },
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://commons.apache.org/proper/commons-jexl/",
+          "summary": "Dynamic scripting expression language evaluator over Java objects."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.apache.commons:commons-lang3",
+      "product": "commons-lang",
+      "capabilities": [
+        "utility.general"
+      ],
+      "role": "implementation",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://commons.apache.org/proper/commons-lang/",
+          "summary": "General helpers for Java core types, strings, numbers, and reflection; broad utility overlap with Guava requires call-site verification."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.apache.commons:commons-pool2",
+      "product": "commons-pool",
+      "capabilities": [
+        "utility.object-pool"
+      ],
+      "role": "implementation",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://commons.apache.org/proper/commons-pool/",
+          "summary": "Generic Java object pooling library; often used underneath JDBC or client pools."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.apache.commons:commons-text",
+      "product": "commons-text",
+      "capabilities": [
+        "utility.text"
+      ],
+      "role": "implementation",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://commons.apache.org/proper/commons-text/",
+          "summary": "Specialized string algorithms including escaping, substitution, and similarity; separate from general utilities."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.apache.commons:commons-vfs2",
+      "product": "commons-vfs",
+      "capabilities": [
+        "utility.io"
+      ],
+      "role": "implementation",
+      "traits": {
+        "io_abstraction": "virtual-fs"
+      },
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://commons.apache.org/proper/commons-vfs/",
+          "summary": "Virtual filesystem API over pluggable local and remote protocol providers; distinct from simple stream utilities."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.apache.httpcomponents.client5:httpclient5",
+      "product": "httpcomponents",
+      "capabilities": [
+        "http.client"
+      ],
+      "role": "implementation",
+      "traits": {
+        "generation": "current"
+      },
+      "relations": [
+        {
+          "type": "builds_on",
+          "target": "maven:org.apache.httpcomponents.core5:httpcore5"
+        },
+        {
+          "type": "supersedes",
+          "target": "maven:org.apache.httpcomponents:httpclient"
+        }
+      ],
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://hc.apache.org/httpcomponents-client-5.5.x/",
+          "summary": "Apache HttpComponents 5.x high-level HTTP/1.1 and HTTP/2 client."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.apache.httpcomponents.core5:httpcore5",
+      "product": "httpcomponents",
+      "capabilities": [
+        "http.transport"
+      ],
+      "role": "supporting",
+      "traits": {
+        "generation": "current"
+      },
+      "relations": [
+        {
+          "type": "supersedes",
+          "target": "maven:org.apache.httpcomponents:httpcore"
+        }
+      ],
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://hc.apache.org/httpcomponents-core-5.3.x/",
+          "summary": "HttpComponents 5 low-level HTTP transport foundation used by httpclient5."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.apache.httpcomponents.core5:httpcore5-h2",
+      "product": "httpcomponents",
+      "capabilities": [
+        "http.transport"
+      ],
+      "role": "supporting",
+      "traits": {
+        "generation": "current"
+      },
+      "relations": [
+        {
+          "type": "extends",
+          "target": "maven:org.apache.httpcomponents.core5:httpcore5"
+        }
+      ],
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://hc.apache.org/httpcomponents-core-5.3.x/",
+          "summary": "HTTP/2 protocol extension layered on HttpCore 5."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.apache.httpcomponents:httpclient",
+      "product": "httpcomponents",
+      "capabilities": [
+        "http.client"
+      ],
+      "role": "implementation",
+      "traits": {
+        "generation": "legacy"
+      },
+      "relations": [
+        {
+          "type": "builds_on",
+          "target": "maven:org.apache.httpcomponents:httpcore"
+        },
+        {
+          "type": "supersedes",
+          "target": "maven:commons-httpclient:commons-httpclient"
+        }
+      ],
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://hc.apache.org/httpcomponents-client-4.5.x/",
+          "summary": "Apache HttpComponents 4.x high-level HTTP client; separate API generation from HttpClient 5."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.apache.httpcomponents:httpcore",
+      "product": "httpcomponents",
+      "capabilities": [
+        "http.transport"
+      ],
+      "role": "supporting",
+      "traits": {
+        "generation": "legacy"
+      },
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://hc.apache.org/httpcomponents-core-4.4.x/",
+          "summary": "Low-level HTTP transport primitives underpinning Apache HttpClient 4.x."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.apache.httpcomponents:httpcore-nio",
+      "product": "httpcomponents",
+      "capabilities": [
+        "http.transport"
+      ],
+      "role": "supporting",
+      "traits": {
+        "generation": "legacy"
+      },
+      "relations": [
+        {
+          "type": "extends",
+          "target": "maven:org.apache.httpcomponents:httpcore"
+        }
+      ],
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://hc.apache.org/httpcomponents-core-4.4.x/",
+          "summary": "Non-blocking NIO HTTP transport extension layered on top of HttpCore 4.x."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.apache.kafka:kafka-clients",
+      "product": "kafka",
+      "capabilities": [
+        "messaging.client"
+      ],
+      "role": "implementation",
+      "traits": {
+        "target_broker": "kafka"
+      },
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://kafka.apache.org/documentation/",
+          "summary": "Official Apache Kafka producer, consumer, and admin Java client."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.apache.logging.log4j:log4j-1.2-api",
+      "product": "log4j2",
+      "capabilities": [
+        "logging.core"
+      ],
+      "role": "bridge",
+      "relations": [
+        {
+          "type": "bridges",
+          "target": "maven:org.apache.logging.log4j:log4j-api"
+        }
+      ],
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://logging.apache.org/log4j/2.x/components.html",
+          "summary": "Compatibility bridge routing legacy Log4j 1.x calls into Log4j 2; not a competing logging engine."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.apache.logging.log4j:log4j-api",
+      "product": "log4j2",
+      "capabilities": [
+        "logging.core"
+      ],
+      "role": "api",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://logging.apache.org/log4j/2.x/components.html",
+          "summary": "Log4j 2 logging API separated from its runtime implementation; cooperates with log4j-core or routing bridges."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.apache.logging.log4j:log4j-core",
+      "product": "log4j2",
+      "capabilities": [
+        "logging.core"
+      ],
+      "role": "implementation",
+      "relations": [
+        {
+          "type": "implements",
+          "target": "maven:org.apache.logging.log4j:log4j-api"
+        }
+      ],
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://logging.apache.org/log4j/2.x/components.html",
+          "summary": "Concrete Log4j 2 logging engine implementing log4j-api."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.apache.logging.log4j:log4j-slf4j2-impl",
+      "product": "log4j2",
+      "capabilities": [
+        "logging.core"
+      ],
+      "role": "bridge",
+      "relations": [
+        {
+          "type": "bridges",
+          "target": "maven:org.apache.logging.log4j:log4j-core"
+        }
+      ],
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://logging.apache.org/log4j/2.x/log4j-slf4j2-impl.html",
+          "summary": "SLF4J 2 binding adapter delegating SLF4J calls to Log4j 2."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.apache.logging.log4j:log4j-to-slf4j",
+      "product": "log4j2",
+      "capabilities": [
+        "logging.core"
+      ],
+      "role": "bridge",
+      "relations": [
+        {
+          "type": "bridges",
+          "target": "maven:org.slf4j:slf4j-api"
+        }
+      ],
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://logging.apache.org/log4j/2.x/log4j-to-slf4j.html",
+          "summary": "Bridge redirecting Log4j 2 API calls to an SLF4J provider."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.apache.tomcat.embed:tomcat-embed-core",
+      "product": "tomcat",
+      "capabilities": [
+        "http.server"
+      ],
+      "role": "implementation",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://tomcat.apache.org/",
+          "summary": "Embedded Apache Tomcat HTTP and Servlet container engine."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.apache.tomcat:tomcat-jdbc",
+      "product": "tomcat",
+      "capabilities": [
+        "persistence.connection-pool"
+      ],
+      "role": "implementation",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://tomcat.apache.org/tomcat-10.1-doc/jdbc-pool.html",
+          "summary": "Apache Tomcat standalone JDBC connection pooling module."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.assertj:assertj-core",
+      "product": "assertj",
+      "capabilities": [
+        "testing.assertions"
+      ],
+      "role": "implementation",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://assertj.github.io/doc/",
+          "summary": "Fluent Java assertion library for tests."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.bouncycastle:bcprov-jdk18on",
+      "product": "bouncycastle",
+      "capabilities": [
+        "security.crypto"
+      ],
+      "role": "implementation",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://www.bouncycastle.org/",
+          "summary": "Bouncy Castle JCA/JCE cryptographic provider for Java 8 through 18+."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.eclipse.jetty:jetty-server",
+      "product": "jetty",
+      "capabilities": [
+        "http.server"
+      ],
+      "role": "implementation",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://jetty.org/",
+          "summary": "Eclipse Jetty embedded HTTP server engine."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.ehcache:ehcache",
+      "product": "ehcache",
+      "capabilities": [
+        "caching.in-process"
+      ],
+      "role": "implementation",
+      "relations": [
+        {
+          "type": "implements",
+          "target": "maven:javax.cache:cache-api"
+        }
+      ],
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://www.ehcache.org/documentation/",
+          "summary": "Ehcache 3 local/tiered caching engine with built-in JCache provider integration."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.flywaydb:flyway-core",
+      "product": "flyway",
+      "capabilities": [
+        "persistence.schema-migration"
+      ],
+      "role": "implementation",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://flywaydb.org/",
+          "summary": "Flyway versioned database schema migration engine."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.freemarker:freemarker",
+      "product": "freemarker",
+      "capabilities": [
+        "web.templating"
+      ],
+      "role": "implementation",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://freemarker.apache.org/",
+          "summary": "Apache FreeMarker template engine generating HTML, email, and text output."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.glassfish.jaxb:jaxb-runtime",
+      "product": "jaxb",
+      "capabilities": [
+        "serialization.xml"
+      ],
+      "role": "implementation",
+      "traits": {
+        "xml_subfunction": "binding"
+      },
+      "relations": [
+        {
+          "type": "implements",
+          "target": "maven:jakarta.xml.bind:jakarta.xml.bind-api"
+        }
+      ],
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://eclipse-ee4j.github.io/jaxb-ri/",
+          "summary": "Reference implementation runtime for Jakarta XML Binding."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.hamcrest:hamcrest",
+      "product": "hamcrest",
+      "capabilities": [
+        "testing.assertions"
+      ],
+      "role": "implementation",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://hamcrest.org/JavaHamcrest/",
+          "summary": "Composable test matcher and assertion library."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.hibernate.orm:hibernate-core",
+      "product": "hibernate",
+      "capabilities": [
+        "persistence.orm"
+      ],
+      "role": "implementation",
+      "relations": [
+        {
+          "type": "implements",
+          "target": "maven:jakarta.persistence:jakarta.persistence-api"
+        }
+      ],
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://hibernate.org/orm/",
+          "summary": "Hibernate ORM runtime engine and Jakarta Persistence provider."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.hibernate.orm:hibernate-jcache",
+      "product": "hibernate",
+      "capabilities": [
+        "caching.in-process"
+      ],
+      "role": "bridge",
+      "relations": [
+        {
+          "type": "bridges",
+          "target": "maven:javax.cache:cache-api"
+        },
+        {
+          "type": "extends",
+          "target": "maven:org.hibernate.orm:hibernate-core"
+        }
+      ],
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://hibernate.org/orm/documentation/",
+          "summary": "Bridge integrating Hibernate ORM second-level caching with any JCache provider."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.hibernate.validator:hibernate-validator",
+      "product": "hibernate",
+      "capabilities": [
+        "validation.schema"
+      ],
+      "role": "implementation",
+      "relations": [
+        {
+          "type": "implements",
+          "target": "maven:jakarta.validation:jakarta.validation-api"
+        }
+      ],
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://hibernate.org/validator/",
+          "summary": "Reference implementation engine for Jakarta Bean Validation."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.jooq:jooq",
+      "product": "jooq",
+      "capabilities": [
+        "persistence.orm"
+      ],
+      "role": "implementation",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://www.jooq.org/",
+          "summary": "Type-safe SQL query builder and relational persistence library."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.json:json",
+      "product": "org-json",
+      "capabilities": [
+        "serialization.json"
+      ],
+      "role": "implementation",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://github.com/stleary/JSON-java",
+          "summary": "Reference JSON-java library providing JSONObject/JSONArray parsing and generation."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.junit.jupiter:junit-jupiter-api",
+      "product": "junit",
+      "capabilities": [
+        "testing.framework"
+      ],
+      "role": "api",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://junit.org/junit5/docs/current/user-guide/",
+          "summary": "JUnit 5 Jupiter test authoring API annotations and assertions; executed by junit-jupiter-engine."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.junit.jupiter:junit-jupiter-engine",
+      "product": "junit",
+      "capabilities": [
+        "testing.framework"
+      ],
+      "role": "implementation",
+      "relations": [
+        {
+          "type": "implements",
+          "target": "maven:org.junit.jupiter:junit-jupiter-api"
+        },
+        {
+          "type": "supersedes",
+          "target": "maven:junit:junit"
+        }
+      ],
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://junit.org/junit5/docs/current/user-guide/",
+          "summary": "JUnit 5 Jupiter runtime test execution engine."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.liquibase:liquibase-core",
+      "product": "liquibase",
+      "capabilities": [
+        "persistence.schema-migration"
+      ],
+      "role": "implementation",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://www.liquibase.org/",
+          "summary": "Liquibase database schema change-tracking and migration engine."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.mapstruct:mapstruct",
+      "product": "mapstruct",
+      "capabilities": [
+        "validation.object-mapping"
+      ],
+      "role": "api",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://mapstruct.org/",
+          "summary": "MapStruct mapping annotations and runtime contracts; code generation runs via a separate annotation processor."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.mariadb.jdbc:mariadb-java-client",
+      "product": "mariadb-java-client",
+      "capabilities": [
+        "persistence.db-driver"
+      ],
+      "role": "implementation",
+      "traits": {
+        "target_database": "mariadb"
+      },
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://mariadb.com/kb/en/about-mariadb-connector-j/",
+          "summary": "MariaDB Connector/J JDBC driver."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.mockito:mockito-core",
+      "product": "mockito",
+      "capabilities": [
+        "testing.mocking"
+      ],
+      "role": "implementation",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://site.mockito.org/",
+          "summary": "Mockito test double and mocking framework for Java."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.modelmapper:modelmapper",
+      "product": "modelmapper",
+      "capabilities": [
+        "validation.object-mapping"
+      ],
+      "role": "implementation",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://modelmapper.org/",
+          "summary": "Reflection-based Java object-to-object mapping library."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.mybatis:mybatis",
+      "product": "mybatis",
+      "capabilities": [
+        "persistence.orm"
+      ],
+      "role": "implementation",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://mybatis.org/mybatis-3/",
+          "summary": "SQL mapper framework binding SQL statements and stored procedures to Java objects."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.postgresql:postgresql",
+      "product": "postgresql-jdbc",
+      "capabilities": [
+        "persistence.db-driver"
+      ],
+      "role": "implementation",
+      "traits": {
+        "target_database": "postgresql"
+      },
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://jdbc.postgresql.org/",
+          "summary": "Official PostgreSQL JDBC wire driver; requires PostgreSQL server compatibility and is not interchangeable with other database drivers."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.quartz-scheduler:quartz",
+      "product": "quartz",
+      "capabilities": [
+        "runtime.scheduling"
+      ],
+      "role": "implementation",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://www.quartz-scheduler.org/documentation/",
+          "summary": "Quartz job scheduling library supporting cron triggers and clustered persistence."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.redisson:redisson",
+      "product": "redisson",
+      "capabilities": [
+        "caching.distributed"
+      ],
+      "role": "implementation",
+      "traits": {
+        "target_datastore": "redis"
+      },
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://github.com/redisson/redisson",
+          "summary": "Redis Java client offering distributed caches, locks, and collections."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.reflections:reflections",
+      "product": "reflections",
+      "capabilities": [
+        "utility.classpath"
+      ],
+      "role": "implementation",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://github.com/ronmamo/reflections",
+          "summary": "Runtime classpath scanner indexing subtypes, annotations, and resources."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.slf4j:jcl-over-slf4j",
+      "product": "slf4j",
+      "capabilities": [
+        "logging.core"
+      ],
+      "role": "bridge",
+      "relations": [
+        {
+          "type": "bridges",
+          "target": "maven:org.slf4j:slf4j-api"
+        }
+      ],
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://www.slf4j.org/legacy.html",
+          "summary": "Drop-in replacement bridging Jakarta Commons Logging calls into SLF4J."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.slf4j:jul-to-slf4j",
+      "product": "slf4j",
+      "capabilities": [
+        "logging.core"
+      ],
+      "role": "bridge",
+      "relations": [
+        {
+          "type": "bridges",
+          "target": "maven:org.slf4j:slf4j-api"
+        }
+      ],
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://www.slf4j.org/legacy.html",
+          "summary": "Bridge handler forwarding java.util.logging records to SLF4J."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.slf4j:slf4j-api",
+      "product": "slf4j",
+      "capabilities": [
+        "logging.core"
+      ],
+      "role": "api",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://www.slf4j.org/manual.html",
+          "summary": "SLF4J logging facade allowing a concrete logging backend to be bound at deployment time; not a logging implementation."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.slf4j:slf4j-simple",
+      "product": "slf4j",
+      "capabilities": [
+        "logging.core"
+      ],
+      "role": "implementation",
+      "relations": [
+        {
+          "type": "implements",
+          "target": "maven:org.slf4j:slf4j-api"
+        }
+      ],
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://www.slf4j.org/manual.html",
+          "summary": "Simple stderr SLF4J logging provider implementation, commonly used in CLI tools."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.springdoc:springdoc-openapi-starter-webmvc-api",
+      "product": "springdoc",
+      "capabilities": [
+        "web.api-docs"
+      ],
+      "role": "supporting",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://springdoc.org/",
+          "summary": "Springdoc starter generating OpenAPI 3 specifications for Spring MVC endpoints."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.springframework.amqp:spring-amqp",
+      "product": "spring-amqp",
+      "capabilities": [
+        "messaging.client"
+      ],
+      "role": "bridge",
+      "traits": {
+        "target_broker": "amqp"
+      },
+      "relations": [
+        {
+          "type": "bridges",
+          "target": "maven:com.rabbitmq:amqp-client"
+        }
+      ],
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://spring.io/projects/spring-amqp",
+          "summary": "Spring messaging abstraction for AMQP brokers."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.springframework.boot:spring-boot-devtools",
+      "product": "spring-boot",
+      "capabilities": [
+        "runtime.dev-tooling"
+      ],
+      "role": "supporting",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://docs.spring.io/spring-boot/reference/using/devtools.html",
+          "summary": "Development-time automatic restart and live-reload tooling; usually optional and excluded from production jars."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.springframework.boot:spring-boot-loader-tools",
+      "product": "spring-boot",
+      "capabilities": [
+        "runtime.dev-tooling"
+      ],
+      "role": "supporting",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://docs.spring.io/spring-boot/reference/packaging/executable-jar.html",
+          "summary": "Executable archive repackaging support for Spring Boot build tooling."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.springframework.boot:spring-boot-starter-actuator",
+      "product": "spring-boot",
+      "capabilities": [
+        "observability.health"
+      ],
+      "role": "supporting",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://docs.spring.io/spring-boot/reference/actuator/index.html",
+          "summary": "Spring Boot Actuator starter adding health, info, and operational management endpoints."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.springframework.boot:spring-boot-starter-aop",
+      "product": "spring-boot",
+      "capabilities": [
+        "runtime.di-container"
+      ],
+      "role": "supporting",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://docs.spring.io/spring-framework/reference/core/aop.html",
+          "summary": "Spring Boot starter enabling AspectJ-based AOP proxying in Spring applications."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.springframework.boot:spring-boot-starter-cache",
+      "product": "spring-boot",
+      "capabilities": [
+        "caching.in-process"
+      ],
+      "role": "supporting",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://docs.spring.io/spring-boot/reference/io/caching.html",
+          "summary": "Spring Boot cache abstraction starter; coordinates provider auto-configuration rather than providing an engine."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.springframework.boot:spring-boot-starter-data-jpa",
+      "product": "spring-boot",
+      "capabilities": [
+        "persistence.orm"
+      ],
+      "role": "supporting",
+      "relations": [
+        {
+          "type": "bundles",
+          "target": "maven:org.springframework.data:spring-data-jpa"
+        },
+        {
+          "type": "bundles",
+          "target": "maven:org.hibernate.orm:hibernate-core"
+        }
+      ],
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://docs.spring.io/spring-boot/reference/data/sql.html",
+          "summary": "Spring Boot starter bundling Spring Data JPA, Hibernate ORM, and JDBC connection pooling."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.springframework.boot:spring-boot-starter-logging",
+      "product": "spring-boot",
+      "capabilities": [
+        "logging.core"
+      ],
+      "role": "supporting",
+      "relations": [
+        {
+          "type": "bundles",
+          "target": "maven:ch.qos.logback:logback-classic"
+        }
+      ],
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://docs.spring.io/spring-boot/reference/features/logging.html",
+          "summary": "Spring Boot default logging dependency starter bundling Logback and SLF4J bridges."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.springframework.boot:spring-boot-starter-mail",
+      "product": "spring-boot",
+      "capabilities": [
+        "messaging.mail"
+      ],
+      "role": "supporting",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://docs.spring.io/spring-boot/reference/io/email.html",
+          "summary": "Spring Boot starter bundling JavaMail and Spring email sending auto-configuration."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.springframework.boot:spring-boot-starter-oauth2-resource-server",
+      "product": "spring-boot",
+      "capabilities": [
+        "security.framework"
+      ],
+      "role": "supporting",
+      "relations": [
+        {
+          "type": "bundles",
+          "target": "maven:org.springframework.security:spring-security-web"
+        }
+      ],
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://docs.spring.io/spring-boot/reference/web/spring-security.html",
+          "summary": "Spring Boot starter for OAuth2/JWT resource server protection atop Spring Security."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.springframework.boot:spring-boot-starter-security",
+      "product": "spring-boot",
+      "capabilities": [
+        "security.framework"
+      ],
+      "role": "supporting",
+      "relations": [
+        {
+          "type": "bundles",
+          "target": "maven:org.springframework.security:spring-security-web"
+        }
+      ],
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://docs.spring.io/spring-boot/reference/web/spring-security.html",
+          "summary": "Spring Boot starter bundling Spring Security auto-configuration."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.springframework.boot:spring-boot-starter-thymeleaf",
+      "product": "spring-boot",
+      "capabilities": [
+        "web.templating"
+      ],
+      "role": "supporting",
+      "relations": [
+        {
+          "type": "bundles",
+          "target": "maven:org.thymeleaf:thymeleaf"
+        }
+      ],
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://docs.spring.io/spring-boot/reference/web/servlet.html",
+          "summary": "Spring Boot starter bundling Thymeleaf view rendering auto-configuration."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.springframework.boot:spring-boot-starter-undertow",
+      "product": "spring-boot",
+      "capabilities": [
+        "http.server"
+      ],
+      "role": "supporting",
+      "relations": [
+        {
+          "type": "bundles",
+          "target": "maven:io.undertow:undertow-core"
+        }
+      ],
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://docs.spring.io/spring-boot/reference/web/servlet.html",
+          "summary": "Spring Boot starter selecting Undertow as the embedded servlet container."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.springframework.boot:spring-boot-starter-validation",
+      "product": "spring-boot",
+      "capabilities": [
+        "validation.schema"
+      ],
+      "role": "supporting",
+      "relations": [
+        {
+          "type": "bundles",
+          "target": "maven:org.hibernate.validator:hibernate-validator"
+        }
+      ],
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://docs.spring.io/spring-boot/reference/io/validation.html",
+          "summary": "Spring Boot starter bundling Hibernate Validator and validation auto-configuration."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.springframework.boot:spring-boot-starter-web",
+      "product": "spring-boot",
+      "capabilities": [
+        "web.framework"
+      ],
+      "role": "supporting",
+      "relations": [
+        {
+          "type": "bundles",
+          "target": "maven:org.springframework:spring-webmvc"
+        }
+      ],
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://docs.spring.io/spring-boot/reference/web/servlet.html",
+          "summary": "Spring Boot starter bundling Spring Web MVC and default servlet container auto-configuration."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.springframework.boot:spring-boot-starter-webflux",
+      "product": "spring-boot",
+      "capabilities": [
+        "web.framework"
+      ],
+      "role": "supporting",
+      "relations": [
+        {
+          "type": "bundles",
+          "target": "maven:org.springframework:spring-webflux"
+        }
+      ],
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://docs.spring.io/spring-boot/reference/web/reactive.html",
+          "summary": "Spring Boot starter bundling Spring WebFlux reactive stack."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.springframework.boot:spring-boot-starter-webmvc",
+      "product": "spring-boot",
+      "capabilities": [
+        "web.framework"
+      ],
+      "role": "supporting",
+      "relations": [
+        {
+          "type": "bundles",
+          "target": "maven:org.springframework:spring-webmvc"
+        },
+        {
+          "type": "supersedes",
+          "target": "maven:org.springframework.boot:spring-boot-starter-web"
+        }
+      ],
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://docs.spring.io/spring-boot/reference/web/servlet.html",
+          "summary": "Spring Boot 4.x starter bundling Spring Web MVC; shares the Spring MVC family with spring-boot-starter-web."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.springframework.data:spring-data-jpa",
+      "product": "spring-data",
+      "capabilities": [
+        "persistence.orm"
+      ],
+      "role": "bridge",
+      "relations": [
+        {
+          "type": "bridges",
+          "target": "maven:jakarta.persistence:jakarta.persistence-api"
+        }
+      ],
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://spring.io/projects/spring-data-jpa",
+          "summary": "Spring repository abstraction layered over a Jakarta Persistence provider."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.springframework.kafka:spring-kafka",
+      "product": "spring-kafka",
+      "capabilities": [
+        "messaging.client"
+      ],
+      "role": "bridge",
+      "traits": {
+        "target_broker": "kafka"
+      },
+      "relations": [
+        {
+          "type": "bridges",
+          "target": "maven:org.apache.kafka:kafka-clients"
+        }
+      ],
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://spring.io/projects/spring-kafka",
+          "summary": "Spring integration layer and listener container over kafka-clients."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.springframework.security:spring-security-core",
+      "product": "spring-security",
+      "capabilities": [
+        "security.framework"
+      ],
+      "role": "supporting",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://docs.spring.io/spring-security/reference/",
+          "summary": "Core authentication and access-control primitives for Spring Security."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.springframework.security:spring-security-data",
+      "product": "spring-security",
+      "capabilities": [
+        "security.framework"
+      ],
+      "role": "bridge",
+      "relations": [
+        {
+          "type": "bridges",
+          "target": "maven:org.springframework.security:spring-security-core"
+        }
+      ],
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://docs.spring.io/spring-security/reference/features/integrations/data.html",
+          "summary": "Integration module enabling Spring Security expressions inside Spring Data queries."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.springframework.security:spring-security-web",
+      "product": "spring-security",
+      "capabilities": [
+        "security.framework"
+      ],
+      "role": "implementation",
+      "relations": [
+        {
+          "type": "builds_on",
+          "target": "maven:org.springframework.security:spring-security-core"
+        }
+      ],
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://docs.spring.io/spring-security/reference/servlet/architecture.html",
+          "summary": "Servlet filter-chain security enforcement implementation for Spring Security."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.springframework:spring-beans",
+      "product": "spring-framework",
+      "capabilities": [
+        "runtime.di-container"
+      ],
+      "role": "supporting",
+      "relations": [
+        {
+          "type": "builds_on",
+          "target": "maven:org.springframework:spring-core"
+        }
+      ],
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://docs.spring.io/spring-framework/reference/core/beans/introduction.html",
+          "summary": "Spring BeanFactory and dependency wiring infrastructure complementary to spring-core."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.springframework:spring-context",
+      "product": "spring-framework",
+      "capabilities": [
+        "runtime.di-container"
+      ],
+      "role": "implementation",
+      "relations": [
+        {
+          "type": "builds_on",
+          "target": "maven:org.springframework:spring-beans"
+        }
+      ],
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://docs.spring.io/spring-framework/reference/core/beans/context-introduction.html",
+          "summary": "Spring ApplicationContext IoC container implementation."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.springframework:spring-core",
+      "product": "spring-framework",
+      "capabilities": [
+        "runtime.di-container"
+      ],
+      "role": "supporting",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://docs.spring.io/spring-framework/reference/core.html",
+          "summary": "Core Spring infrastructure helpers for reflection, resources, and type conversion."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.springframework:spring-web",
+      "product": "spring-framework",
+      "capabilities": [
+        "web.framework"
+      ],
+      "role": "supporting",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://docs.spring.io/spring-framework/reference/web.html",
+          "summary": "Common Spring HTTP abstractions, converters, and multipart support underpinning Spring MVC and WebFlux."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.springframework:spring-webflux",
+      "product": "spring-framework",
+      "capabilities": [
+        "web.framework"
+      ],
+      "role": "implementation",
+      "relations": [
+        {
+          "type": "builds_on",
+          "target": "maven:org.springframework:spring-web"
+        }
+      ],
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://docs.spring.io/spring-framework/reference/web/webflux.html",
+          "summary": "Reactive non-blocking Spring WebFlux application framework."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.springframework:spring-webmvc",
+      "product": "spring-framework",
+      "capabilities": [
+        "web.framework"
+      ],
+      "role": "implementation",
+      "relations": [
+        {
+          "type": "builds_on",
+          "target": "maven:org.springframework:spring-web"
+        }
+      ],
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://docs.spring.io/spring-framework/reference/web/webmvc.html",
+          "summary": "Servlet-based Spring Web MVC application framework."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.testcontainers:testcontainers",
+      "product": "testcontainers",
+      "capabilities": [
+        "testing.containers"
+      ],
+      "role": "implementation",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://java.testcontainers.org/",
+          "summary": "Core Java library managing ephemeral Docker containers during integration tests."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.testng:testng",
+      "product": "testng",
+      "capabilities": [
+        "testing.framework"
+      ],
+      "role": "implementation",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://testng.org/",
+          "summary": "TestNG unit and integration test execution framework."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.thymeleaf:thymeleaf",
+      "product": "thymeleaf",
+      "capabilities": [
+        "web.templating"
+      ],
+      "role": "implementation",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://www.thymeleaf.org/documentation.html",
+          "summary": "Server-side Java XML/XHTML/HTML5 template engine."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.webjars.npm:bootstrap",
+      "product": "bootstrap",
+      "capabilities": [
+        "web.assets"
+      ],
+      "role": "supporting",
+      "traits": {
+        "asset_kind": "css-framework"
+      },
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://getbootstrap.com/",
+          "summary": "Bootstrap browser CSS/JS styling framework packaged as a WebJar static asset."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.webjars.npm:font-awesome",
+      "product": "font-awesome",
+      "capabilities": [
+        "web.assets"
+      ],
+      "role": "supporting",
+      "traits": {
+        "asset_kind": "icons"
+      },
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://fontawesome.com/",
+          "summary": "Font Awesome browser icon assets packaged as a WebJar; complementary to CSS layout frameworks."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.webjars:webjars-locator-lite",
+      "product": "webjars",
+      "capabilities": [
+        "web.assets"
+      ],
+      "role": "bridge",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://www.webjars.org/documentation",
+          "summary": "Locates versionless packaged browser asset paths inside WebJar archives; not a front-end asset itself."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.wiremock:wiremock",
+      "product": "wiremock",
+      "capabilities": [
+        "testing.http-mock"
+      ],
+      "role": "implementation",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://wiremock.org/docs/",
+          "summary": "HTTP mock server for stubbing and verifying API interactions in tests."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:org.yaml:snakeyaml",
+      "product": "snakeyaml",
+      "capabilities": [
+        "serialization.yaml"
+      ],
+      "role": "implementation",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://bitbucket.org/snakeyaml/snakeyaml",
+          "summary": "Standalone Java YAML 1.1 parser and emitter; format-specific and distinct from JSON binders."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:redis.clients:jedis",
+      "product": "jedis",
+      "capabilities": [
+        "caching.distributed"
+      ],
+      "role": "implementation",
+      "traits": {
+        "target_datastore": "redis"
+      },
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://github.com/redis/jedis",
+          "summary": "Java Redis client for distributed caching and Redis data structures."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:tech.jhipster:jhipster-framework",
+      "product": "jhipster",
+      "capabilities": [
+        "runtime.app-platform"
+      ],
+      "role": "supporting",
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://www.jhipster.tech/",
+          "summary": "JHipster opinionated application support and configuration conventions library."
+        }
+      ]
+    },
+    {
+      "package_key": "maven:xml-resolver:xml-resolver",
+      "product": "xerces",
+      "capabilities": [
+        "serialization.xml"
+      ],
+      "role": "implementation",
+      "traits": {
+        "xml_subfunction": "entity-catalog"
+      },
+      "review_state": "reviewed",
+      "reviewed_by": "purlcap-v0.1",
+      "reviewed_at": "2026-12-07",
+      "evidence": [
+        {
+          "url": "https://xerces.apache.org/xml-commons/components/resolver/",
+          "summary": "Resolves XML external entities and URIs through OASIS catalogs; not a full XML parser or binder."
+        }
+      ]
+    }
+  ]
+}
